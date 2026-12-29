@@ -530,6 +530,31 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 .db-bar strong { text-align: right; }
 .db-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 </style>
+<style>
+/* Admin panel look */
+#adminPanel > aside { width: 232px; background: var(--surface) !important; color: var(--ink); border-right: 1px solid var(--line); }
+#adminPanel > aside > div:first-child { color: var(--ink) !important; border-color: var(--line) !important; }
+#adminPanel > aside > div:last-child { border-color: var(--line) !important; }
+#adminPanel > aside .nav-group { color: var(--muted); }
+#adminPanel .admin-tab { color: var(--muted) !important; border-radius: 8px; min-height: 40px; }
+#adminPanel .admin-tab:hover { background: var(--soft) !important; color: var(--ink) !important; }
+#adminPanel .admin-tab.bg-indigo-600 { background: var(--soft) !important; color: var(--accent) !important; box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+#adminBackStore { color: var(--muted) !important; }
+#adminPageSub { font-size: 13px; color: var(--muted); }
+#adminContent { margin: 0 auto; max-width: 1280px; }
+#adminContent :is(.bg-white, .db-panel, .db-kpis) { border-radius: 12px !important; box-shadow: none !important; }
+#adminContent h2 { letter-spacing: -.01em; }
+#adminContent table { border-collapse: collapse; }
+#adminContent thead th { background: var(--canvas); color: var(--muted); font-size: 13px; font-weight: 600; padding: 10px 12px; white-space: nowrap; }
+#adminContent tbody td { padding: 12px; vertical-align: middle; }
+#adminContent td.font-mono { white-space: nowrap; }
+#adminContent tbody tr:hover { background: var(--soft); }
+#adminContent :is(input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select) { min-height: 40px; border-radius: 8px; }
+#adminContent :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#adminContent button { border-radius: 8px; }
+#adminContent .ov-chips button { border-radius: 999px; }
+#adminContent form h2 { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -671,7 +696,6 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
           <button data-admin-tab="parcel" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
           <button data-admin-tab="payments" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
-          <button data-admin-tab="customers" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg>Customers</button>
           <p class="nav-group">Catalog</p>
           <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
           <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
@@ -686,7 +710,7 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 
       <div class="flex-1 flex flex-col min-w-0 bg-slate-100">
         <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-2">
-          <h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Dashboard</h1>
+          <div class="min-w-0"><h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Dashboard</h1><p id="adminPageSub"></p></div>
           <div class="flex items-center gap-2 text-xs sm:text-sm">
             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase" id="roleBadge">super_admin</span>
             <span class="hidden sm:inline font-medium" id="roleName">Super Admin</span>
@@ -699,7 +723,6 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button type="button" data-admin-tab="parcel" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
           <button type="button" data-admin-tab="inventory" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
           <button type="button" data-admin-tab="payments" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
-          <button type="button" data-admin-tab="customers" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg>Customers</button>
           <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
           <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
           <button type="button" onclick="document.getElementById('adminLogout').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg>Sign out</button>
@@ -1318,7 +1341,7 @@ function verifyPayment(idx) {
 }
 
 /* ===== Parcels, inventory, payments, customers ===== */
-const EXTRA_TABS = ['parcel','inventory','payments','customers'];
+const EXTRA_TABS = ['parcel','inventory','payments'];
 const BOX = 'bg-white border rounded-2xl p-5';
 const FLD = 'w-full border rounded-lg px-3 py-2 text-sm';
 const BTN = 'bg-indigo-600 text-white px-4 py-2 rounded-xl font-semibold text-sm';
@@ -1367,14 +1390,6 @@ function renderExtraTab(el) {
       <div class="${BOX}">${searchBox('Search by TrxID, order or number')}
       ${dataTable(['Order','Customer','Method','Transaction ID','Amount','Status'], orders.filter(o => o.trxId).map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.payNumber}</td><td class="uppercase">${o.method}</td><td class="font-mono font-bold">${o.trxId}</td><td>${fmt(o.advance)}</td>
         <td>${o.paymentStatus === 'unpaid' && o.status !== 'cancelled' ? `<button type="button" onclick="verifyPayment(${o.idx})" class="${BTN}">Confirm</button>` : o.paymentStatus}</td></tr>`).join(''), 'No transaction IDs yet.')}</div></div>`;
-  } else {
-    const map = new Map();
-    orders.forEach(o => {
-      const c = map.get(o.phone) || { name: o.customer, phone: o.phone, count: 0, total: 0, trx: [] };
-      c.count++; if (o.status !== 'cancelled') c.total += o.total; if (o.trxId) c.trx.push(o.trxId); map.set(o.phone, c);
-    });
-    el.innerHTML = `<div class="${BOX} fade-in"><h2 class="font-bold mb-3">${map.size} customers</h2>${searchBox('Search by name, number or TrxID')}
-      ${dataTable(['Name','Mobile','Orders','Order value','Transaction IDs'], [...map.values()].sort((a, b) => b.total - a.total).map(c => `<tr class="border-b"><td class="p-2 font-medium">${c.name}</td><td>${c.phone}</td><td>${c.count}</td><td>${fmt(c.total)}</td><td class="font-mono text-xs">${c.trx.join(', ') || '-'}</td></tr>`).join(''), 'Customers appear here after their first order.')}</div>`;
   }
 }
 async function addParcel(e) {
@@ -1471,8 +1486,9 @@ function renderAdminTab() {
     if (button.dataset.adminTab === state.adminTab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings', parcel: 'Parcels', inventory: 'Inventory', payments: 'Payments', customers: 'Customers' };
+  const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings', parcel: 'Parcels', inventory: 'Inventory', payments: 'Payments' };
   document.getElementById('adminPageTitle').textContent = titles[state.adminTab];
+  document.getElementById('adminPageSub').textContent = { dashboard: 'Sales, stock and tasks for today', orders: 'Track each order and update its status', products: 'Add products, photos, prices and discounts', settings: 'Store details, delivery, payments and operators', parcel: 'Book parcels and save courier tracking', inventory: 'See what is in stock and adjust quantities', payments: 'Match transaction IDs and confirm payments' }[state.adminTab];
   document.querySelectorAll('.admin-tab').forEach(btn => {
     const active = btn.dataset.adminTab === state.adminTab;
     btn.className = active
@@ -1575,8 +1591,8 @@ function renderAdminTab() {
             ${['Electronics','Fashion','Home & Living','Accessories'].map(c => `<option ${editing && editing.category===c ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
           <div class="grid grid-cols-3 gap-2">
-            <input id="npPrice" type="number" required placeholder="Price BDT " value="${editing ? editing.price : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
-            <input id="npCompare" type="number" placeholder="Old BDT " value="${editing && editing.comparePrice ? editing.comparePrice : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
+            <input id="npPrice" type="number" required placeholder="Price" aria-label="Price in BDT" value="${editing ? editing.price : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
+            <input id="npCompare" type="number" placeholder="Old price" aria-label="Old price in BDT" value="${editing && editing.comparePrice ? editing.comparePrice : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
             <input id="npStock" type="number" required placeholder="Stock" value="${editing ? editing.stock : 15}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
           </div>
           <textarea id="npDesc" rows="2" placeholder="Short description" class="w-full border rounded-lg px-3 py-2 text-sm">${editing ? editing.desc : ''}</textarea>
@@ -1890,7 +1906,7 @@ function lastMonths() {
 }
 function refresh() {
   if (state.mode === 'store' && !['checkout','success'].includes(state.storeView)) renderStore();
-  if (state.mode === 'admin' && state.adminLoggedIn && ['dashboard','orders','inventory','payments','customers'].includes(state.adminTab)) renderAdminTab();
+  if (state.mode === 'admin' && state.adminLoggedIn && ['dashboard','orders','inventory','payments'].includes(state.adminTab)) renderAdminTab();
 }
 function setAdmin(on, role = 'owner') {
   state.adminLoggedIn = on;
