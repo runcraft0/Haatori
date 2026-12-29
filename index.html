@@ -488,10 +488,38 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 @media (max-width: 480px) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 </style>
 <style>
-.pv-wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px 16px; }
-.pv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (min-width: 768px) { .pv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pv-side { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .pv-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 280px; } .pv-side { grid-column: auto; } }
+.pv-wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px 16px 32px; }
+.pv-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 14px; } .pv-crumb b { color: var(--ink); font-weight: 600; }
+.pv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.pv-main, .pv-side, .pv-details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.pv-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px; align-items: start; }
+.pv-brand { color: var(--accent); font-weight: 700; font-size: 14px; }
+.pv-info h1 { font-size: 26px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
+.pv-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pv-price strong { font-size: 30px; font-weight: 800; } .pv-price del { color: var(--muted); }
+.pv-price span { background: var(--soft); color: var(--accent); border-radius: 6px; padding: 3px 8px; font-size: 13px; font-weight: 700; }
+.pv-stock { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--accent); } .pv-stock.low { color: #be123c; }
+.pv-qty { display: flex; align-items: center; gap: 14px; margin: 20px 0 14px; font-size: 14px; }
+.pv-qty > div { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pv-qty button { width: 40px; height: 40px; font-size: 18px; } .pv-qty input { width: 44px; text-align: center; background: transparent; border-inline: 1px solid var(--line); }
+.pv-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 48px; gap: 10px; }
+.pv-actions button { height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); font-weight: 700; white-space: nowrap; }
+.pv-actions .pv-buy { background: var(--accent); color: var(--surface); }
+.pv-actions .pv-save { border-color: var(--line); } .pv-actions .pv-save[aria-pressed="true"] { color: #be123c; } .pv-actions .pv-save[aria-pressed="true"] svg { fill: currentColor; }
+.pv-actions button:disabled { opacity: .5; }
+@media (max-width: 420px) { .pv-actions { grid-template-columns: minmax(0, 1fr) 48px; } .pv-actions .pv-buy { grid-column: 1 / -1; } }
+.pv-call { display: block; margin-top: 16px; font-size: 14px; }
+.pv-side { padding: 4px 18px; font-size: 13px; }
+.pv-row { display: flex; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); } .pv-row:last-child { border-bottom: 0; }
+.pv-row > svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pv-row h3 { font-weight: 700; margin-bottom: 4px; } .pv-row p { color: var(--muted); }
+.pv-pay { display: flex; flex-wrap: wrap; gap: 6px; } .pv-pay span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.pv-details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; margin-top: 16px; }
+.pv-details h2 { font-weight: 800; margin-bottom: 10px; } .pv-details p { color: var(--muted); line-height: 1.7; white-space: pre-line; font-size: 14px; }
+.pv-details dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); font-size: 14px; }
+.pv-details dt, .pv-details dd { padding: 8px 0; border-bottom: 1px solid var(--line); } .pv-details dt { color: var(--muted); }
+@media (min-width: 768px) { .pv-main, .pv-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pv-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
 .pv-thumbs { display: flex; gap: 8px; margin-top: 8px; }
 .pv-thumbs button { width: 72px; height: 72px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .pv-thumbs img { width: 100%; height: 100%; object-fit: cover; }
@@ -554,6 +582,21 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 #adminContent button { border-radius: 8px; }
 #adminContent .ov-chips button { border-radius: 999px; }
 #adminContent form h2 { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+</style>
+<style>
+.pm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 640px) { .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pm { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.pm:hover { border-color: var(--accent); }
+.pm input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pm:has(input:checked) { border-color: var(--accent); background: var(--soft); box-shadow: 0 0 0 1px var(--accent); }
+.pm:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pm-mark { flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff; background: #11685b; }
+.pm-bkash { background: #d91c6b; } .pm-nagad { background: #d9650f; } .pm-rocket { background: #7d2e86; }
+.pm-upay { background: #ffc20e; color: #1f2937; } .pm-card { background: #1d4ed8; }
+.pm-text { flex: 1; min-width: 0; } .pm-text b { display: block; font-size: 14px; } .pm-text small { display: block; font-size: 12px; color: var(--muted); }
+.pm-tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: transparent; }
+.pm:has(input:checked) .pm-tick { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
@@ -1102,10 +1145,13 @@ function renderStore() {
             </div>
             <textarea id="coAddr" required rows="3" autocomplete="street-address" aria-label="Full delivery address" placeholder="House, road, area, city / district" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
             <h2 class="font-bold text-lg pt-2">Payment Method</h2>
-            <div class="grid sm:grid-cols-2 gap-2 text-sm">
+            <div class="pm-grid" role="radiogroup" aria-label="Payment method">
               ${[['cod','Cash on Delivery'], ...payMethods()].map(([v,l],i) => `
-                <label class="border rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-indigo-500">
-                  <input type="radio" name="coPay" value="${v}" ${i===0?'checked':''}> ${l}
+                <label class="pm">
+                  <input type="radio" name="coPay" value="${v}" ${i===0?'checked':''}>
+                  <span class="pm-mark pm-${v}" aria-hidden="true">${v === 'cod' ? '৳' : l.charAt(0).toUpperCase()}</span>
+                  <span class="pm-text"><b>${l}</b><small>${v === 'cod' ? 'Pay when the parcel arrives' : v === 'card' ? 'Pay online by card' : 'Send money, then enter the TrxID'}</small></span>
+                  <span class="pm-tick" aria-hidden="true">✓</span>
                 </label>`).join('')}
             </div>
             <div id="payBox" class="hidden border border-indigo-200 rounded-xl p-4 space-y-3 text-sm">
@@ -1222,44 +1268,48 @@ function productViewHTML(p) {
   const off = p.comparePrice > p.price ? Math.round((1 - p.price / p.comparePrice) * 100) : 0;
   const photos = [p.image, ...(p.gallery || [])].filter(Boolean);
   const sold = p.stock <= 0 ? 'disabled' : '';
+  const saved = state.wishlist.includes(p.id);
   const methods = ['Cash on Delivery', ...Object.values(PAY).filter(([, key]) => state[key]).map(([name]) => name)];
-  const info = (title, text) => text ? `<div><h3 class="font-bold">${title}</h3><p class="text-slate-500 whitespace-pre-line">${esc(text)}</p></div>` : '';
-  const btn = 'py-3 px-4 rounded-xl font-semibold inline-flex items-center justify-center gap-2';
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const row = (d, title, body) => body ? `<div class="pv-row">${icon(d)}<div><h3>${title}</h3>${body}</div></div>` : '';
+  const spec = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
   return `<div class="pv-wrap fade-in">
-    <nav class="text-sm text-slate-500 mb-4" aria-label="Breadcrumb"><button type="button" onclick="state.storeView='home';renderStore()">Home</button> › <button type="button" onclick="goShop(state.products.find(x=>x.id===${p.id}).category)">${esc(p.category)}</button> › <span class="font-semibold">${esc(p.name)}</span></nav>
+    <nav class="pv-crumb" aria-label="Breadcrumb"><button type="button" onclick="state.storeView='home';renderStore()">Home</button><span>/</span><button type="button" onclick="goShop(state.products.find(x=>x.id===${p.id}).category)">${esc(p.category)}</button><span>/</span><b>${esc(p.name)}</b></nav>
     <div class="pv-grid">
-      <div class="min-w-0">
-        <div class="detail-photo" id="pvMain">${productThumbHTML(p)}</div>
-        ${photos.length > 1 ? `<div class="pv-thumbs">${photos.map((src, i) => `<button type="button" aria-label="Photo ${i + 1}" onclick="document.querySelector('#pvMain img').src=this.firstElementChild.src"><img src="${esc(src)}" alt=""></button>`).join('')}</div>` : ''}
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-2xl font-extrabold">${esc(p.name)}</h1>
-        <div class="text-sm text-slate-500 mt-3"><p>Category: ${esc(p.category)}</p><p>SKU: ${esc(p.sku)}</p><p>Brand: ${esc(p.brand)}</p><p>Seller: ${esc(state.storeName)}</p></div>
-        <div class="border-t mt-4 pt-4 flex flex-wrap items-baseline gap-3"><span class="text-3xl font-extrabold">${fmt(p.price)}</span>${off ? `<del class="text-lg text-slate-400">${fmt(p.comparePrice)}</del><span class="font-bold text-emerald-700">${off}% OFF</span>` : ''}</div>
-        <p class="text-sm mt-2 ${p.stock <= 5 ? 'text-rose-600' : 'text-emerald-700'}">${p.stock > 0 ? p.stock + ' units in stock' : 'Out of stock'}</p>
-        <div class="flex flex-wrap items-stretch gap-2 mt-4">
-          <div class="flex items-center border rounded-xl">
-            <button type="button" class="px-3 py-3" aria-label="Decrease quantity" onclick="stepQty(-1,${p.stock})">−</button>
-            <input id="pvQty" value="1" readonly aria-label="Quantity" class="w-10 text-center bg-transparent">
-            <button type="button" class="px-3 py-3" aria-label="Increase quantity" onclick="stepQty(1,${p.stock})">+</button>
-          </div>
-          <button type="button" onclick="addToCart(${p.id}, pickedQty())" class="flex-1 bg-indigo-600 text-white ${btn}" ${sold}>${uiIcon('bag')} Add to Cart</button>
-          <button type="button" onclick="orderNow(${p.id}, pickedQty())" class="flex-1 bg-slate-900 text-white ${btn}" ${sold}>Order Now</button>
-          <button type="button" onclick="toggleWishlist(${p.id})" class="border ${btn}">${uiIcon('heart')} ${state.wishlist.includes(p.id) ? 'Saved' : 'Save'}</button>
+      <div class="pv-main">
+        <div class="pv-gallery">
+          <div class="detail-photo" id="pvMain">${productThumbHTML(p)}</div>
+          ${photos.length > 1 ? `<div class="pv-thumbs">${photos.map((src, i) => `<button type="button" aria-label="Photo ${i + 1}" onclick="document.querySelector('#pvMain img').src=this.firstElementChild.src"><img src="${esc(src)}" alt=""></button>`).join('')}</div>` : ''}
         </div>
-        ${state.storePhone ? `<p class="border-t mt-4 pt-4 font-bold">Call for order: <a class="underline" href="tel:${esc(state.storePhone)}">${esc(state.storePhone)}</a></p>` : ''}
-        <p class="text-slate-600 text-sm mt-4 leading-relaxed whitespace-pre-line">${esc(p.desc)}</p>
+        <div class="pv-info">
+          <p class="pv-brand">${esc(p.brand)}</p>
+          <h1>${esc(p.name)}</h1>
+          <div class="pv-price"><strong>${fmt(p.price)}</strong>${off ? `<del>${fmt(p.comparePrice)}</del><span>Save ${fmt(p.comparePrice - p.price)} (${off}%)</span>` : ''}</div>
+          <p class="pv-stock ${p.stock <= 0 ? 'low' : ''}">${p.stock <= 0 ? 'Out of stock' : 'In stock'}</p>
+          <div class="pv-qty"><span>Quantity</span><div>
+            <button type="button" aria-label="Decrease quantity" onclick="stepQty(-1,${p.stock})">−</button>
+            <input id="pvQty" value="1" readonly aria-label="Quantity">
+            <button type="button" aria-label="Increase quantity" onclick="stepQty(1,${p.stock})">+</button>
+          </div></div>
+          <div class="pv-actions">
+            <button type="button" class="pv-buy" onclick="orderNow(${p.id}, pickedQty())" ${sold}>Order Now</button>
+            <button type="button" class="pv-add" onclick="addToCart(${p.id}, pickedQty())" ${sold}>${uiIcon('bag')} Add to Cart</button>
+            <button type="button" class="pv-save" aria-label="${saved ? 'Remove from saved' : 'Save product'}" aria-pressed="${saved}" onclick="toggleWishlist(${p.id})">${uiIcon('heart')}</button>
+          </div>
+          ${state.storePhone ? `<a class="pv-call" href="tel:${esc(state.storePhone)}">Call to order: <b>${esc(state.storePhone)}</b></a>` : ''}
+        </div>
       </div>
-      <aside class="pv-side bg-white border rounded-2xl p-5 text-sm space-y-4">
-        <h2 class="font-bold text-base">Delivery options</h2>
-        ${info('Delivery area', 'All over Bangladesh')}
-        ${info('Delivery time', state.deliveryTime)}
-        ${info('Shipping charge', `Inside Dhaka: ${fmt(state.shippingInside)}\nOutside Dhaka: ${fmt(state.shippingOutside)}`)}
-        ${info('Payment methods', methods.join(', '))}
-        ${info('Warranty', p.warranty)}
-        ${info('Return policy', state.returnPolicy)}
+      <aside class="pv-side">
+        ${row('M3 7h11v9H3V7Zm11 3h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z', 'Delivery all over Bangladesh', `<p>Inside Dhaka ${fmt(state.shippingInside)}</p><p>Outside Dhaka ${fmt(state.shippingOutside)}</p>${state.deliveryTime ? `<p>${esc(state.deliveryTime)}</p>` : ''}`)}
+        ${row('M3 6h18v12H3V6Zm0 4h18M7 15h4', 'Payment', `<div class="pv-pay">${methods.map(m => `<span>${m}</span>`).join('')}</div>`)}
+        ${row('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Zm-3 9 2 2 4-4', 'Warranty', p.warranty ? `<p>${esc(p.warranty)}</p>` : '')}
+        ${row('M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4', 'Returns', state.returnPolicy ? `<p>${esc(state.returnPolicy)}</p>` : '')}
       </aside>
     </div>
+    <section class="pv-details">
+      <div><h2>Product details</h2><p>${esc(p.desc)}</p></div>
+      <div><h2>Specifications</h2><dl>${spec('Brand', p.brand)}${spec('Category', p.category)}${spec('SKU', p.sku)}${spec('Seller', state.storeName)}${spec('Warranty', p.warranty)}</dl></div>
+    </section>
     ${moreProductsHTML(p)}
   </div>`;
 }
