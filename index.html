@@ -505,6 +505,31 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 .ov-good { background: #dcfce7; color: #166534; } .ov-warn { background: #fef3c7; color: #92400e; }
 .ov-bad { background: #ffe4e6; color: #9f1239; } .ov-info { background: #dbeafe; color: #1e40af; }
 </style>
+<style>
+.nav-group { padding: 14px 12px 4px; font-size: 12px; color: #94a3b8; }
+.db { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.db-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.db-top h2 { font-size: 22px; font-weight: 800; } .db-top p { color: var(--muted); font-size: 14px; }
+.db-kpis, .db-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.db-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); overflow: hidden; }
+.db-kpis > div { background: var(--surface); padding: 18px 20px; }
+.db-kpis p, .db-kpis small { display: block; color: var(--muted); font-size: 13px; }
+.db-kpis strong { display: block; font-size: 26px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.db-panel > header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.db-panel h2 { font-weight: 700; } .db-panel > header button { font-size: 13px; font-weight: 600; color: var(--accent); }
+.db-body { padding: 16px 20px; }
+.db-todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.db-todo { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.db-todo strong { font-size: 22px; min-width: 28px; } .db-todo:hover { border-color: var(--accent); }
+.db-todo.is-on { border-left: 4px solid #d97706; }
+.db-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 1100px) { .db-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.db-stack { display: grid; gap: 20px; }
+.db-bar { display: grid; grid-template-columns: 90px 1fr 30px; align-items: center; gap: 10px; font-size: 13px; padding: 7px 0; }
+.db-bar i { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; } .db-bar b { display: block; height: 100%; background: var(--accent); }
+.db-bar strong { text-align: right; }
+.db-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -642,12 +667,15 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
         </div>
         <nav class="p-3 space-y-1 text-sm flex-1">
           <button data-admin-tab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+          <p class="nav-group">Sales</p>
           <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
-          <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
           <button data-admin-tab="parcel" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
-          <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
           <button data-admin-tab="payments" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
           <button data-admin-tab="customers" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg>Customers</button>
+          <p class="nav-group">Catalog</p>
+          <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
+          <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
+          <p class="nav-group">Store</p>
           <button data-admin-tab="settings" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
         </nav>
         <div class="p-4 border-t border-slate-800 text-xs space-y-2">
@@ -1459,45 +1487,35 @@ function renderAdminTab() {
     const paidRev = state.orders.filter(o => o.paymentStatus === 'paid').reduce((s, o) => s + o.total, 0);
     const pendingOrders = state.orders.filter(o => o.status === 'pending').length;
     const lowStock = state.products.filter(p => p.stock <= 5);
+    const toConfirm = state.orders.filter(o => o.trxId && o.paymentStatus === 'unpaid' && o.status !== 'cancelled').length;
+    const today = new Date().toISOString().slice(0,10);
+    const todays = state.orders.filter(o => o.date === today);
+    const panel = (title, body, tab, link) => `<section class="db-panel"><header><h2>${title}</h2>${tab ? `<button type="button" onclick="goTab('${tab}')">${link}</button>` : ''}</header><div class="db-body">${body}</div></section>`;
+    const kpi = (label, value, note) => `<div><p>${label}</p><strong>${value}</strong><small>${note}</small></div>`;
+    const todo = (n, label, tab) => `<button type="button" onclick="goTab('${tab}')" class="db-todo ${n ? 'is-on' : ''}"><strong>${n}</strong><span>${label}</span></button>`;
     el.innerHTML = `
-      <div class="fade-in space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Collected Revenue</p><p class="text-2xl font-extrabold text-emerald-700 mt-1">${fmt(paidRev)}</p></div>
-          <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Total Orders</p><p class="text-2xl font-extrabold mt-1">${state.orders.length}</p><p class="text-xs text-amber-600 mt-1">${pendingOrders} pending</p></div>
-          <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Active Products</p><p class="text-2xl font-extrabold mt-1">${state.products.length}</p></div>
-          <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Low Stock Alerts</p><p class="text-2xl font-extrabold text-rose-600 mt-1">${lowStock.length}</p></div>
+      <div class="fade-in db">
+        <div class="db-top">
+          <div><h2>${esc(state.storeName)} at a glance</h2><p>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" onclick="goTab('parcel')" class="${BTN}">Add parcel</button><button type="button" onclick="goTab('products')" class="border rounded-xl px-4 py-2 font-semibold text-sm">Add product</button></div>
         </div>
-        <div class="bg-white border rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="font-bold">Coupon code</h2><p class="text-sm text-slate-500 mt-1">${couponActive() ? `<strong class="text-emerald-700">${esc(state.couponName)}</strong> is showing in the store: ${couponText()}` : 'No coupon is showing in the store.'}</p></div>
-          <button type="button" onclick="openCouponSettings()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">${couponActive() ? 'Change coupon' : 'Add coupon'}</button>
+        <div class="db-kpis">
+          ${kpi('Collected revenue', fmt(paidRev), 'Fully paid orders')}
+          ${kpi("Today's orders", todays.length, fmt(todays.filter(o => o.status !== 'cancelled').reduce((t, o) => t + o.total, 0)) + ' order value')}
+          ${kpi('Total orders', state.orders.length, state.orders.filter(o => o.status === 'delivered').length + ' delivered')}
+          ${kpi('Products', state.products.length, state.products.reduce((t, p) => t + p.stock, 0) + ' units in stock')}
         </div>
-        <div class="flex flex-wrap gap-2">${[['parcel','Add parcel'],['inventory','Manage stock'],['payments','Check payments'],['customers','See customers']].map(([t,l]) => `<button type="button" onclick="goTab('${t}')" class="${BTN}">${l}</button>`).join('')}</div>
-        <div class="grid lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white border rounded-2xl p-5">
-            <h2 class="font-bold mb-3">Sales Trend (Last 6 Months)</h2>
-            <div class="relative h-64"><canvas id="adminSalesChart"></canvas></div>
+        ${panel('Needs your attention', `<div class="db-todos">${todo(pendingOrders, 'Orders waiting to be confirmed', 'orders')}${todo(toConfirm, 'Payments to verify', 'payments')}${todo(lowStock.length, 'Products low on stock', 'inventory')}</div>`)}
+        <div class="db-cols">
+          ${panel('Sales in the last 6 months', '<div class="relative h-64"><canvas id="adminSalesChart"></canvas></div>')}
+          ${panel('Order status', STATUSES.map(st => { const n = state.orders.filter(o => o.status === st).length; return `<div class="db-bar"><span>${cap(st)}</span><i><b style="width:${state.orders.length ? n / state.orders.length * 100 : 0}%"></b></i><strong>${n}</strong></div>`; }).join(''), 'orders', 'Open orders')}
+        </div>
+        <div class="db-cols">
+          ${panel('Recent orders', `<div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead><tr class="border-b text-slate-500"><th class="py-2">Order</th><th>Customer</th><th>Status</th><th class="text-right">Total</th></tr></thead><tbody>${state.orders.slice(0,6).map(o => `<tr class="border-b"><td class="py-2.5 pr-3 font-mono">${o.number}</td><td class="pr-3">${o.customer}</td><td>${statusBadge(o.status)}</td><td class="text-right font-semibold">${fmt(o.total)}</td></tr>`).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">New orders appear here.</td></tr>'}</tbody></table></div>`, 'orders', 'View all')}
+          <div class="db-stack">
+            ${panel('Low stock', lowStock.slice(0,5).map(p => `<div class="db-row"><span>${esc(p.name)}</span><strong class="text-rose-600">${p.stock} left</strong></div>`).join('') || '<p class="text-slate-500 text-sm">All products are well stocked.</p>', 'inventory', 'Manage')}
+            ${panel('Coupon', `<p class="text-sm">${couponActive() ? `<strong>${esc(state.couponName)}</strong>: ${couponText()}` : 'No coupon is showing in the store.'}</p><button type="button" onclick="openCouponSettings()" class="${BTN} mt-3">${couponActive() ? 'Change coupon' : 'Add coupon'}</button>`)}
           </div>
-          <div class="bg-white border rounded-2xl p-5">
-            <h2 class="font-bold mb-3 text-rose-700">Low Stock Alerts (≤ 5)</h2>
-            <ul class="space-y-3 text-sm">
-              ${lowStock.map(p => `<li class="flex items-center justify-between gap-2 border-b pb-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <img src="${p.image || ''}" class="w-9 h-9 rounded-lg object-cover bg-slate-100 shrink-0" alt="">
-                  <span class="truncate">${p.name}</span>
-                </div>
-                <span class="px-2 py-0.5 bg-rose-100 text-rose-800 rounded text-xs font-bold shrink-0">${p.stock} left</span>
-              </li>`).join('') || '<li class="text-slate-500">All products well stocked.</li>'}
-            </ul>
-          </div>
-        </div>
-        <div class="bg-white border rounded-2xl p-5 overflow-x-auto">
-          <h2 class="font-bold mb-3">Recent Orders</h2>
-          <table class="w-full text-sm text-left">
-            <thead><tr class="border-b text-slate-500"><th class="py-2">Order #</th><th>Customer</th><th>Payment</th><th>Status</th><th>Total</th></tr></thead>
-            <tbody>
-              ${state.orders.slice(0,5).map(o => `<tr class="border-b"><td class="py-2.5 font-mono font-medium">${o.number}</td><td>${o.customer}</td><td class="uppercase text-xs">${o.method} · ${o.paymentStatus}</td><td>${statusBadge(o.status)}</td><td class="font-semibold">${fmt(o.total)}</td></tr>`).join('')}
-            </tbody>
-          </table>
         </div>
       </div>`;
     if (salesChartInstance) salesChartInstance.destroy();
@@ -1879,6 +1897,7 @@ function setAdmin(on, role = 'owner') {
   state.adminRole = on ? role : '';
   const op = state.adminRole === 'operator';
   document.querySelectorAll('[data-admin-tab]').forEach(b => b.style.display = op && b.dataset.adminTab !== 'orders' ? 'none' : '');
+  document.querySelectorAll('.nav-group').forEach(g => g.style.display = op ? 'none' : '');
   document.getElementById('roleBadge').textContent = op ? 'operator' : 'super_admin';
   document.getElementById('roleName').textContent = op ? 'Operator' : 'Super Admin';
   syncHeaderControls();
