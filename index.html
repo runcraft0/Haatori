@@ -19,7 +19,7 @@
     html.dark .border-slate-200, html.dark .border-slate-300, html.dark .border-b { border-color: #1f2937 !important; }
     html.dark input, html.dark select, html.dark textarea { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
     html.dark #mobileBottomNav, html.dark #navDrawerPanel { background-color: #0f172a !important; border-color: #1f2937 !important; color: #e2e8f0 !important; }
-    /* অ্যাডমিন টপ বার */
+    /* Admin header */
     #adminTopBar { background:#0f172a; border-bottom:1px solid #1e293b; color:#f8fafc; }
     .atb-in { max-width:80rem; margin:0 auto; min-height:56px; padding:8px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
     .atb-brand { display:flex; align-items:center; gap:10px; }
@@ -44,70 +44,395 @@
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* ===== এখানে আপনার Firebase তথ্য বসান ===== */
+/* ===== Set your Firebase configuration here ===== */
 const FIREBASE_CONFIG = { apiKey: "AIzaSyDeGqbnpp_5QHFhFRAZ0p4NkTAomtCzNjA", authDomain: "e-commerce-82f6e.firebaseapp.com", projectId: "e-commerce-82f6e", appId: "1:595038254047:web:56e37ede7d2f7b4fcc4a6a" };
 const ADMIN_EMAIL = "mdalihossain304@gmail.com";
 </script>
+<style>
+/* Haatori design system */
+:root {
+  --canvas: #f7f7f3;
+  --surface: #ffffff;
+  --ink: #172925;
+  --muted: #586a64;
+  --line: #dce3dc;
+  --accent: #11685b;
+  --accent-hover: #0d5046;
+  --soft: #e6f0e9;
+  --radius: 12px;
+  --page: 1200px;
+  --keyboard-inset: 0px;
+}
+html.dark {
+  --canvas: #14211e;
+  --surface: #1c2d28;
+  --ink: #edf5ef;
+  --muted: #b0c1b8;
+  --line: #364940;
+  --accent: #75c9b3;
+  --accent-hover: #9cddcb;
+  --soft: #263d33;
+}
+body { background: var(--canvas) !important; color: var(--ink) !important; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 88px; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button { font-family: inherit; }
+.hidden { display: none !important; }
+:where(.store-header-inner, .store-page, .admin-mobile-nav) button { border: 0; background: transparent; padding: 0; font: inherit; }
+.store-page h1, .store-page h2, .store-page p { margin: 0; }
+#storeShell > header { position: sticky; top: 0; z-index: 30; }
+button:disabled { cursor: not-allowed; }
+button, a, input, select, textarea { scroll-margin: 96px 0 calc(24px + var(--keyboard-inset)); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent) !important; outline-offset: 3px;
+}
+button:not(:disabled), a { transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .12s ease, box-shadow .16s ease; }
+button:not(:disabled):active { transform: scale(.97); }
+button:disabled { opacity: .7; }
+button[aria-busy="true"] { position: relative; }
+button[aria-busy="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; margin-left: .55em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: uiSpin .7s linear infinite; vertical-align: -.12em; }
+@keyframes uiSpin { to { transform: rotate(360deg); } }
+@keyframes uiEnter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: uiEnter .22s ease-out; }
+svg.ui-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body #storeShell > header { background: var(--surface) !important; color: var(--ink); border-bottom: 1px solid var(--line); backdrop-filter: none; }
+.store-header-inner { max-width: var(--page); margin: auto; min-height: 76px; padding: 12px 24px; display: flex; align-items: center; gap: 24px; }
+#navLogo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 24px; font-weight: 750; letter-spacing: -.06em; white-space: nowrap; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #11685b; color: white; }
+.brand-mark .ui-icon { width: 23px; height: 23px; }
+.header-search { display: flex; flex: 1; min-width: 0; max-width: 440px; margin-left: auto; align-items: center; gap: 8px; padding: 4px 5px 4px 13px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--canvas); color: var(--muted); }
+.header-search:focus-within { border-color: var(--accent); }
+.header-search input { width: 100%; min-width: 0; border: 0 !important; outline: none !important; background: transparent !important; color: var(--ink); padding: 8px 0; font: inherit; font-size: 14px; }
+#headerSearchBtn { border-radius: 8px; background: var(--accent); color: var(--surface); padding: 9px 13px; font-size: 13px; font-weight: 650; }
+.store-nav { display: flex; align-items: center; gap: 4px; }
+.store-nav button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 11px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.store-nav button:hover { background: var(--soft); }
+.store-nav button[aria-current="page"] { background: var(--soft); color: var(--accent); }
+.store-nav #navCart { background: var(--soft); color: var(--accent); }
+.nav-count { min-width: 20px; height: 20px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 20px; background: var(--accent); color: var(--surface); font-size: 11px; font-weight: 700; }
+.store-page { max-width: var(--page); margin: 0 auto; padding: 28px 24px 16px; }
+.home-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding: 28px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; }
+.hero-copy { padding: 8px 0 8px 12px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.hero-copy h1 { margin: 14px 0 12px; font-size: clamp(36px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -.065em; font-weight: 760; color: var(--ink); max-width: 10ch; }
+.hero-copy p { max-width: 44ch; margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.ui-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 17px; border-radius: 10px; background: var(--accent); color: var(--surface); font-size: 14px; font-weight: 700; }
+.ui-primary:hover, #headerSearchBtn:hover { background: var(--accent-hover); }
+.hero-offer { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.hero-offer strong { color: var(--ink); }
+.hero-feature { min-width: 0; }
+.hero-photo, .product-photo, .detail-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--line); }
+.detail-photo { width: 100%; }
+.hero-photo { display: block; width: 100%; }
+.hero-photo img, .product-photo img, .detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.hero-meta strong { display: block; font-size: 15px; color: var(--ink); line-height: 1.35; }
+.hero-meta small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+.hero-controls { display: flex; gap: 5px; }
+.hero-controls button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface); }
+.hero-controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.hero-controls .ui-icon { width: 15px; height: 15px; }
+.service-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.service-item { display: flex; align-items: center; gap: 12px; }
+.service-item > .ui-icon { width: 24px; height: 24px; color: var(--accent); }
+.service-item strong, .service-item small { display: block; }
+.service-item strong { font-size: 14px; color: var(--ink); }
+.service-item small { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.home-section { margin-top: 32px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.section-heading h2 { font-size: clamp(23px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -.045em; font-weight: 740; color: var(--ink); }
+.text-action { color: var(--accent); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.text-action:hover { text-decoration: underline; }
+.text-action .ui-icon { width: 16px; height: 16px; }
+.category-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.category-list button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.category-list button:hover { border-color: var(--accent); color: var(--accent); }
+.category-list .ui-icon { color: var(--accent); width: 18px; height: 18px; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+.shop-results { grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); }
+.product-tile { min-width: 0; display: flex; flex-direction: column; }
+.product-visual { position: relative; }
+.product-photo { display: block; width: 100%; }
+.product-photo img { transition: transform .25s ease; }
+.product-photo:hover img { transform: scale(1.035); }
+.wish-button { position: absolute; top: 9px; right: 9px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9px; }
+.wish-button[aria-pressed="true"] { color: #b64155; }
+.product-label { position: absolute; top: 10px; left: 10px; background: var(--surface); color: var(--accent); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.tile-info { display: flex; flex-direction: column; flex: 1; padding: 12px 0 0; }
+.tile-category { font-size: 12px; font-weight: 600; color: var(--muted); }
+.tile-name { margin: 4px 0 10px; text-align: left; color: var(--ink); font-size: 16px; line-height: 1.35; font-weight: 700; }
+.tile-name:hover { color: var(--accent); }
+.tile-bottom { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tile-price { color: var(--ink); font-size: 17px; font-weight: 750; white-space: nowrap; }
+.tile-price del { color: var(--muted); font-size: 12px; font-weight: 500; margin-left: 4px; }
+.tile-add { min-height: 36px; padding: 7px 10px; display: inline-flex; align-items: center; gap: 4px; background: var(--soft); color: var(--accent); border-radius: 8px; font-size: 13px; font-weight: 700; }
+.tile-add:hover { background: var(--accent); color: var(--surface); }
+.tile-add .ui-icon { width: 16px; height: 16px; }
+/* Shared surfaces and controls in shopping and administration views */
+body :is(#storeShell, #adminShell) .bg-white { background-color: var(--surface) !important; }
+body :is(#storeShell, #adminShell) :is(.bg-slate-50, .bg-slate-100) { background-color: var(--canvas) !important; }
+body :is(#storeShell, #adminShell) :is(.bg-indigo-600, .bg-indigo-700, .bg-indigo-500) { background-color: var(--accent) !important; color: var(--surface) !important; }
+body :is(#storeShell, #adminShell) :is(.bg-indigo-50, .bg-indigo-100) { background-color: var(--soft) !important; }
+body :is(#storeShell, #adminShell) :is(.text-indigo-600, .text-indigo-700) { color: var(--accent) !important; }
+body :is(#storeShell, #adminShell) :is(.text-slate-900, .text-slate-800, .text-slate-700) { color: var(--ink) !important; }
+body :is(#storeShell, #adminShell) :is(.text-slate-500, .text-slate-600) { color: var(--muted) !important; }
+body :is(#storeShell, #adminShell) :is(.border-slate-200, .border-slate-300, .border-slate-100) { border-color: var(--line) !important; }
+body :is(#storeShell, #adminShell) [class*="bg-gradient"] { background-image: none !important; background-color: var(--soft); }
+body :is(#storeShell, #adminShell) :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) { border-color: var(--line); }
+body :is(#storeShell, #adminShell) :is(input, select, textarea) { font-size: max(16px, 1em); }
+body :is(#storeShell, #adminShell) :is(.rounded-2xl, .rounded-xl) { border-radius: var(--radius); }
+#storeShell footer { margin-top: 40px; }
+#adminPageTitle { letter-spacing: -.035em; }
+#adminContent { max-width: 1440px; width: 100%; }
+#adminTopBar { background: #173a31; border-color: #285144; }
+#adminTopBar .atb-logo, #adminTopBar .atb-seg button[aria-pressed="true"] { background: #11685b; }
+#adminPanel .admin-tab { display: flex; align-items: center; gap: 10px; }
+#adminPanel .admin-tab .ui-icon { width: 18px; height: 18px; }
+#adminPanel .admin-tab.bg-indigo-600 { background: #11685b !important; }
+.cloud-notice { max-width: var(--page); margin: 12px auto 0; padding: 12px 16px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+#npPreviewImg, #adminContent img { aspect-ratio: 4 / 3; height: auto !important; object-fit: cover; border-radius: 8px; }
+#npPreviewImg { max-width: 320px; }
+.admin-mobile-nav { display: none; }
+.cart-line { flex-wrap: wrap; }
+.cart-line .cart-photo { width: 80px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; flex: none; }
+#toast { max-width: min(360px, calc(100vw - 32px)); }
+.keyboard-open #storeShell > header { position: relative !important; }
+.keyboard-open body { padding-bottom: var(--keyboard-inset); }
+.keyboard-open #toast { bottom: calc(16px + var(--keyboard-inset)); }
+@media (max-width: 900px) {
+  .store-header-inner { gap: 12px; }
+  .store-nav button { padding: 8px; }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-hero { gap: 20px; padding: 20px; }
+  .hero-copy { padding-left: 0; }
+}
+@media (max-width: 767px) {
+  .admin-mobile-nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .admin-mobile-nav button { display: inline-flex; align-items: center; gap: 5px; flex: none; min-height: 40px; padding: 8px 10px; border-radius: 8px; color: var(--ink); font-size: 13px; font-weight: 600; }
+  .admin-mobile-nav button[aria-current="page"] { background: var(--soft); color: var(--accent); }
+  .admin-mobile-nav .ui-icon { width: 17px; height: 17px; }
+}
+@media (max-width: 680px) {
+  .store-header-inner { flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
+  #navLogo { font-size: 21px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .store-nav { margin-left: auto; }
+  .store-nav .nav-label { display: none; }
+  .header-search { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
+  .store-page { padding: 16px 16px 8px; }
+  .home-hero { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .hero-copy { padding: 0; }
+  .hero-copy h1 { font-size: clamp(36px, 9vw, 52px); max-width: none; margin: 10px 0; }
+  .hero-copy p { font-size: 15px; margin-bottom: 14px; }
+  .hero-offer { margin-top: 12px; }
+  .service-strip { grid-template-columns: 1fr; gap: 12px; padding: 16px 0; }
+  .service-item small { display: inline; }
+  .home-section { margin-top: 24px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .shop-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-name { font-size: 14px; }
+  .tile-bottom { flex-wrap: wrap; }
+  .tile-price { font-size: 15px; }
+  .tile-add { min-height: 34px; }
+  .wish-button { width: 34px; height: 34px; top: 6px; right: 6px; }
+  .product-label { top: 7px; left: 7px; }
+  #adminPanel > div > header { height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+</style>
+<style>
+#appHeader {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface) !important; color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+#appHeader .store-header-inner { max-width: var(--page); min-height: 72px; margin: 0 auto; gap: 14px; }
+#appHeader .header-search { min-width: 130px; }
+.header-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+.header-admin-modes { display: flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--canvas); }
+.header-admin-modes button, .header-control {
+  min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 10px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 650; white-space: nowrap;
+}
+.header-admin-modes button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.header-admin-modes button[aria-pressed="false"]:hover, .header-control:hover { background: var(--soft); color: var(--accent); }
+.header-control { border: 1px solid var(--line); background: var(--surface); }
+.header-control .ui-icon, .header-admin-modes .ui-icon { width: 18px; height: 18px; }
+.header-controls [hidden] { display: none !important; }
+#btnThemeToggle, #headerSignOut { width: 40px; padding: 0; }
+#btnThemeToggle { color: var(--muted); border-color: var(--line); }
+#btnThemeToggle:hover { background: var(--soft); color: var(--accent); }
+#headerAdminEntry .i-entry-store, body[data-mode="admin"] #headerAdminEntry .i-entry-lock { display: none; }
+body[data-mode="admin"] #headerAdminEntry .i-entry-store { display: block; }
+#btnThemeToggle .i-sun, html.dark #btnThemeToggle .i-moon { display: none; }
+html.dark #btnThemeToggle .i-sun { display: block; }
+body[data-mode="admin"] #appHeader .header-search,
+body[data-mode="admin"] #appHeader .store-nav { display: none; }
+.reset-password { margin-top: 14px; color: var(--accent); font-size: 14px; font-weight: 650; }
+.reset-password:hover { text-decoration: underline; }
+.keyboard-open #appHeader { position: relative; }
+@media (max-width: 1100px) {
+  .header-admin-modes button span { display: none; }
+  #appHeader .store-header-inner { gap: 10px; }
+}
+@media (max-width: 850px) {
+  #appHeader .store-nav .nav-label { display: none; }
+  #appHeader .store-nav button { padding: 7px; }
+}
+@media (max-width: 680px) {
+  #appHeader .store-header-inner { min-height: 0; padding: 9px 14px; gap: 8px; }
+  #appHeader #navLogo { order: 0; }
+  #appHeader .header-controls { order: 1; }
+  #appHeader .store-nav { order: 2; margin-left: 0; }
+  #appHeader .header-search { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
+  .header-controls { gap: 5px; }
+  .header-admin-modes { padding: 2px; gap: 1px; }
+  .header-admin-modes button { min-height: 34px; padding: 6px 8px; }
+  #btnThemeToggle, #headerSignOut { width: 36px; min-height: 36px; }
+  body[data-mode="store"] #appHeader .store-nav { width: auto; }
+}
+@media (max-width: 480px) {
+  #headerAdminEntry span { display: none; }
+  #headerAdminEntry { width: 36px; min-height: 36px; padding: 0; }
+}
+
+</style>
+<style>
+.customer-account-icon { width: 18px; height: 18px; flex: none; }
+body[data-mode="admin"] #customerAccountButton { display: none; }
+.customer-overlay[hidden], .customer-overlay [hidden] { display: none !important; }
+.customer-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 12px; background: #10221c80;
+}
+.customer-dialog-body {
+  width: min(460px, 100%); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: 22px; border: 1px solid var(--line); border-radius: 18px;
+  color: var(--ink); background: var(--surface); box-shadow: 0 18px 65px #142a2250;
+}
+html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
+.customer-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.customer-kicker { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .06em; }
+.customer-dialog-head h2 { margin: 3px 0 0; font-size: 23px; line-height: 1.3; font-weight: 750; }
+.customer-close { width: 36px; height: 36px; border-radius: 9px; background: var(--canvas); color: var(--muted); font-size: 24px; line-height: 1; }
+.customer-message { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.customer-message:empty { display: none; }
+.customer-message.is-error { color: #bf4352; }
+.customer-help { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.customer-form { display: grid; gap: 12px; margin-top: 14px; }
+.customer-form label { display: grid; gap: 5px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.customer-form input, .customer-form select, .customer-form textarea {
+  width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--canvas); color: var(--ink); padding: 9px 11px; font: inherit; font-size: 16px;
+}
+.customer-form input[readonly] { color: var(--muted); }
+.customer-form textarea { resize: vertical; }
+.customer-submit { min-height: 44px; border-radius: 10px; background: var(--accent); color: var(--surface); font-weight: 700; }
+.customer-submit:hover { background: var(--accent-hover); }
+.customer-link { color: var(--accent); font-size: 14px; font-weight: 650; }
+.customer-link:hover { text-decoration: underline; }
+.customer-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.checkout-account-hint { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px; background: var(--soft); border-radius: 10px; color: var(--ink); font-size: 14px; }
+.checkout-account-hint button { color: var(--accent); font-weight: 700; text-decoration: underline; }
+@media (max-width: 680px) {
+  #customerAccountButton span { display: none; }
+  #customerAccountButton { width: 36px; min-height: 36px; padding: 0; }
+  .customer-dialog-body { padding: 17px; }
+}
+
+</style>
+<style>#adminVerifyEmail[hidden]{display:none!important}</style>
+<style>
+#adminLoginGate { background: var(--canvas) !important; padding: 24px; }
+#adminLoginGate > div {
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px #17292512;
+}
+#adminLoginGate h1 { letter-spacing: -.04em; }
+#adminLoginGate button[type="submit"] { background: var(--accent) !important; color: var(--surface) !important; }
+#adminLoginGate button[type="submit"]:hover { background: var(--accent-hover) !important; }
+#headerAdminEntry { font-weight: 650; }
+#adminVerifyEmail, #adminResetPassword { margin-right: 12px; }
+
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
-
-  <!-- Top Preview Switcher -->
-  <div id="adminTopBar" style="display:none">
-    <div class="atb-in">
-      <div class="atb-brand">
-        <span class="atb-logo"><svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg></span>
-        <div>
-          <div class="atb-name">Haatori</div>
-          <div class="atb-status"><i></i>অ্যাডমিন মোড</div>
-        </div>
-      </div>
-      <div class="atb-actions">
-        <div class="atb-seg" role="group" aria-label="ভিউ বদলান">
-          <button id="btnModeStore" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M5 9v11h14V9M10 20v-6h4v6"/></svg>Storefront</button>
-          <button id="btnModeAdmin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</button>
-        </div>
-        <button id="btnThemeToggle" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড">
-          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.500 4a8 8 0 1010.5 10.5z"/></svg>
-          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-2xl border border-slate-700"></div>
 
 
-  <!-- STOREFRONT SHELL -->
-  <div id="storeShell" class="flex-1 flex flex-col">
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <button id="navLogo" class="text-xl font-extrabold tracking-tight text-indigo-700 flex items-center gap-2 shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          Haatori
-        </button>
-
-        <div class="hidden md:flex flex-1 max-w-md">
-          <input id="headerSearch" type="text" placeholder="Search products, brands, SKU..." class="w-full rounded-l-xl border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <button id="headerSearchBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-r-xl text-sm font-medium transition">Search</button>
+    <header id="appHeader" class="app-header">
+      <div class="store-header-inner">
+        <button id="navLogo" type="button" aria-label="Haatori home"><span class="brand-mark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span>Haatori</button>
+        <div class="header-search" role="search">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="headerSearch" type="search" aria-label="Search products" placeholder="Search products or brands">
+          <button id="headerSearchBtn" type="button">Search</button>
         </div>
-
-        <nav class="flex items-center gap-2 sm:gap-4 text-sm font-medium shrink-0">
-          <button id="navHome" class="hover:text-indigo-600 px-2 py-1">Home</button>
-          <button id="navShop" class="hover:text-indigo-600 px-2 py-1">Shop</button>
-          <button id="navWish" class="hover:text-rose-600 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-rose-50 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-            <span id="wishCountBadge" class="text-xs font-bold">0</span>
-          </button>
-          <button id="navCart" class="hover:bg-indigo-100 flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-            <span class="hidden sm:inline">Cart</span>
-            <span id="cartCountBadge" class="bg-indigo-600 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
-          </button>
+        <nav class="store-nav" aria-label="Store navigation">
+          <button id="navHome" type="button" aria-label="Home"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg><span class="nav-label">Home</span></button>
+          <button id="navShop" type="button" aria-label="Shop"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Shop</span></button>
+          <button id="navWish" type="button" aria-label="Wishlist"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.5c0 4.5-5.5 8.5-8.5 11-3-2.5-8.5-6.5-8.5-11a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8Z"/></svg><span id="wishCountBadge" class="nav-count">0</span></button>
+          <button id="navCart" type="button" aria-label="Cart"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h11.5L21 8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="nav-label">Cart</span><span id="cartCountBadge" class="nav-count">0</span></button>
         </nav>
+        <div class="header-controls" aria-label="Account and appearance">
+          <div id="adminModeControls" class="header-admin-modes" role="group" aria-label="Admin view" hidden>
+            <button id="btnModeStore" type="button" aria-label="Storefront" aria-pressed="true" title="Storefront"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18M5 9v11h14V9M10 20v-6h4v6"/></svg><span>Storefront</span></button>
+            <button id="btnModeAdmin" type="button" aria-label="Dashboard" aria-pressed="false" title="Dashboard"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></button>
+          </div>
+          <button id="headerAdminEntry" type="button" class="header-control" aria-label="Admin portal" title="Admin portal"><svg class="ui-icon i-entry-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><svg class="ui-icon i-entry-store" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18M5 9v11h14V9M10 20v-6h4v6"/></svg><span>Admin portal</span></button>
+          <button id="customerAccountButton" type="button" class="header-control" aria-label="Customer log in or sign up"><svg class="ui-icon customer-account-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Log in / Sign up</span></button>
+          <button id="btnThemeToggle" type="button" class="header-control" aria-label="Switch to night mode" aria-pressed="false" title="Day / night mode"><svg class="ui-icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="ui-icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+          <button id="headerSignOut" type="button" class="header-control" aria-label="Sign out" title="Sign out" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg></button>
+        </div>
       </div>
     </header>
 
+
+<div id="customerDialog" class="customer-overlay" hidden>
+  <div class="customer-dialog-body" role="dialog" aria-modal="true" aria-labelledby="customerTitle">
+    <div class="customer-dialog-head">
+      <div><span class="customer-kicker">Haatori</span><h2 id="customerTitle">Customer account</h2></div>
+      <button type="button" id="customerClose" class="customer-close" aria-label="Close account dialog">×</button>
+    </div>
+    <p id="customerMessage" class="customer-message" role="status" aria-live="polite"></p>
+    <form id="customerPhoneForm" class="customer-form">
+      <p class="customer-help">Log in or create an account with your phone number. By sending a code, you agree to share your number with Google for verification and abuse prevention. Standard SMS rates may apply.</p>
+      <label>Phone number<input id="customerPhoneInput" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX or +8801XXXXXXXXX" required maxlength="22"></label>
+      <div id="customerRecaptcha"></div>
+      <button type="submit" class="customer-submit" data-customer-action>Send verification code</button>
+    </form>
+    <form id="customerCodeForm" class="customer-form" hidden>
+      <p id="customerCodeHint" class="customer-help"></p>
+      <label>Verification code<input id="customerCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit code"></label>
+      <button type="submit" class="customer-submit" data-customer-action>Verify and continue</button>
+      <div class="customer-actions">
+        <button type="button" id="customerChangePhone" class="customer-link" data-customer-action>Change number</button>
+        <button type="button" id="customerResend" class="customer-link" data-customer-action>Resend code</button>
+      </div>
+    </form>
+    <form id="customerProfileForm" class="customer-form" hidden>
+      <p class="customer-help">Save your delivery details for faster checkout.</p>
+      <label>Full name<input id="customerName" autocomplete="name" maxlength="100" required placeholder="Your name"></label>
+      <label>Verified phone number<input id="customerPhone" type="tel" autocomplete="tel" readonly></label>
+      <label>City / district<input id="customerCity" autocomplete="address-level2" maxlength="100" required placeholder="e.g. Dhaka"></label>
+      <label>Delivery area<select id="customerZone"><option value="inside_dhaka">Inside Dhaka</option><option value="outside_dhaka">Outside Dhaka</option></select></label>
+      <label>Full address<textarea id="customerAddress" autocomplete="street-address" maxlength="400" rows="3" required placeholder="House, road, area"></textarea></label>
+      <button type="submit" class="customer-submit" data-customer-action>Save profile</button>
+      <button type="button" id="customerSignOut" class="customer-link" data-customer-action>Sign out</button>
+    </form>
+  </div>
+</div>
+
+
+  <!-- STOREFRONT SHELL -->
+  <div id="storeShell" class="flex-1 flex flex-col">
     <main id="storeContent" class="flex-1"></main>
 
     <footer class="bg-slate-900 text-slate-300 mt-16">
@@ -124,7 +449,7 @@ const ADMIN_EMAIL = "mdalihossain304@gmail.com";
         </div>
         <div>
           <h4 class="text-white font-semibold mb-2">Coupon</h4>
-          <p class="text-slate-400">Apply <span class="font-mono font-bold text-white bg-slate-800 px-1.5 py-0.5 rounded">WELCOME10</span> in your cart for 10% off orders over ৳1,000.</p>
+          <p class="text-slate-400">Apply <span class="font-mono font-bold text-white bg-slate-800 px-1.5 py-0.5 rounded">WELCOME10</span> in your cart for 10% off orders over BDT 1,000.</p>
         </div>
       </div>
     </footer>
@@ -134,20 +459,22 @@ const ADMIN_EMAIL = "mdalihossain304@gmail.com";
   <div id="adminShell" class="hidden flex-1 flex flex-col">
     <div id="adminLoginGate" class="flex-1 bg-slate-900 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl">
-        <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Admin Portal</h1>
-        <p id="loginNote" class="text-sm text-slate-500 mb-5">শুধু অ্যাডমিনের জন্য।</p>
+        <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Admin sign in</h1>
+        <p id="loginNote" class="text-sm text-slate-500 mb-5">For authorized administrators only.</p>
         <form id="adminLoginForm" class="space-y-4">
           <div>
             <label class="block text-sm font-medium mb-1">Admin Email</label>
-            <input id="adminEmail" type="email" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="adminEmail" type="email" autocomplete="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Password</label>
-            <input id="adminPass" type="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="adminPass" type="password" autocomplete="current-password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <p id="adminLoginErr" class="hidden text-xs text-rose-600 font-medium"></p>
-          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg font-semibold text-sm transition">Sign In to Admin Dashboard</button>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg font-semibold text-sm transition">Sign in to dashboard</button>
         </form>
+        <button id="adminVerifyEmail" type="button" class="reset-password" hidden>Verify admin email</button>
+        <button id="adminResetPassword" type="button" class="reset-password">Forgot password?</button>
       </div>
     </div>
 
@@ -158,10 +485,10 @@ const ADMIN_EMAIL = "mdalihossain304@gmail.com";
           Admin Panel
         </div>
         <nav class="p-3 space-y-1 text-sm flex-1">
-          <button data-admin-tab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium">Dashboard</button>
-          <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Orders</button>
-          <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Products &amp; Images</button>
-          <button data-admin-tab="settings" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Store Settings</button>
+          <button data-admin-tab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+          <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
+          <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
+          <button data-admin-tab="settings" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
         </nav>
         <div class="p-4 border-t border-slate-800 text-xs space-y-2">
           <button id="adminBackStore" class="w-full text-left text-slate-400 hover:text-white">← View Storefront</button>
@@ -171,24 +498,27 @@ const ADMIN_EMAIL = "mdalihossain304@gmail.com";
 
       <div class="flex-1 flex flex-col min-w-0 bg-slate-100">
         <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-2">
-          <h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Executive Dashboard</h1>
+          <h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Dashboard</h1>
           <div class="flex items-center gap-2 text-xs sm:text-sm">
-            <div class="md:hidden flex gap-1">
-              <button data-admin-tab="dashboard" class="admin-tab-m px-2 py-1 rounded bg-slate-200 text-xs">Dash</button>
-              <button data-admin-tab="orders" class="admin-tab-m px-2 py-1 rounded bg-slate-200 text-xs">Orders</button>
-              <button data-admin-tab="products" class="admin-tab-m px-2 py-1 rounded bg-slate-200 text-xs">Products</button>
-            </div>
             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase">super_admin</span>
             <span class="hidden sm:inline font-medium">Super Admin</span>
           </div>
         </header>
+        <nav class="admin-mobile-nav" aria-label="Admin navigation">
+          <button type="button" data-admin-tab="dashboard" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+          <button type="button" data-admin-tab="orders" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
+          <button type="button" data-admin-tab="products" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
+          <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
+          <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
+          <button type="button" onclick="document.getElementById('adminLogout').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg>Sign out</button>
+        </nav>
         <main id="adminContent" class="p-4 sm:p-6 flex-1"></main>
       </div>
     </div>
   </div>
 
 <script>
-const CURRENCY = '৳';
+const CURRENCY = 'BDT ';
 
 const state = {
   mode: 'store',
@@ -333,8 +663,20 @@ function statusBadge(status) {
   return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${map[status] || 'bg-slate-100 text-slate-700'}">${status}</span>`;
 }
 
+function syncHeaderControls() {
+  document.body.dataset.mode = state.mode;
+  document.getElementById('adminModeControls').hidden = !state.adminLoggedIn;
+  document.getElementById('headerSignOut').hidden = !state.adminLoggedIn;
+  const entry = document.getElementById('headerAdminEntry');
+  entry.hidden = state.adminLoggedIn;
+  const label = state.mode === 'admin' ? 'Back to store' : 'Admin portal';
+  entry.querySelector('span').textContent = label;
+  entry.setAttribute('aria-label', label);
+  entry.title = label;
+}
 function switchMode(mode) {
   state.mode = mode;
+  syncHeaderControls();
   document.getElementById('storeShell').classList.toggle('hidden', mode !== 'store');
   document.getElementById('adminShell').classList.toggle('hidden', mode !== 'admin');
   document.getElementById('btnModeStore').setAttribute('aria-pressed', mode === 'store');
@@ -343,191 +685,77 @@ function switchMode(mode) {
   if (mode === 'admin') renderAdminShell();
 }
 
-function productThumbHTML(p, cls = 'w-full h-full object-cover') {
-  if (p.image) {
-    return `<img src="${p.image}" alt="${p.name}" class="${cls}">`;
-  }
-  return `<div class="w-full h-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-slate-500 text-xs font-medium">No Image</div>`;
-}
+const UI_ICONS = {"bag":"<path d=\"M5 8h14l1 13H4L5 8Z\"/><path d=\"M9 9V6a3 3 0 0 1 6 0v3\"/>","search":"<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/>","heart":"<path d=\"M20.5 8.5c0 4.5-5.5 8.5-8.5 11-3-2.5-8.5-6.5-8.5-11a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8Z\"/>","cart":"<path d=\"M3 4h2l2.2 11h11.5L21 8H6\"/><circle cx=\"9\" cy=\"20\" r=\"1.3\"/><circle cx=\"18\" cy=\"20\" r=\"1.3\"/>","home":"<path d=\"m3 10 9-7 9 7v10H15v-6H9v6H3Z\"/>","grid":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>","electronics":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4\"/>","fashion":"<path d=\"m8 4-5 4 3 4 2-2v10h8V10l2 2 3-4-5-4a4 4 0 0 1-8 0Z\"/>","homeLiving":"<path d=\"m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7\"/>","accessories":"<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9V7l13-4 2 3m3 7h-6v4h6\"/>","truck":"<path d=\"M2 5h13v11H2zM15 9h4l3 4v3h-7\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","shield":"<path d=\"m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6Z\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/>","wallet":"<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 8V6l13-3 2 3m3 7h-6v4h6\"/>","arrow":"<path d=\"M4 12h15m-6-6 6 6-6 6\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z\"/>","exit":"<path d=\"M10 4H5v16h5m5-12 4 4-4 4m4-4H9\"/>"};
+function uiIcon(name) { return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">' + (UI_ICONS[name] || UI_ICONS.grid) + '</svg>'; }
+function uiText(value) { return String(value ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
 
+function productThumbHTML(p, cls = 'w-full h-full object-cover') {
+  if (p.image) return `<img src="${uiText(p.image)}" alt="${uiText(p.name)}" class="${cls}">`;
+  return `<div class="w-full h-full flex items-center justify-center text-slate-500 text-sm">No image</div>`;
+}
 function productCardHTML(p) {
-  const disc = p.comparePrice && p.comparePrice > p.price ? Math.round(((p.comparePrice - p.price) / p.comparePrice) * 100) : 0;
+  const disc = p.comparePrice > p.price ? Math.round((p.comparePrice - p.price) / p.comparePrice * 100) : 0;
   const wished = state.wishlist.includes(p.id);
-  return `
-    <div class="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-lg hover:border-indigo-200 transition-all duration-300 flex flex-col">
-      <div class="relative aspect-[5/4] bg-slate-100 overflow-hidden">
-        <button onclick="openProduct(${p.id})" class="w-full h-full block">
-          ${productThumbHTML(p, 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105')}
-        </button>
-        <div class="absolute top-2 left-2 flex flex-col gap-1.5">
-          ${disc > 0 ? `<span class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">-${disc}%</span>` : ''}
-          ${p.stock <= 5 ? `<span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">Only ${p.stock} left</span>` : ''}
-        </div>
-        <button onclick="toggleWishlist(${p.id})" title="Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center hover:scale-110 transition ${wished ? 'text-rose-600' : 'text-slate-500'}">
-          <svg class="w-4 h-4" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        </button>
-      </div>
-      <div class="p-2.5 sm:p-3 flex-1 flex flex-col">
-        <div class="flex items-center justify-between text-[11px] text-slate-500">
-          <span class="font-medium">${p.category} · ${p.brand}</span>
-          
-        </div>
-        <button onclick="openProduct(${p.id})" class="text-left text-sm font-bold text-slate-900 group-hover:text-indigo-700 mt-1 leading-snug line-clamp-2 transition">${p.name}</button>
-        <p class="hidden sm:block text-xs text-slate-500 mt-0.5 line-clamp-1">${p.desc}</p>
-        <div class="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-          <div>
-            <span class="text-base font-extrabold text-slate-900">${fmt(p.price)}</span>
-            ${p.comparePrice ? `<span class="text-xs text-slate-400 line-through ml-1.5">${fmt(p.comparePrice)}</span>` : ''}
-          </div>
-          <button onclick="addToCart(${p.id})" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            Add
-          </button>
-        </div>
-      </div>
-    </div>`;
+  return `<article class="product-tile">
+    <div class="product-visual">
+      <button type="button" class="product-photo" onclick="openProduct(${p.id})" aria-label="View ${uiText(p.name)}">${productThumbHTML(p)}</button>
+      ${disc ? `<span class="product-label">−${disc}%</span>` : ''}
+      <button type="button" class="wish-button" onclick="toggleWishlist(${p.id})" aria-label="Save ${uiText(p.name)}" aria-pressed="${wished}">${uiIcon('heart')}</button>
+    </div>
+    <div class="tile-info">
+      <div class="tile-category">${uiText(p.category)} · ${uiText(p.brand)}</div>
+      <button type="button" class="tile-name" onclick="openProduct(${p.id})">${uiText(p.name)}</button>
+      <div class="tile-bottom"><div class="tile-price">${fmt(p.price)} ${p.comparePrice > p.price ? `<del>${fmt(p.comparePrice)}</del>` : ''}</div>
+      <button type="button" class="tile-add" onclick="addToCart(${p.id})" ${p.stock <= 0 ? 'disabled' : ''}>${uiIcon('plus')}${p.stock <= 0 ? 'Sold out' : 'Add'}</button></div>
+    </div>
+  </article>`;
 }
 
 function renderStore() {
   const el = document.getElementById('storeContent');
   updateHeaderBadges();
+  for (const [id, view] of [['navHome','home'], ['navShop','shop'], ['navWish','wishlist'], ['navCart','cart']]) {
+    const button = document.getElementById(id);
+    if (state.storeView === view) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
 
   if (state.storeView === 'home') {
-    const categories = ['Electronics', 'Fashion', 'Home & Living', 'Accessories'];
     const featured = state.products.filter(p => p.featured);
-    const spotProduct = state.products.find(p => p.id === state.heroProductId) || state.products[0];
-    const spotDisc = spotProduct && spotProduct.comparePrice && spotProduct.comparePrice > spotProduct.price
-      ? Math.round(((spotProduct.comparePrice - spotProduct.price) / spotProduct.comparePrice) * 100) : 0;
-
-    const spotlightHTML = state.heroSpotlightMode === 'custom'
-      ? `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-2xl overflow-hidden">
-          <div class="flex items-center justify-between mb-3">
-            
-            <span class="text-[11px] text-indigo-200 font-medium">Spotlight</span>
-          </div>
-          ${state.heroCustomImage ? `<div class="aspect-[16/10] rounded-2xl overflow-hidden mb-4 border border-white/10"><img src="${state.heroCustomImage}" alt="${state.heroCustomTitle}" class="w-full h-full object-cover"></div>` : `<div class="aspect-[16/10] rounded-2xl mb-4 bg-gradient-to-br from-indigo-500/40 to-fuchsia-500/30 border border-white/15 flex items-center justify-center p-6 text-center"><p class="text-2xl font-extrabold text-white leading-tight">${state.heroCustomTitle}</p></div>`}
-          <h3 class="text-base font-bold text-white leading-snug">${state.heroCustomTitle}</h3>
-          <p class="text-sm text-slate-300 mt-1.5 mb-4">${state.heroCustomSubtitle}</p>
-          <button onclick="goShop('')" class="w-full bg-white hover:bg-indigo-50 text-slate-900 font-bold py-2.5 rounded-xl text-sm transition shadow">Explore Offer →</button>
-        </div>`
-      : `<div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-2xl">
-          <div class="flex items-center justify-between mb-2">
-            <span class="inline-flex items-center gap-1.5 bg-rose-500/90 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">🔥 Best Seller</span>
-            ${spotDisc > 0 ? `<span class="bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-bold px-2.5 py-0.5 rounded-full">Save ${spotDisc}%</span>` : ''}
-          </div>
-          <button onclick="openProduct(${spotProduct.id})" class="block w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-800 border border-white/10 group mb-2.5">
-            ${productThumbHTML(spotProduct, 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105')}
-          </button>
-          <div class="flex items-center justify-between text-xs text-indigo-200 mb-1">
-            <span>${spotProduct.category} · ${spotProduct.brand}</span>
-            
-          </div>
-          <button onclick="openProduct(${spotProduct.id})" class="text-left text-sm font-bold text-white hover:text-indigo-200 transition line-clamp-1">${spotProduct.name}</button>
-          <div class="mt-1.5 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-lg font-extrabold text-white">${fmt(spotProduct.price)}</span>
-              ${spotProduct.comparePrice ? `<span class="text-xs text-slate-400 line-through ml-1.5">${fmt(spotProduct.comparePrice)}</span>` : ''}
-            </div>
-            <button onclick="addToCart(${spotProduct.id})" class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow-lg">Quick Add +</button>
-          </div>
-          <div class="flex items-center justify-center gap-1.5 mt-2.5">
-            ${state.products.slice(0, 4).map(p => `<button onclick="state.heroProductId=${p.id};state.heroSpotlightMode='product';renderStore()" title="${p.name}" class="h-1.5 rounded-full transition-all ${p.id===spotProduct.id ? 'w-6 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/60'}"></button>`).join('')}
-          </div>
-        </div>`;
-
-    el.innerHTML = `
-      <div class="fade-in">
-        <section class="relative bg-slate-950 text-white py-6 sm:py-8 px-4 sm:px-6 overflow-hidden">
-          <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/25 rounded-full blur-3xl"></div>
-          <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl"></div>
-
-          <div class="relative max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div class="lg:col-span-7">
-              <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                NEW SEASON COLLECTION · 2026
-              </span>
-              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-                Everything You Need,<br class="hidden sm:inline"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-white">Delivered Fast.</span>
-              </h1>
-              <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed mb-5">
-                Curated electronics, fashion, and lifestyle essentials backed by verified quality, 7-day easy returns, and Cash on Delivery across Bangladesh.
-              </p>
-              <div class="flex flex-wrap items-center gap-3 mb-4">
-                <button onclick="goShop('')" class="bg-white text-slate-900 font-bold px-5 py-2.5 text-sm rounded-xl hover:bg-indigo-50 transition shadow-xl">Shop Collection →</button>
-              </div>
-              <div class="inline-flex items-center gap-2 text-xs text-slate-300 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
-                <span>First order offer:</span>
-                <span class="font-mono font-bold text-indigo-200 tracking-wide">WELCOME10</span>
-                <span class="text-slate-400">· 10% off ৳1,000+</span>
-              </div>
-            </div>
-            <div class="lg:col-span-5 w-full max-w-xs mx-auto lg:mr-0">
-              ${spotlightHTML}
-            </div>
-          </div>
-        </section>
-
-        <!-- Trust Strip -->
-        <section class="bg-white border-b border-slate-200">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
-              </div>
-              <div><p class="font-bold text-slate-900 text-xs sm:text-sm">Fast Delivery</p><p class="text-[11px] text-slate-500">Inside Dhaka ৳60 · Outside ৳120</p></div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div><p class="font-bold text-slate-900 text-xs sm:text-sm">100% Authentic</p><p class="text-[11px] text-slate-500">Quality checked before dispatch</p></div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              </div>
-              <div><p class="font-bold text-slate-900 text-xs sm:text-sm">7-Day Easy Return</p><p class="text-[11px] text-slate-500">Hassle-free exchange guarantee</p></div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              </div>
-              <div><p class="font-bold text-slate-900 text-xs sm:text-sm">Secure Checkout</p><p class="text-[11px] text-slate-500">bKash, Nagad, Card &amp; COD</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            ${categories.map(c => {
-              const count = state.products.filter(p => p.category === c).length;
-              return `<button onclick="goShop('${c}')" class="bg-white border border-slate-200 rounded-2xl p-4 hover:shadow-md hover:border-indigo-300 transition text-left flex items-center justify-between group">
-                <div>
-                  <h3 class="font-bold text-sm text-slate-900 group-hover:text-indigo-700 transition">${c}</h3>
-                  <p class="text-xs text-slate-500 mt-0.5">${count} products</p>
-                </div>
-                <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xs font-bold transition">→</span>
-              </button>`;
-            }).join('')}
-          </div>
-        </section>
-
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-12">
-          <div class="flex items-end justify-between mb-6">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Top Picks</p>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Featured Products</h2>
-            </div>
-            <button onclick="goShop('')" class="text-sm font-semibold text-indigo-600 hover:underline">View all catalog →</button>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            ${featured.map(productCardHTML).join('')}
-          </div>
-        </section>
-
-        </section>
-      </div>`;
+    const spot = state.products.find(p => p.id === state.heroProductId) || state.products[0];
+    const custom = state.heroSpotlightMode === 'custom';
+    const categories = [...new Set(state.products.map(p => p.category).filter(Boolean))];
+    const categoryIcon = c => ({'Electronics':'electronics','Fashion':'fashion','Home & Living':'homeLiving','Accessories':'accessories'})[c] || 'grid';
+    const feature = custom ? `<div class="hero-feature">
+      <div class="hero-photo">${state.heroCustomImage ? `<img src="${uiText(state.heroCustomImage)}" alt="${uiText(state.heroCustomTitle)}">` : spot ? productThumbHTML(spot) : ''}</div>
+      <div class="hero-meta"><div><strong>${uiText(state.heroCustomTitle)}</strong><small>${uiText(state.heroCustomBadge)}</small></div></div>
+    </div>` : spot ? `<div class="hero-feature">
+      <button type="button" class="hero-photo" onclick="openProduct(${spot.id})" aria-label="View ${uiText(spot.name)}">${productThumbHTML(spot)}</button>
+      <div class="hero-meta"><div><strong>${uiText(spot.name)}</strong><small>${uiText(spot.brand)} · ${fmt(spot.price)}</small></div>
+      <div class="hero-controls" aria-label="Featured product">${state.products.slice(0, 4).map((p, i) => `<button type="button" onclick="state.heroProductId=${p.id};state.heroSpotlightMode='product';renderStore()" aria-label="Show ${uiText(p.name)}" aria-pressed="${p.id === spot.id}">${i + 1}</button>`).join('')}</div></div>
+    </div>` : '';
+    el.innerHTML = `<div class="store-page fade-in">
+      <section class="home-hero">
+        <div class="hero-copy"><span class="eyebrow">${custom ? uiText(state.heroCustomBadge) : 'Haatori collection'}</span>
+          <h1>${custom ? uiText(state.heroCustomTitle) : 'Everyday essentials'}</h1>
+          <p>${custom ? uiText(state.heroCustomSubtitle) : 'Explore curated electronics, fashion and home finds, delivered across Bangladesh.'}</p>
+          <button type="button" class="ui-primary" onclick="goShop('')">Shop collection ${uiIcon('arrow')}</button>
+          <div class="hero-offer">Cart offer: <strong>WELCOME10</strong> for 10% off BDT 1,000+</div>
+        </div>${feature}
+      </section>
+      <section class="service-strip" aria-label="Store services">
+        <div class="service-item">${uiIcon('truck')}<div><strong>Nationwide delivery</strong><small>Inside Dhaka BDT ${state.shippingInside} · Outside BDT ${state.shippingOutside}</small></div></div>
+        <div class="service-item">${uiIcon('shield')}<div><strong>Quality checked</strong><small>Before dispatch</small></div></div>
+        <div class="service-item">${uiIcon('wallet')}<div><strong>Cash on delivery</strong><small>Available at checkout</small></div></div>
+      </section>
+      <section class="home-section"><div class="section-heading"><h2>Categories</h2></div>
+        <div class="category-list">${categories.map(c => `<button type="button" onclick="goShop(this.dataset.category)" data-category="${uiText(c)}">${uiIcon(categoryIcon(c))}${uiText(c)}</button>`).join('')}</div>
+      </section>
+      <section class="home-section"><div class="section-heading"><h2>Featured products</h2>
+        <button type="button" class="text-action" onclick="goShop('')">View all ${uiIcon('arrow')}</button></div>
+        <div class="product-grid">${featured.map(productCardHTML).join('')}</div>
+      </section>
+    </div>`;
   } else if (state.storeView === 'shop') {
     let list = [...state.products];
     if (state.searchQuery) {
@@ -553,7 +781,7 @@ function renderStore() {
           <button onclick="applyShopFilters()" class="w-full bg-indigo-600 text-white py-2.5 rounded-xl font-semibold hover:bg-indigo-700">Apply Filters</button>
         </aside>
         <div class="lg:col-span-3">
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="product-grid shop-results">
             ${list.length ? list.map(productCardHTML).join('') : '<div class="col-span-full bg-white border rounded-2xl p-10 text-center text-slate-500">No products match your filter.</div>'}
           </div>
         </div>
@@ -562,8 +790,8 @@ function renderStore() {
     const items = state.products.filter(p => state.wishlist.includes(p.id));
     el.innerHTML = `
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 fade-in">
-        <h1 class="text-2xl font-extrabold mb-6">Saved Wishlist (${items.length})</h1>
-        ${items.length ? `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">${items.map(productCardHTML).join('')}</div>` : `<div class="bg-white border rounded-2xl p-12 text-center text-slate-500">No saved products yet. Tap the heart icon on any item to save it.</div>`}
+        <h1 class="text-2xl font-extrabold mb-6">Wishlist (${items.length})</h1>
+        ${items.length ? `<div class="product-grid shop-results">${items.map(productCardHTML).join('')}</div>` : `<div class="bg-white border rounded-2xl p-12 text-center text-slate-500">No saved products yet. Tap the heart icon on any item to save it.</div>`}
       </div>`;
   } else if (state.storeView === 'product') {
     const p = state.products.find(x => x.id === state.selectedProductId);
@@ -572,7 +800,7 @@ function renderStore() {
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
         <button onclick="goShop('')" class="text-sm text-indigo-600 hover:underline mb-4 inline-block font-medium">← Back to Shop</button>
         <div class="bg-white border border-slate-200 rounded-2xl p-6 grid md:grid-cols-2 gap-8 shadow-sm">
-          <div class="aspect-[4/3] rounded-xl bg-slate-100 overflow-hidden">${productThumbHTML(p)}</div>
+          <div class="detail-photo">${productThumbHTML(p)}</div>
           <div class="flex flex-col">
             <div class="flex items-center justify-between text-xs">
               <span class="uppercase font-bold text-indigo-600">${p.category} · ${p.brand}</span>
@@ -589,7 +817,7 @@ function renderStore() {
             <div class="mt-auto pt-6 flex gap-3">
               <button onclick="addToCart(${p.id}, 1)" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold shadow-sm">Add to Cart</button>
               <button onclick="toggleWishlist(${p.id})" class="border border-slate-300 px-4 py-3 rounded-xl font-semibold hover:bg-slate-50">
-                ${state.wishlist.includes(p.id) ? '♥ Saved' : '♡ Save'}
+                ${uiIcon('heart')} ${state.wishlist.includes(p.id) ? 'Saved' : 'Save'}
               </button>
             </div>
           </div>
@@ -610,9 +838,9 @@ function renderStore() {
             <div class="lg:col-span-2 space-y-3">
               ${state.cart.map(item => {
                 const p = state.products.find(x => x.id === item.productId);
-                return `<div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                return `<div class="cart-line bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4">
                   <div class="flex items-center gap-4">
-                    <div class="w-20 h-16 rounded-xl overflow-hidden bg-slate-100 shrink-0">${productThumbHTML(p)}</div>
+                    <div class="cart-photo">${productThumbHTML(p)}</div>
                     <div>
                       <p class="font-bold text-sm sm:text-base">${p.name}</p>
                       <p class="text-xs text-indigo-700 font-bold mt-0.5">${fmt(p.price)}</p>
@@ -648,6 +876,10 @@ function renderStore() {
         <form id="checkoutForm" class="grid md:grid-cols-3 gap-6">
           <div class="md:col-span-2 bg-white border rounded-2xl p-6 space-y-4">
             <h2 class="font-bold text-lg">Shipping Details</h2>
+            <div id="checkoutAccountHint" class="checkout-account-hint">
+              <span id="checkoutAccountLabel">Log in to use your saved delivery details.</span>
+              <button id="checkoutAccountAction" type="button" onclick="openCustomerDialog()">Log in / Sign up</button>
+            </div>
             <div class="grid sm:grid-cols-2 gap-4">
               <input id="coName" required placeholder="Full Name" class="w-full border rounded-lg px-3 py-2 text-sm">
               <input id="coPhone" required placeholder="Phone Number" class="w-full border rounded-lg px-3 py-2 text-sm">
@@ -669,8 +901,8 @@ function renderStore() {
             </div>
             <div id="payBox" class="hidden border border-indigo-200 rounded-xl p-4 space-y-3 text-sm">
               <select id="coPayType" class="w-full border rounded-lg px-3 py-2 text-sm">
-                <option value="full">সম্পূর্ণ টাকা অগ্রিম দেব</option>
-                <option value="delivery">শুধু ডেলিভারি চার্জ অগ্রিম দেব</option>
+                <option value="full">Pay the full amount in advance</option>
+                <option value="delivery">Pay the delivery charge in advance</option>
               </select>
               <p id="payHelp"></p>
               <input id="coSender" inputmode="numeric" class="w-full border rounded-lg px-3 py-2 text-sm">
@@ -699,9 +931,9 @@ function renderStore() {
       const amount = $('coPayType').value === 'full' ? sub - disc + ship : ship;
       const card = m === 'card';
       $('payHelp').innerHTML = card
-        ? `<a href="${esc(state.payCardLink)}" target="_blank" rel="noopener" class="font-bold text-indigo-600 underline">এই লিংকে কার্ড দিয়ে ${fmt(amount)} পে করুন</a>, তারপর নিচে তথ্য দিন।`
-        : `<strong>${esc(state[PAY[m][1]])}</strong> নম্বরে <strong>${fmt(amount)}</strong> Send Money করুন, তারপর নিচে তথ্য দিন।`;
-      $('coSender').placeholder = card ? 'আপনার মোবাইল নম্বর' : 'যে নম্বর থেকে টাকা পাঠিয়েছেন';
+        ? `<a href="${esc(state.payCardLink)}" target="_blank" rel="noopener" class="font-bold text-indigo-600 underline">Pay by card using this link for ${fmt(amount)} then enter your details</a>. Then enter your details.`
+        : `<strong>${esc(state[PAY[m][1]])}</strong> to <strong>${fmt(amount)}</strong> using Send Money. Then enter your details.`;
+      $('coSender').placeholder = card ? 'Your mobile number' : 'Number used to send the payment';
     };
     document.querySelectorAll('input[name="coPay"], #coPayType, #coZone').forEach(x => x.addEventListener('change', updatePay));
 
@@ -736,7 +968,7 @@ function renderStore() {
         date: new Date().toISOString().slice(0,10),
         items: itemsText
       };
-      const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+      const btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       submitOrder(order).then(() => {
       state.cart = [];
       state.couponCode = null;
@@ -744,8 +976,9 @@ function renderStore() {
       state.lastOrder = ordNum;
       renderStore();
       showToast('Order placed!');
-      }).catch(() => { btn.disabled = false; showToast('অর্ডার পাঠানো যায়নি, আবার চেষ্টা করুন'); });
+      }).catch(() => { btn.disabled = false; btn.removeAttribute('aria-busy'); showToast('Order could not be submitted. Please try again.'); });
     });
+    setupCheckoutCustomer();
   } else if (state.storeView === 'success') {
     el.innerHTML = `
       <div class="max-w-lg mx-auto px-4 py-16 text-center fade-in">
@@ -753,7 +986,7 @@ function renderStore() {
           <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl font-bold">✓</div>
           <h1 class="text-2xl font-extrabold">Order Confirmed!</h1>
           <p class="text-slate-600 mt-2">Order Number: <strong class="font-mono">${state.lastOrder}</strong></p>
-          <p class="text-sm text-slate-500 mt-2">অর্ডার কনফার্ম করতে আমরা ফোন করব।</p>
+          <p class="text-sm text-slate-500 mt-2">We will call to confirm your order.</p>
           <div class="mt-6 flex justify-center gap-3">
             <button onclick="state.storeView='home';renderStore()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold">Back Home</button>
           </div>
@@ -787,13 +1020,13 @@ function applyCoupon() {
     state.couponCode = 'WELCOME10';
     showToast('WELCOME10 applied (10% off)!');
   } else {
-    showToast('Use WELCOME10 on orders of ৳1,000+');
+    showToast('Use WELCOME10 on orders of BDT 1,000+');
   }
   renderStore();
 }
 
 /* PAYMENT & DISCOUNT */
-const PAY = { bkash: ['বিকাশ','payBkash'], nagad: ['নগদ','payNagad'], rocket: ['রকেট','payRocket'], upay: ['উপায়','payUpay'], card: ['কার্ড','payCardLink'] };
+const PAY = { bkash: ['bKash','payBkash'], nagad: ['Nagad','payNagad'], rocket: ['Rocket','payRocket'], upay: ['Upay','payUpay'], card: ['Card','payCardLink'] };
 function payMethods() { return Object.entries(PAY).filter(([, [, key]]) => state[key]).map(([v, [label]]) => [v, label]); }
 function setDiscount(list, pct) {
   list.forEach(p => {
@@ -804,10 +1037,10 @@ function setDiscount(list, pct) {
 }
 function applyDiscount(list, value) {
   const pct = Number(value);
-  if (value === '' || !(pct >= 0 && pct <= 90)) return showToast('০ থেকে ৯০ এর মধ্যে % লিখুন');
+  if (value === '' || !(pct >= 0 && pct <= 90)) return showToast('Enter a discount between 0 and 90%.');
   setDiscount(list, pct);
   renderAdminTab();
-  showToast(`${list.length}টি প্রোডাক্টে ${pct}% ডিসকাউন্ট`);
+  showToast(`${list.length} products received a ${pct}% discount`);
 }
 function rowDiscount(id) { applyDiscount(state.products.filter(p => p.id === id), document.getElementById('d' + id).value); }
 function bulkDiscount() {
@@ -817,7 +1050,7 @@ function bulkDiscount() {
 function verifyPayment(idx) {
   const o = state.orders[idx];
   o.paymentStatus = o.payType === 'full' ? 'paid' : 'partial';
-  if (useCloud) db.collection('orders').doc(o.number).update({ paymentStatus: o.paymentStatus }).catch(err => showToast('সেভ হয়নি: ' + err.code));
+  if (useCloud) db.collection('orders').doc(o.number).update({ paymentStatus: o.paymentStatus }).catch(err => showToast('Could not save: ' + err.code));
   renderAdminTab();
 }
 
@@ -829,7 +1062,11 @@ function renderAdminShell() {
 }
 
 function renderAdminTab() {
-  const titles = { dashboard: 'Executive Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings' };
+  document.querySelectorAll('.admin-tab-m').forEach(button => {
+    if (button.dataset.adminTab === state.adminTab) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings' };
   document.getElementById('adminPageTitle').textContent = titles[state.adminTab];
   document.querySelectorAll('.admin-tab').forEach(btn => {
     const active = btn.dataset.adminTab === state.adminTab;
@@ -885,10 +1122,10 @@ function renderAdminTab() {
       data: {
         labels: lastMonths().map(m => m.label),
         datasets: [{
-          label: 'Revenue (৳)',
+          label: 'Revenue (BDT)',
           data: lastMonths().map(m => state.orders.filter(o => o.paymentStatus === 'paid' && String(o.date).startsWith(m.key)).reduce((t, o) => t + o.total, 0)),
-          borderColor: '#4f46e5',
-          backgroundColor: 'rgba(79,70,229,0.12)',
+          borderColor: '#11685b',
+          backgroundColor: 'rgba(17,104,91,0.12)',
           fill: true,
           tension: 0.35
         }]
@@ -906,7 +1143,7 @@ function renderAdminTab() {
                 <td class="p-3 font-mono font-medium">${o.number}</td>
                 <td>${o.customer}<br><span class="text-xs text-slate-400">${o.phone}</span></td>
                 <td class="text-xs text-slate-600 max-w-xs">${o.items}</td>
-                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">টাকা পেয়েছি</button>` : ''}</td>
+                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">Confirm payment</button>` : ''}</td>
                 <td class="font-semibold">${fmt(o.total)}</td>
                 <td class="p-3">
                   <select onchange="updateOrderStatus(${idx}, this.value)" class="border rounded-lg px-2 py-1 text-xs">
@@ -955,8 +1192,8 @@ function renderAdminTab() {
             ${['Electronics','Fashion','Home & Living','Accessories'].map(c => `<option ${editing && editing.category===c ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
           <div class="grid grid-cols-3 gap-2">
-            <input id="npPrice" type="number" required placeholder="Price ৳" value="${editing ? editing.price : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
-            <input id="npCompare" type="number" placeholder="Old ৳" value="${editing && editing.comparePrice ? editing.comparePrice : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
+            <input id="npPrice" type="number" required placeholder="Price BDT " value="${editing ? editing.price : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
+            <input id="npCompare" type="number" placeholder="Old BDT " value="${editing && editing.comparePrice ? editing.comparePrice : ''}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
             <input id="npStock" type="number" required placeholder="Stock" value="${editing ? editing.stock : 15}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
           </div>
           <textarea id="npDesc" rows="2" placeholder="Short description" class="w-full border rounded-lg px-3 py-2 text-sm">${editing ? editing.desc : ''}</textarea>
@@ -967,11 +1204,11 @@ function renderAdminTab() {
 
         <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 overflow-x-auto">
           <div class="flex flex-wrap items-center gap-2 mb-4 text-sm">
-            <span class="font-bold">ডিসকাউন্ট দিন:</span>
-            <select id="bulkCat" class="border rounded-lg px-2 py-1.5"><option value="">সব প্রোডাক্ট</option>${['Electronics','Fashion','Home & Living','Accessories'].map(c => `<option>${c}</option>`).join('')}</select>
+            <span class="font-bold">Set discount</span>
+            <select id="bulkCat" class="border rounded-lg px-2 py-1.5"><option value="">All products</option>${['Electronics','Fashion','Home & Living','Accessories'].map(c => `<option>${c}</option>`).join('')}</select>
             <input id="bulkPct" type="number" min="0" max="90" placeholder="%" class="border rounded-lg px-2 py-1.5 w-20">
             <button type="button" onclick="bulkDiscount()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-semibold">Apply</button>
-            <span class="text-xs text-slate-500">০ দিলে ডিসকাউন্ট উঠে যাবে</span>
+            <span class="text-xs text-slate-500">Enter 0 to remove the discount.</span>
           </div>
           <table class="w-full text-sm text-left">
             <thead class="border-b text-slate-500"><tr><th class="py-2">Product</th><th>SKU</th><th>Price</th><th>Discount %</th><th>Stock</th><th class="text-right">Action</th></tr></thead>
@@ -989,7 +1226,7 @@ function renderAdminTab() {
                   </td>
                   <td class="font-mono text-xs">${p.sku}</td>
                   <td class="font-semibold">${fmt(p.price)}</td>
-                  <td class="whitespace-nowrap"><input id="d${p.id}" type="number" min="0" max="90" value="${p.comparePrice > p.price ? Math.round((1 - p.price / p.comparePrice) * 100) : 0}" class="border rounded-lg px-2 py-1 w-16 text-xs"> <button type="button" onclick="rowDiscount(${p.id})" class="text-xs font-semibold text-emerald-600 hover:underline">দিন</button></td>
+                  <td class="whitespace-nowrap"><input id="d${p.id}" type="number" min="0" max="90" value="${p.comparePrice > p.price ? Math.round((1 - p.price / p.comparePrice) * 100) : 0}" class="border rounded-lg px-2 py-1 w-16 text-xs"> <button type="button" onclick="rowDiscount(${p.id})" class="text-xs font-semibold text-emerald-600 hover:underline">Apply</button></td>
                   <td>${p.stock <= 5 ? `<span class="text-rose-600 font-bold">${p.stock}</span>` : p.stock}</td>
                   <td class="text-right space-x-2 whitespace-nowrap">
                     <button onclick="startEditProduct(${p.id})" class="text-xs font-semibold text-indigo-600 hover:underline">Edit</button>
@@ -1059,11 +1296,11 @@ function renderAdminTab() {
           <h2 class="font-bold text-lg">Store &amp; Shipping Settings</h2>
           <div><label class="block text-sm font-medium mb-1">Store Name</label><input id="stName" value="${state.storeName}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
           <div class="grid grid-cols-2 gap-4">
-            <div><label class="block text-sm font-medium mb-1">Inside Dhaka (৳)</label><input id="stIn" type="number" value="${state.shippingInside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-            <div><label class="block text-sm font-medium mb-1">Outside Dhaka (৳)</label><input id="stOut" type="number" value="${state.shippingOutside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            <div><label class="block text-sm font-medium mb-1">Inside Dhaka (BDT)</label><input id="stIn" type="number" value="${state.shippingInside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            <div><label class="block text-sm font-medium mb-1">Outside Dhaka (BDT)</label><input id="stOut" type="number" value="${state.shippingOutside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
           </div>
-          <h3 class="font-bold text-sm pt-2">পেমেন্ট নম্বর (খালি রাখলে কাস্টমার দেখবে না)</h3>
-          ${Object.values(PAY).map(([label, key]) => `<div><label class="block text-sm font-medium mb-1">${label}</label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https:// পেমেন্ট গেটওয়ে লিংক' : '01XXXXXXXXX'}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>`).join('')}
+          <h3 class="font-bold text-sm pt-2">Payment numbers (leave blank to hide from customers)</h3>
+          ${Object.values(PAY).map(([label, key]) => `<div><label class="block text-sm font-medium mb-1">${label}</label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https://payment.example.com' : '01XXXXXXXXX'}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>`).join('')}
           <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save Store Settings</button>
         </form>
 
@@ -1103,7 +1340,7 @@ function renderAdminTab() {
       state.shippingInside = Number(document.getElementById('stIn').value);
       state.shippingOutside = Number(document.getElementById('stOut').value);
       Object.values(PAY).forEach(([, key]) => state[key] = document.getElementById(key).value.trim());
-      if (state.payCardLink && !state.payCardLink.startsWith('https://')) { state.payCardLink = ''; showToast('কার্ড লিংক https:// দিয়ে শুরু হতে হবে'); renderAdminTab(); return; }
+      if (state.payCardLink && !state.payCardLink.startsWith('https://')) { state.payCardLink = ''; showToast('The card link must start with https://'); renderAdminTab(); return; }
       showToast('Store settings updated!');
     });
 
@@ -1142,8 +1379,16 @@ function updateOrderStatus(idx, newStatus) {
 
 /* EVENT WIRING */
 document.getElementById('btnModeStore').addEventListener('click', () => switchMode('store'));
-document.getElementById('btnModeAdmin').addEventListener('click', () => switchMode('admin'));
-document.getElementById('navLogo').addEventListener('click', () => { state.storeView = 'home'; renderStore(); });
+document.getElementById('btnModeAdmin').addEventListener('click', () => { if (state.adminLoggedIn) switchMode('admin'); });
+document.getElementById('headerAdminEntry').addEventListener('click', () => switchMode(state.mode === 'admin' ? 'store' : 'admin'));
+document.getElementById('headerSignOut').addEventListener('click', async () => {
+  const button = document.getElementById('headerSignOut');
+  button.disabled = true; button.setAttribute('aria-busy', 'true');
+  try { await signOutAdmin(); switchMode('store'); }
+  catch (_) { showToast('Sign out failed. Please try again.'); }
+  finally { button.disabled = false; button.removeAttribute('aria-busy'); }
+});
+document.getElementById('navLogo').addEventListener('click', () => { state.storeView = 'home'; switchMode('store'); });
 document.getElementById('navHome').addEventListener('click', () => { state.storeView = 'home'; renderStore(); });
 document.getElementById('navShop').addEventListener('click', () => goShop(''));
 document.getElementById('navWish').addEventListener('click', () => { state.storeView = 'wishlist'; renderStore(); });
@@ -1161,7 +1406,7 @@ document.getElementById('headerSearch').addEventListener('keydown', (e) => {
   }
 });
 document.getElementById('adminBackStore').addEventListener('click', () => switchMode('store'));
-document.getElementById('adminLogout').addEventListener('click', () => { signOutAdmin(); switchMode('store'); });
+document.getElementById('adminLogout').addEventListener('click', () => document.getElementById('headerSignOut').click());
 document.querySelectorAll('.admin-tab, .admin-tab-m').forEach(btn => {
   btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderAdminTab(); });
 });
@@ -1169,6 +1414,9 @@ document.querySelectorAll('.admin-tab, .admin-tab-m').forEach(btn => {
 /* THEME (DARK / LIGHT) */
 function applyTheme(isDark) {
   document.documentElement.classList.toggle('dark', isDark);
+  const themeButton = document.getElementById('btnThemeToggle');
+  themeButton.setAttribute('aria-pressed', String(isDark));
+  themeButton.setAttribute('aria-label', isDark ? 'Switch to day mode' : 'Switch to night mode');
   try { localStorage.setItem('amarshop_dark', isDark ? '1' : '0'); } catch (_) {}
 }
 function toggleTheme() {
@@ -1180,6 +1428,27 @@ try {
 document.getElementById('btnThemeToggle').addEventListener('click', toggleTheme);
 
 
+document.getElementById('adminVerifyEmail').addEventListener('click', async () => {
+  if (!auth?.currentUser || auth.currentUser.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+  const button = document.getElementById('adminVerifyEmail');
+  button.disabled = true;
+  try { await auth.currentUser.sendEmailVerification(); showToast('Verification email sent. Open the link, then sign in again.'); }
+  catch (_) { showToast('Could not send the verification email.'); }
+  finally { button.disabled = false; }
+});
+document.getElementById('adminResetPassword').addEventListener('click', async () => {
+  const email = document.getElementById('adminEmail').value.trim();
+  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) { showToast('Enter the admin email address.'); return; }
+  if (!auth) { showToast('Firebase is unavailable.'); return; }
+  const button = document.getElementById('adminResetPassword');
+  button.disabled = true; button.setAttribute('aria-busy', 'true');
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showToast('Password reset email sent.');
+    setTimeout(() => { button.disabled = false; }, 60000);
+  } catch (_) { showToast('Could not send the email. Please try again.'); button.disabled = false; }
+  finally { button.removeAttribute('aria-busy'); }
+});
 /* ===== DATA SYNC ===== */
 const useCloud = !!FIREBASE_CONFIG.apiKey;
 let db, auth, ready = !useCloud, seen = {}, unsubOrders, cfgExists = null, prodEmpty = null;
@@ -1197,9 +1466,7 @@ function refresh() {
 }
 function setAdmin(on) {
   state.adminLoggedIn = on;
-  document.getElementById('adminTopBar').style.display = on ? '' : 'none';
-  if (!on) applyTheme(false);
-  else { try { applyTheme(localStorage.getItem('amarshop_dark') === '1'); } catch (_) {} }
+  syncHeaderControls();
   if (state.mode === 'admin') renderAdminShell();
 }
 function shrink(src) {
@@ -1226,12 +1493,12 @@ async function persist() {
       if (seen[path] !== j) { await db.doc(path).set(JSON.parse(j)); seen[path] = j; }
     }
     for (const path of Object.keys(seen)) if (!now[path]) { await db.doc(path).delete(); delete seen[path]; }
-  } catch (err) { showToast('সেভ হয়নি: ' + (err.code || err.message)); }
+  } catch (err) { showToast('Could not save: ' + (err.code || err.message)); }
 }
 ['click','submit','change'].forEach(t => document.getElementById('adminShell').addEventListener(t, () => setTimeout(persist, 50)));
 
 async function submitOrder(order) {
-  if (useCloud) return db.collection('orders').doc(order.number).set(order);
+  if (useCloud) return (customer.user && customer.db ? customer.db : db).collection('orders').doc(order.number).set(order);
   state.orders.unshift(order);
   const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
   saved.orders = state.orders; localStorage.setItem(KEY, JSON.stringify(saved));
@@ -1245,7 +1512,7 @@ function updateOrderStatus(idx, status) {
     o.stockDone = true;
   }
   if (useCloud) db.collection('orders').doc(o.number).update({ status: o.status, paymentStatus: o.paymentStatus, stockDone: !!o.stockDone })
-    .catch(err => showToast('সেভ হয়নি: ' + err.code));
+    .catch(err => showToast('Could not save: ' + err.code));
   showToast(`Order ${o.number} → ${status}`);
 }
 function cleanOrder(d) {
@@ -1258,28 +1525,44 @@ function cleanOrder(d) {
 function seed() {
   if (state.adminLoggedIn && cfgExists === false && prodEmpty) { seen = {}; persist(); }
 }
-function signOutAdmin() { if (useCloud) auth.signOut(); else { sessionStorage.removeItem('amarshop_admin'); setAdmin(false); } }
+async function signOutAdmin() { if (useCloud) { if (!auth) throw Error('Auth unavailable'); await auth.signOut(); } else { sessionStorage.removeItem('amarshop_admin'); } setAdmin(false); }
 document.getElementById('adminLoginForm').addEventListener('submit', e => {
   e.preventDefault();
   const em = document.getElementById('adminEmail').value.trim(), pw = document.getElementById('adminPass').value;
   const err = document.getElementById('adminLoginErr'); err.classList.add('hidden');
-  const fail = () => { err.textContent = 'ইমেইল বা পাসওয়ার্ড ঠিক নেই।'; err.classList.remove('hidden'); };
-  if (!useCloud) { sessionStorage.setItem('amarshop_admin', '1'); setAdmin(true); return; }
+  const fail = () => { err.textContent = 'Incorrect email or password.'; err.classList.remove('hidden'); };
+  if (!useCloud) { err.textContent = 'Firebase Authentication must be configured.'; err.classList.remove('hidden'); return; }
   if (em.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return fail();
-  auth.signInWithEmailAndPassword(em, pw).then(() => e.target.reset()).catch(fail);
+  if (!auth) { showToast('Store connection unavailable. Please try again later.'); return; }
+  const button = e.target.querySelector('[type=submit]');
+  button.disabled = true; button.setAttribute('aria-busy', 'true');
+  auth.signInWithEmailAndPassword(em, pw).then(async result => {
+    await result.user.reload();
+    if (!result.user.emailVerified) {
+      err.textContent = 'Verify your admin email. Use the button below to request a verification link.';
+      err.classList.remove('hidden');
+      document.getElementById('adminVerifyEmail').hidden = false;
+      return;
+    }
+    await result.user.getIdToken(true);
+    setAdmin(true);
+    e.target.reset();
+  }).catch(fail).finally(() => {
+    button.disabled = false; button.removeAttribute('aria-busy');
+  });
 });
 
 function startData() {
   if (!useCloud) {
     const load = () => { try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {} };
     load();
-    document.getElementById('loginNote').textContent = 'টেস্ট মোড: Firebase যুক্ত হয়নি। যেকোনো ইমেইল-পাসওয়ার্ডে ঢোকা যাবে, পরিবর্তন শুধু এই ব্রাউজারে থাকবে।';
+    document.getElementById('loginNote').textContent = 'Firebase is not connected. Administrator access is unavailable.';
     window.addEventListener('storage', () => { load(); refresh(); });
-    if (sessionStorage.getItem('amarshop_admin')) setAdmin(true);
+    // Admin access requires Firebase Authentication.
     return;
   }
   firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); auth = firebase.auth();
-  const oops = err => showToast('ডেটা লোড হয়নি: ' + err.code);
+  const oops = err => showToast('Could not load data: ' + err.code);
   db.doc('shop/config').onSnapshot(d => {
     cfgExists = d.exists;
     if (d.exists) { Object.assign(state, d.data()); seen['shop/config'] = JSON.stringify(Object.fromEntries(CFG.map(k => [k, state[k]]))); }
@@ -1295,9 +1578,13 @@ function startData() {
     }
     ready = true; seed(); refresh();
   }, oops);
-  auth.onAuthStateChanged(u => {
+  auth.onAuthStateChanged(async u => {
+    if (u?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      try { await u.reload(); await u.getIdToken(true); } catch (_) { u = null; }
+      if (u && auth.currentUser?.uid !== u.uid) return;
+    }
     if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-    const ok = !!u && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const ok = !!u?.email && u.emailVerified === true && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
     state.orders = [];
     setAdmin(ok);
     if (ok) { seed(); unsubOrders = db.collection('orders').onSnapshot(q => {
@@ -1353,6 +1640,7 @@ function restoreFromSnapshot(snap) {
   if (!snap) return;
   __restoringHistory = true;
   state.mode = snap.mode || 'store';
+  syncHeaderControls();
   state.storeView = snap.storeView || 'home';
   state.adminTab = snap.adminTab || 'dashboard';
   state.selectedProductId = snap.selectedProductId || null;
@@ -1410,8 +1698,272 @@ window.addEventListener('popstate', (e) => {
   }
 });
 
+
+// Keep focused controls visible when a mobile keyboard reduces the visual viewport.
+(() => {
+  const vv = window.visualViewport;
+  if (vv) {
+    const updateViewport = () => {
+      const focused = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+      const inset = focused ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+      document.documentElement.style.setProperty('--keyboard-inset', inset + 'px');
+      document.documentElement.classList.toggle('keyboard-open', inset > 100);
+      if (inset > 100) requestAnimationFrame(() => {
+        const el = document.activeElement;
+        if (el && el.getBoundingClientRect().bottom > vv.offsetTop + vv.height - 16) el.scrollIntoView({block:'center', behavior:'smooth'});
+      });
+    };
+    vv.addEventListener('resize', updateViewport);
+    vv.addEventListener('scroll', updateViewport);
+    document.addEventListener('focusin', updateViewport);
+    document.addEventListener('focusout', () => setTimeout(updateViewport, 100));
+  }
+})();
+
+// Keep customer phone authentication separate from the administrator session.
+const customer = {auth:null, db:null, app:null, user:null, profile:null, savedUid:null, busy:false,
+  confirmation:null, verifier:null, phone:'', step:'phone', resendUntil:0, timer:null};
+const customerFieldMap = {name:'customerName', phone:'customerPhone', city:'customerCity', address:'customerAddress', zone:'customerZone'};
+const customerCheckoutMap = {name:'coName', phone:'coPhone', city:'coCity', address:'coAddr', zone:'coZone'};
+const customerEl = id => document.getElementById(id);
+let customerReturnFocus = null;
+function closeCustomerDialog() {
+  customerEl('customerDialog').hidden = true;
+  clearCustomerVerifier();
+  customerReturnFocus?.focus();
+}
+function customerMessage(message, error = false) {
+  const el = customerEl('customerMessage');
+  el.textContent = message; el.classList.toggle('is-error', error);
+}
+function customerStep(step, message = '') {
+  customer.step = step;
+  customerEl('customerTitle').textContent = step === 'phone' ? 'Log in / Sign up' : step === 'code' ? 'Verify your number' : 'Your profile';
+  customerEl('customerPhoneForm').hidden = step !== 'phone';
+  customerEl('customerCodeForm').hidden = step !== 'code';
+  customerEl('customerProfileForm').hidden = step !== 'profile';
+  customerMessage(message);
+  if (step === 'profile') {
+    for (const [key,id] of Object.entries(customerFieldMap)) {
+      customerEl(id).value = key === 'phone' ? (customer.user?.phoneNumber || '') : (customer.profile?.[key] || (key === 'zone' ? 'inside_dhaka' : ''));
+    }
+  }
+  if (!customerEl('customerDialog').hidden) {
+    const focusId = step === 'phone' ? 'customerPhoneInput' : step === 'code' ? 'customerCode' : 'customerName';
+    customerEl(focusId).focus();
+  }
+}
+function openCustomerDialog() {
+  const dialog = customerEl('customerDialog');
+  customerStep(customer.user ? 'profile' : 'phone');
+  customerReturnFocus = document.activeElement;
+  dialog.hidden = false;
+  customerEl(customer.user ? 'customerName' : 'customerPhoneInput').focus();
+}
+function customerBusy(on) {
+  customer.busy = on;
+  customerEl('customerClose').disabled = on;
+  document.querySelectorAll('[data-customer-action], #customerPhoneForm button[type="submit"]').forEach(b => {
+    b.disabled = on;
+    if (b.type === 'submit') b.setAttribute('aria-busy', String(on));
+  });
+  if (!on) updateResendButton();
+}
+function normalizeCustomerPhone(raw) {
+  let n = raw.trim().replace(/[\s()-]/g, '');
+  if (/^01[3-9][0-9]{8}$/.test(n)) n = '+88' + n;
+  else if (/^8801[3-9][0-9]{8}$/.test(n)) n = '+' + n;
+  if (!/^\+[1-9][0-9]{7,14}$/.test(n)) throw Error('Enter a valid phone number, including the country code.');
+  return n;
+}
+function customerError(err) {
+  const messages = {
+    'auth/invalid-phone-number':'Enter a valid phone number with its country code.',
+    'auth/invalid-verification-code':'That code is incorrect. Try again.',
+    'auth/code-expired':'The code expired. Request a new one.',
+    'auth/session-expired':'The verification session expired. Request a new code.',
+    'auth/too-many-requests':'Too many attempts. Please try again later.',
+    'auth/quota-exceeded':'SMS quota exceeded. Please try again later.',
+    'auth/operation-not-allowed':'Phone authentication is not enabled for this store.',
+    'auth/unauthorized-domain':'This website is not an authorized Firebase domain.',
+    'auth/captcha-check-failed':'Verification failed. Please try again.',
+    'auth/network-request-failed':'Check your internet connection and try again.',
+    'permission-denied':'Profile access was denied. The store must configure Firestore Rules.'
+  };
+  return messages[err.code] || (err.code ? 'Could not complete the request. Please try again.' : err.message) || 'Please try again.';
+}
+function clearCustomerVerifier() {
+  if (customer.verifier) { try { customer.verifier.clear(); } catch (_) {} customer.verifier = null; }
+}
+function updateResendButton() {
+  const button = customerEl('customerResend');
+  const seconds = Math.max(0, Math.ceil((customer.resendUntil - Date.now()) / 1000));
+  button.disabled = customer.busy || seconds > 0;
+  button.textContent = seconds ? 'Resend code (' + seconds + 's)' : 'Resend code';
+  if (!seconds && customer.timer) { clearInterval(customer.timer); customer.timer = null; }
+}
+async function sendCustomerCode(phone) {
+  if (!customer.auth || !customer.app) throw Error('Phone sign-in is unavailable. Check the Firebase configuration.');
+  if (location.protocol === 'file:') throw Error('Open the hosted website on an authorized HTTPS domain to use phone sign-in.');
+  if (phone === customer.phone && customer.confirmation && Date.now() < customer.resendUntil) {
+    customerStep('code'); return;
+  }
+  clearCustomerVerifier();
+  customer.verifier = new firebase.auth.RecaptchaVerifier('customerRecaptcha', {size:'invisible'}, customer.app);
+  try {
+    customer.confirmation = await customer.auth.signInWithPhoneNumber(phone, customer.verifier);
+    customer.phone = phone;
+    customer.resendUntil = Date.now() + 60000;
+    if (customer.timer) clearInterval(customer.timer);
+    customer.timer = setInterval(updateResendButton, 1000);
+    customerEl('customerCodeHint').textContent = 'Enter the 6-digit code sent to ' + phone + '.';
+    customerEl('customerCode').value = '';
+    customerStep('code');
+  } catch (err) { clearCustomerVerifier(); throw err; }
+}
+function clearCustomerAutofill() {
+  for (const id of Object.values(customerCheckoutMap)) {
+    const el = customerEl(id);
+    if (!el?.dataset.profileFilled) continue;
+    delete el.dataset.profileFilled;
+    el.value = id === 'coZone' ? 'inside_dhaka' : '';
+    if (id === 'coZone') el.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+}
+function updateCheckoutCustomer() {
+  const hint = customerEl('checkoutAccountHint');
+  if (!hint) return;
+  customerEl('checkoutAccountLabel').textContent = customer.user ? 'Saved delivery details fill empty fields automatically.' : 'Log in to use your saved delivery details.';
+  customerEl('checkoutAccountAction').textContent = customer.user ? 'View profile' : 'Log in / Sign up';
+  if (!customer.user || !customer.profile) return;
+  for (const [key,id] of Object.entries(customerCheckoutMap)) {
+    const el = customerEl(id), value = key === 'phone' ? customer.user.phoneNumber : customer.profile[key];
+    if (!el || !value || el.dataset.userEdited || (key !== 'zone' && el.value.trim() && el.dataset.profileFilled !== customer.user.uid)) continue;
+    if (key === 'zone' && el.value === value) continue;
+    el.value = value; el.dataset.profileFilled = customer.user.uid;
+    if (key === 'zone') el.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+}
+function setupCheckoutCustomer() {
+  for (const id of Object.values(customerCheckoutMap)) {
+    const el = customerEl(id);
+    if (!el || el.dataset.customerBound) continue;
+    el.dataset.customerBound = '1';
+    const edited = e => { if (!e.isTrusted) return; el.dataset.userEdited = '1'; delete el.dataset.profileFilled; };
+    el.addEventListener('input', edited);
+    if (id === 'coZone') el.addEventListener('change', edited);
+  }
+  updateCheckoutCustomer();
+}
+function updateCustomerHeader() {
+  const button = customerEl('customerAccountButton');
+  button.querySelector('span').textContent = customer.user ? 'My account' : 'Log in / Sign up';
+  button.setAttribute('aria-label', customer.user ? 'My account' : 'Customer log in or sign up');
+  updateCheckoutCustomer();
+}
+async function loadCustomerProfile(user) {
+  const snap = await customer.db.doc('customers/' + user.uid).get();
+  if (customer.user?.uid !== user.uid || customer.savedUid === user.uid) return;
+  customer.profile = snap.exists ? snap.data() : null;
+  updateCheckoutCustomer();
+}
+function initCustomerAccounts() {
+  customerEl('customerAccountButton').addEventListener('click', openCustomerDialog);
+  customerEl('customerClose').addEventListener('click', () => {
+    if (!customer.busy) closeCustomerDialog();
+  });
+  document.addEventListener('keydown', e => {
+    const dialog = customerEl('customerDialog');
+    if (dialog.hidden || customer.busy) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeCustomerDialog(); }
+    if (e.key === 'Tab') {
+      const items = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea, select')]
+        .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+      if (!items.length) return;
+      if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+  customerEl('customerPhoneForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (customer.busy) return;
+    customerBusy(true); customerMessage('');
+    try { await sendCustomerCode(normalizeCustomerPhone(customerEl('customerPhoneInput').value)); }
+    catch (err) { customerMessage(customerError(err), true); }
+    finally { customerBusy(false); }
+  });
+  customerEl('customerResend').addEventListener('click', async () => {
+    if (customer.busy || Date.now() < customer.resendUntil) return;
+    customerBusy(true); customerMessage('');
+    try { await sendCustomerCode(customer.phone); customerMessage('A new code was sent.'); }
+    catch (err) { customerMessage(customerError(err), true); }
+    finally { customerBusy(false); }
+  });
+  customerEl('customerChangePhone').addEventListener('click', () => {
+    customer.confirmation = null; clearCustomerVerifier(); customerStep('phone');
+  });
+  customerEl('customerCodeForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (customer.busy || !customer.confirmation) return;
+    customerBusy(true); customerMessage('');
+    try {
+      const result = await customer.confirmation.confirm(customerEl('customerCode').value.trim());
+      customer.user = result.user; customer.confirmation = null; clearCustomerVerifier();
+      updateCustomerHeader();
+      await loadCustomerProfile(result.user);
+      if (customer.profile) { closeCustomerDialog(); showToast('Signed in successfully.'); }
+      else customerStep('profile', 'Complete your delivery details to finish your account.');
+    } catch (err) {
+      if (customer.user && !customer.confirmation) customerStep('profile');
+      customerMessage(customerError(err), true);
+    }
+    finally { customerBusy(false); }
+  });
+  customerEl('customerProfileForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (customer.busy || !customer.user) return;
+    const profile = {};
+    for (const [key,id] of Object.entries(customerFieldMap)) profile[key] = customerEl(id).value.trim();
+    profile.phone = customer.user.phoneNumber;
+    if (!profile.name || !profile.city || !profile.address || !profile.phone) { customerMessage('Complete all delivery details.', true); return; }
+    customerBusy(true); customerMessage('');
+    try {
+      await customer.db.doc('customers/' + customer.user.uid).set(profile);
+      customer.profile = profile; customer.savedUid = customer.user.uid;
+      updateCustomerHeader(); closeCustomerDialog(); showToast('Profile saved.');
+    } catch (err) { customerMessage(customerError(err), true); }
+    finally { customerBusy(false); }
+  });
+  customerEl('customerSignOut').addEventListener('click', async () => {
+    if (!customer.auth || customer.busy) return;
+    customerBusy(true);
+    try { await customer.auth.signOut(); closeCustomerDialog(); showToast('Signed out.'); }
+    catch (err) { customerMessage(customerError(err), true); }
+    finally { customerBusy(false); }
+  });
+  if (!useCloud || typeof firebase === 'undefined') return;
+  try {
+    customer.app = firebase.initializeApp(FIREBASE_CONFIG, 'haatori-customers');
+    customer.auth = customer.app.auth(); customer.db = customer.app.firestore();
+    customer.auth.languageCode = 'en';
+    customer.auth.onAuthStateChanged(async user => {
+      const changed = customer.user?.uid !== user?.uid;
+      if (changed) { clearCustomerAutofill(); customer.profile = null; customer.savedUid = null; }
+      customer.user = user; updateCustomerHeader();
+      if (user && !customer.busy && !customer.profile) {
+        try { await loadCustomerProfile(user); }
+        catch (err) { if (!customerEl('customerDialog').hidden) customerMessage(customerError(err), true); }
+      }
+      if (!user && changed && !customerEl('customerDialog').hidden && !customer.busy) customerStep('phone');
+    });
+  } catch (err) { console.error('Customer account initialization failed', err); }
+}
+
 // Initial load
-startData();
+syncHeaderControls();
+try { startData(); } catch (err) {
+  console.error('Store connection unavailable', err);
+  document.getElementById('storeContent').insertAdjacentHTML('beforebegin',
+    '<div class="cloud-notice" role="status">Store connection unavailable. Browsing is available, but orders and sign-in may be unavailable. <button type="button" class="text-action" onclick="location.reload()">Retry</button></div>');
+}
+initCustomerAccounts();
 if (location.hash.startsWith('#/admin')) restoreFromSnapshot(parseHashToSnapshot(location.hash));
 else { __origRenderStore(); pushNavHistory(true); }
 </script>
