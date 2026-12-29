@@ -441,6 +441,40 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
   .order-stats div:nth-child(3) { grid-column: auto; }
 }
 </style>
+<style>
+/* Wide desktop: use the full screen width */
+@media (min-width: 1280px) {
+  :root { --page: 100%; }
+  #appHeader .store-header-inner, .store-header-inner, .store-page { padding-inline: clamp(24px, 3vw, 64px); }
+  #storeShell :is(.max-w-7xl, .max-w-6xl) { max-width: 100%; padding-inline: clamp(24px, 3vw, 64px); }
+  .hero-photo { aspect-ratio: auto; height: clamp(360px, 62vh, 600px); }
+  .hero-copy h1 { font-size: clamp(56px, 5vw, 92px); }
+  .hero-copy p { font-size: 18px; }
+}
+@media (min-width: 1500px) {
+  .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 2100px) {
+  .product-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+</style>
+<style>
+.site-footer { margin-top: 64px; padding: 44px clamp(20px, 3vw, 64px) 24px; background: #0c2a25; color: #b9cdc6; font-size: 14px; line-height: 1.6; border-top: 4px solid #11685b; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 32px; }
+.site-footer h3, .site-footer h4 { color: #fff; font-weight: 700; margin-bottom: 10px; }
+.site-footer h4 { font-size: 15px; }
+.footer-brand { font-size: 24px; }
+.site-footer p { margin: 0 0 10px; max-width: 42ch; }
+.site-footer nav li { margin-bottom: 6px; }
+.site-footer nav button:hover { color: #fff; text-decoration: underline; }
+.footer-code { padding: 2px 8px; border: 1px dashed #75c9b3; border-radius: 6px; color: #fff; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid #ffffff1f; }
+.footer-bottom p { margin: 0; }
+.footer-pay { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-pay li { padding: 6px 14px; border-radius: 8px; background: #fff; color: #172925; font-weight: 750; border-bottom: 4px solid var(--pay); }
+@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
+#headerAdminEntry[hidden] { display: none !important; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -528,23 +562,22 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
   <div id="storeShell" class="flex-1 flex flex-col">
     <main id="storeContent" class="flex-1"></main>
 
-    <footer class="bg-slate-900 text-slate-300 mt-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+    <footer class="site-footer">
+      <div class="footer-grid">
         <div>
-          <h3 class="text-white font-bold text-base mb-2">Haatori</h3>
-          <p class="text-slate-400">Quality products with nationwide delivery.</p>
+          <h3 class="footer-brand">Haatori</h3>
+          <p>Quality products with nationwide delivery across Bangladesh.</p>
+          <p id="footerCoupon" hidden></p>
         </div>
-        <div>
-          <h4 class="text-white font-semibold mb-2">Payment Gateways</h4>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="bg-slate-800 px-2.5 py-1 rounded">Cash on Delivery</span>
-          </div>
-        </div>
-        <div>
-          <h4 class="text-white font-semibold mb-2">Coupon</h4>
-          <p class="text-slate-400">Apply <span class="font-mono font-bold text-white bg-slate-800 px-1.5 py-0.5 rounded">WELCOME10</span> in your cart for 10% off orders over BDT 1,000.</p>
-        </div>
+        <nav aria-label="Shop categories"><h4>Shop</h4><ul><li><button type="button" onclick="goShop('');scrollTo(0,0)">All products</button></li><li><button type="button" onclick="goShop('Electronics');scrollTo(0,0)">Electronics</button></li><li><button type="button" onclick="goShop('Fashion');scrollTo(0,0)">Fashion</button></li><li><button type="button" onclick="goShop('Home & Living');scrollTo(0,0)">Home &amp; Living</button></li><li><button type="button" onclick="goShop('Accessories');scrollTo(0,0)">Accessories</button></li></ul></nav>
+        <nav aria-label="Your account"><h4>Your account</h4><ul><li><button type="button" onclick="openCustomerDialog();scrollTo(0,0)">My account and orders</button></li></ul></nav>
+        <div><h4>Delivery</h4><p>Inside and outside Dhaka. The charge is shown at checkout.</p><p>We call you to confirm your order.</p></div>
       </div>
+      <div class="footer-bottom">
+        <div><h4>We accept</h4><ul class="footer-pay"><li style="--pay:#e2136e">bKash</li><li style="--pay:#f26522">Nagad</li><li style="--pay:#8c3494">Rocket</li><li style="--pay:#ffc20e">Upay</li><li style="--pay:#3b82f6">Card</li><li style="--pay:#22c55e">Cash on Delivery</li></ul></div>
+        <p>© <span id="footerYear"></span> Haatori. All rights reserved.</p>
+      </div>
+      <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
     </footer>
   </div>
 
@@ -556,8 +589,8 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
         <p id="loginNote" class="text-sm text-slate-500 mb-5">For authorized administrators only.</p>
         <form id="adminLoginForm" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium mb-1">Admin Email</label>
-            <input id="adminEmail" type="email" autocomplete="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-sm font-medium mb-1">Email or operator mobile number</label>
+            <input id="adminEmail" type="text" autocomplete="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Password</label>
@@ -593,8 +626,8 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
         <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-2">
           <h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Dashboard</h1>
           <div class="flex items-center gap-2 text-xs sm:text-sm">
-            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase">super_admin</span>
-            <span class="hidden sm:inline font-medium">Super Admin</span>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase" id="roleBadge">super_admin</span>
+            <span class="hidden sm:inline font-medium" id="roleName">Super Admin</span>
           </div>
         </header>
         <nav class="admin-mobile-nav" aria-label="Admin navigation">
@@ -635,6 +668,7 @@ const state = {
   heroCustomTitle: 'Eid & Winter Mega Offer',
   heroCustomSubtitle: 'Up to 35% off on selected electronics & fashion with express delivery.',
   heroCustomImage: '',
+  couponName: '', couponPercent: 0, couponMin: 0, couponMax: 0,
   wishlist: [],
   cart: [],
   products: [
@@ -705,12 +739,29 @@ function getCartSubtotal() {
   }, 0);
 }
 
+function openCouponSettings() {
+  state.adminTab = 'settings'; renderAdminTab();
+  const input = document.getElementById('cpCode');
+  if (input) { input.scrollIntoView({ block: 'center' }); input.focus(); }
+}
+function couponActive() { return !!state.couponName && state.couponPercent > 0; }
+function couponText() {
+  return `${state.couponPercent}% off orders ${state.couponMin > 0 ? 'of ' + fmt(state.couponMin) + ' or more' : 'of any amount'}` + (state.couponMax > 0 ? `, up to ${fmt(state.couponMax)}` : '');
+}
+function paintCoupon() {
+  const el = document.getElementById('footerCoupon');
+  if (!el) return;
+  el.hidden = !couponActive();
+  if (el.hidden) return el.replaceChildren();
+  const code = document.createElement('strong');
+  code.className = 'footer-code'; code.textContent = state.couponName;
+  el.replaceChildren('Coupon ', code, ' gives ' + couponText() + '.');
+}
 function getCartDiscount() {
   const sub = getCartSubtotal();
-  if (state.couponCode === 'WELCOME10' && sub >= 1000) {
-    return Math.min(Math.round(sub * 0.10), 500);
-  }
-  return 0;
+  if (!couponActive() || state.couponCode !== state.couponName || sub < state.couponMin) return 0;
+  const off = Math.round(sub * state.couponPercent / 100);
+  return state.couponMax > 0 ? Math.min(off, state.couponMax) : off;
 }
 
 function updateHeaderBadges() {
@@ -761,7 +812,7 @@ function syncHeaderControls() {
   document.getElementById('adminModeControls').hidden = !state.adminLoggedIn;
   document.getElementById('headerSignOut').hidden = !state.adminLoggedIn;
   const entry = document.getElementById('headerAdminEntry');
-  entry.hidden = state.adminLoggedIn;
+  entry.hidden = state.adminLoggedIn || state.mode !== 'admin';
   const label = state.mode === 'admin' ? 'Back to store' : 'Admin portal';
   entry.querySelector('span').textContent = label;
   entry.setAttribute('aria-label', label);
@@ -805,6 +856,7 @@ function productCardHTML(p) {
 }
 
 function renderStore() {
+  paintCoupon();
   const el = document.getElementById('storeContent');
   updateHeaderBadges();
   for (const [id, view] of [['navHome','home'], ['navShop','shop'], ['navWish','wishlist'], ['navCart','cart']]) {
@@ -833,7 +885,7 @@ function renderStore() {
           <h1>${custom ? uiText(state.heroCustomTitle) : 'Everyday essentials'}</h1>
           <p>${custom ? uiText(state.heroCustomSubtitle) : 'Explore curated electronics, fashion and home finds, delivered across Bangladesh.'}</p>
           <button type="button" class="ui-primary" onclick="goShop('')">Shop collection ${uiIcon('arrow')}</button>
-          <div class="hero-offer">Cart offer: <strong>WELCOME10</strong> for 10% off BDT 1,000+</div>
+          ${couponActive() ? `<div class="hero-offer">Cart offer: <strong>${esc(state.couponName)}</strong> for ${couponText()}</div>` : ''}
         </div>${feature}
       </section>
       <section class="service-strip" aria-label="Store services">
@@ -953,7 +1005,7 @@ function renderStore() {
               <div class="flex justify-between text-sm"><span>Subtotal</span><span class="font-semibold">${fmt(sub)}</span></div>
               ${disc > 0 ? `<div class="flex justify-between text-sm text-emerald-700"><span>Coupon (${state.couponCode})</span><span>-${fmt(disc)}</span></div>` : ''}
               <div class="flex gap-2">
-                <input id="couponInput" value="${state.couponCode || ''}" placeholder="Try WELCOME10" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <input id="couponInput" value="${state.couponCode || ''}" placeholder="Coupon code" class="w-full border rounded-lg px-3 py-2 text-sm">
                 <button onclick="applyCoupon()" class="bg-slate-900 text-white px-3.5 rounded-lg text-sm font-medium">Apply</button>
               </div>
               <button onclick="state.storeView='checkout';renderStore()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold">Proceed to Checkout</button>
@@ -1114,16 +1166,12 @@ function changeQty(id, delta) {
 function removeFromCart(id) { state.cart = state.cart.filter(i => i.productId !== id); renderStore(); }
 function applyCoupon() {
   const code = document.getElementById('couponInput').value.trim().toUpperCase();
-  if (code === 'WELCOME10' && getCartSubtotal() >= 1000) {
-    state.couponCode = 'WELCOME10';
-    showToast('WELCOME10 applied (10% off)!');
-  } else {
-    showToast('Use WELCOME10 on orders of BDT 1,000+');
-  }
+  if (!couponActive() || code !== state.couponName) showToast('This coupon code is not valid.');
+  else if (getCartSubtotal() < state.couponMin) showToast(`${code} needs an order of ${fmt(state.couponMin)} or more.`);
+  else { state.couponCode = code; showToast(`${code} applied!`); }
   renderStore();
 }
 
-/* PAYMENT & DISCOUNT */
 const PAY = { bkash: ['bKash','payBkash'], nagad: ['Nagad','payNagad'], rocket: ['Rocket','payRocket'], upay: ['Upay','payUpay'], card: ['Card','payCardLink'] };
 function payMethods() { return Object.entries(PAY).filter(([, [, key]]) => state[key]).map(([v, [label]]) => [v, label]); }
 function setDiscount(list, pct) {
@@ -1160,6 +1208,7 @@ function renderAdminShell() {
 }
 
 function renderAdminTab() {
+  if (state.adminRole === 'operator') state.adminTab = 'orders';
   document.querySelectorAll('.admin-tab-m').forEach(button => {
     if (button.dataset.adminTab === state.adminTab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -1185,6 +1234,10 @@ function renderAdminTab() {
           <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Total Orders</p><p class="text-2xl font-extrabold mt-1">${state.orders.length}</p><p class="text-xs text-amber-600 mt-1">${pendingOrders} pending</p></div>
           <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Active Products</p><p class="text-2xl font-extrabold mt-1">${state.products.length}</p></div>
           <div class="bg-white border rounded-2xl p-5"><p class="text-xs uppercase font-semibold text-slate-500">Low Stock Alerts</p><p class="text-2xl font-extrabold text-rose-600 mt-1">${lowStock.length}</p></div>
+        </div>
+        <div class="bg-white border rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div><h2 class="font-bold">Coupon code</h2><p class="text-sm text-slate-500 mt-1">${couponActive() ? `<strong class="text-emerald-700">${esc(state.couponName)}</strong> is showing in the store: ${couponText()}` : 'No coupon is showing in the store.'}</p></div>
+          <button type="button" onclick="openCouponSettings()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">${couponActive() ? 'Change coupon' : 'Add coupon'}</button>
         </div>
         <div class="grid lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white border rounded-2xl p-5">
@@ -1241,7 +1294,7 @@ function renderAdminTab() {
                 <td class="p-3 font-mono font-medium">${o.number}</td>
                 <td>${o.customer}<br><span class="text-xs text-slate-400">${o.phone}</span></td>
                 <td class="text-xs text-slate-600 max-w-xs">${o.items}</td>
-                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">Confirm payment</button>` : ''}</td>
+                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' && state.adminRole === 'owner' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">Confirm payment</button>` : ''}</td>
                 <td class="font-semibold">${fmt(o.total)}</td>
                 <td class="p-3">
                   <select onchange="updateOrderStatus(${idx}, this.value)" class="border rounded-lg px-2 py-1 text-xs">
@@ -1402,6 +1455,26 @@ function renderAdminTab() {
           <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save Store Settings</button>
         </form>
 
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 h-fit">
+          <h2 class="font-bold text-lg">Operators</h2>
+          <p class="text-sm text-slate-500">Operators sign in with mobile number and password. They can see orders and change order status only.</p>
+          <form id="operatorForm" class="space-y-3">
+            <input name="opName" required maxlength="40" placeholder="Name" aria-label="Operator name" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <input name="opPhone" required inputmode="tel" placeholder="01XXXXXXXXX" aria-label="Operator mobile number" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <input name="opPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Password (6 or more characters)" aria-label="Operator password" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Add operator</button>
+          </form>
+          <ul id="operatorList" class="text-sm divide-y"></ul>
+        </div>
+
+        <form id="couponForm" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 h-fit">
+          <h2 class="font-bold text-lg">Coupon code</h2>
+          <p class="text-sm text-slate-500">Leave the code blank and save to turn the coupon off.</p>
+          <div><label class="block text-sm font-medium mb-1" for="cpCode">Code</label><input id="cpCode" maxlength="20" placeholder="EID15" value="${esc(state.couponName)}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+          <div class="grid grid-cols-3 gap-3"><div><label class="block text-sm font-medium mb-1" for="cpPercent">Discount %</label><input id="cpPercent" type="number" min="1" max="90" value="${state.couponPercent || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-sm font-medium mb-1" for="cpMin">Min. order</label><input id="cpMin" type="number" min="0" value="${state.couponMin || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-sm font-medium mb-1" for="cpMax">Max. discount</label><input id="cpMax" type="number" min="0" placeholder="No limit" value="${state.couponMax || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div></div>
+          <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save coupon</button>
+        </form>
+
         <form id="heroForm" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
           <div>
             <h2 class="font-bold text-lg">Hero Right-Side Spotlight</h2>
@@ -1440,6 +1513,22 @@ function renderAdminTab() {
       Object.values(PAY).forEach(([, key]) => state[key] = document.getElementById(key).value.trim());
       if (state.payCardLink && !state.payCardLink.startsWith('https://')) { state.payCardLink = ''; showToast('The card link must start with https://'); renderAdminTab(); return; }
       showToast('Store settings updated!');
+    });
+
+    document.getElementById('operatorForm').addEventListener('submit', addOperator);
+    loadOperators();
+
+    document.getElementById('couponForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = id => document.getElementById(id).value.trim();
+      const code = val('cpCode').toUpperCase(), pct = Number(val('cpPercent'));
+      if (code && !/^[A-Z0-9]{3,20}$/.test(code)) return showToast('Use 3 to 20 English letters or numbers.');
+      if (code && !(pct >= 1 && pct <= 90)) return showToast('Enter a discount from 1 to 90%.');
+      state.couponName = code;
+      state.couponPercent = code ? pct : 0;
+      state.couponMin = Math.max(0, Number(val('cpMin')) || 0);
+      state.couponMax = Math.max(0, Number(val('cpMax')) || 0);
+      showToast(code ? `Coupon ${code} saved.` : 'Coupon turned off.');
     });
 
     document.getElementById('hImgFile').addEventListener('change', (e) => {
@@ -1550,7 +1639,7 @@ document.getElementById('adminResetPassword').addEventListener('click', async ()
 /* ===== DATA SYNC ===== */
 const useCloud = !!FIREBASE_CONFIG.apiKey;
 let db, auth, ready = !useCloud, seen = {}, unsubOrders, cfgExists = null, prodEmpty = null;
-const CFG = ['payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage'];
+const CFG = ['payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage','couponName','couponPercent','couponMin','couponMax'];
 const KEY = 'amarshop_data';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 function lastMonths() {
@@ -1562,8 +1651,13 @@ function refresh() {
   if (state.mode === 'store' && !['checkout','success'].includes(state.storeView)) renderStore();
   if (state.mode === 'admin' && state.adminLoggedIn && ['dashboard','orders'].includes(state.adminTab)) renderAdminTab();
 }
-function setAdmin(on) {
+function setAdmin(on, role = 'owner') {
   state.adminLoggedIn = on;
+  state.adminRole = on ? role : '';
+  const op = state.adminRole === 'operator';
+  document.querySelectorAll('[data-admin-tab]').forEach(b => b.style.display = op && b.dataset.adminTab !== 'orders' ? 'none' : '');
+  document.getElementById('roleBadge').textContent = op ? 'operator' : 'super_admin';
+  document.getElementById('roleName').textContent = op ? 'Operator' : 'Super Admin';
   syncHeaderControls();
   if (state.mode === 'admin') renderAdminShell();
 }
@@ -1575,7 +1669,7 @@ function shrink(src) {
     res(c.toDataURL('image/jpeg', 0.8)); }; im.onerror = () => res(src); im.src = src; });
 }
 async function persist() {
-  if (!state.adminLoggedIn || !ready) return;
+  if (!state.adminLoggedIn || state.adminRole !== 'owner' || !ready) return;
   try {
     if (!useCloud) {
       const o = { products: state.products, orders: state.orders };
@@ -1606,7 +1700,8 @@ function updateOrderStatus(idx, status) {
   o.status = status;
   if (status === 'delivered') o.paymentStatus = 'paid';
   if (['confirmed','processing','shipped','delivered'].includes(status) && !o.stockDone) {
-    (o.lines || []).forEach(l => { const p = state.products.find(x => x.id === l.id); if (p) p.stock = Math.max(0, p.stock - l.qty); });
+    (o.lines || []).forEach(l => { const p = state.products.find(x => x.id === l.id); if (p) { p.stock = Math.max(0, p.stock - l.qty);
+      if (useCloud && state.adminRole === 'operator') db.doc('products/' + p.id).update({ stock: p.stock }).catch(err => showToast('Could not update stock: ' + err.code)); } });
     o.stockDone = true;
   }
   if (useCloud) db.collection('orders').doc(o.number).update({ status: o.status, paymentStatus: o.paymentStatus, stockDone: !!o.stockDone })
@@ -1630,8 +1725,9 @@ document.getElementById('adminLoginForm').addEventListener('submit', e => {
   const err = document.getElementById('adminLoginErr'); err.classList.add('hidden');
   const fail = () => { err.textContent = 'Incorrect email or password.'; err.classList.remove('hidden'); };
   if (!useCloud) { err.textContent = 'Firebase Authentication must be configured.'; err.classList.remove('hidden'); return; }
-  if (em.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return fail();
   if (!auth) { showToast('Store connection unavailable. Please try again later.'); return; }
+  if (!em.includes('@')) return signInOperator(e.target, em, pw, fail);
+  if (em.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return fail();
   const button = e.target.querySelector('[type=submit]');
   button.disabled = true; button.setAttribute('aria-busy', 'true');
   auth.signInWithEmailAndPassword(em, pw).then(async result => {
@@ -1650,6 +1746,53 @@ document.getElementById('adminLoginForm').addEventListener('submit', e => {
   });
 });
 
+const OPERATOR_DOMAIN = '@operator.haatori.invalid';
+async function signInOperator(form, mobile, pw, fail) {
+  const button = form.querySelector('[type=submit]');
+  button.disabled = true;
+  try {
+    const { user } = await auth.signInWithEmailAndPassword(accountPhone(mobile) + OPERATOR_DOMAIN, pw);
+    if (!(await db.doc('operators/' + user.uid).get()).exists) { await auth.signOut(); return fail(); }
+    form.reset();
+  } catch (_) { fail(); }
+  finally { button.disabled = false; }
+}
+async function addOperator(e) {
+  e.preventDefault();
+  const form = e.target, button = form.querySelector('[type=submit]');
+  const name = form.opName.value.trim(), pw = form.opPass.value;
+  let phone;
+  try { phone = accountPhone(form.opPhone.value); } catch (err) { return showToast(err.message); }
+  button.disabled = true;
+  // A second app instance keeps the owner signed in while the operator account is created.
+  const app = firebase.apps.find(a => a.name === 'op-create') || firebase.initializeApp(FIREBASE_CONFIG, 'op-create');
+  try {
+    await app.auth().setPersistence('none');
+    let result;
+    try { result = await app.auth().createUserWithEmailAndPassword(phone + OPERATOR_DOMAIN, pw); }
+    catch (err) {
+      if (err.code !== 'auth/email-already-in-use') throw err;
+      result = await app.auth().signInWithEmailAndPassword(phone + OPERATOR_DOMAIN, pw);
+    }
+    await db.doc('operators/' + result.user.uid).set({ name, phone });
+    await app.auth().signOut();
+    form.reset(); showToast('Operator added.'); loadOperators();
+  } catch (err) {
+    showToast(/password|credential/.test(err.code) && !/weak/.test(err.code) ? 'This number was added before. Use its old password.' : 'Could not add operator: ' + (err.code || err.message));
+  } finally { button.disabled = false; }
+}
+async function loadOperators() {
+  const list = document.getElementById('operatorList');
+  if (!list || !db) return;
+  try {
+    const q = await db.collection('operators').get();
+    list.innerHTML = q.docs.map(d => `<li class="flex justify-between gap-3 py-2"><span>${esc(d.data().name)} · ${esc(d.data().phone)}</span><button type="button" data-remove="${esc(d.id)}" class="text-rose-600 font-semibold">Remove</button></li>`).join('') || '<li class="py-2 text-slate-500">No operators yet.</li>';
+    list.querySelectorAll('[data-remove]').forEach(b => b.onclick = async () => {
+      try { await db.doc('operators/' + b.dataset.remove).delete(); showToast('Operator removed.'); loadOperators(); }
+      catch (err) { showToast('Could not remove: ' + err.code); }
+    });
+  } catch (err) { list.textContent = 'Could not load operators. Add the new Firestore rules first.'; }
+}
 function startData() {
   if (!useCloud) {
     const load = () => { try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {} };
@@ -1682,9 +1825,15 @@ function startData() {
       if (u && auth.currentUser?.uid !== u.uid) return;
     }
     if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-    const ok = !!u?.email && u.emailVerified === true && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const owner = !!u?.email && u.emailVerified === true && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    let operator = false;
+    if (u?.email?.endsWith(OPERATOR_DOMAIN)) {
+      try { operator = (await db.doc('operators/' + u.uid).get()).exists; } catch (_) {}
+      if (auth.currentUser?.uid !== u.uid) return;
+    }
+    const ok = owner || operator;
     state.orders = [];
-    setAdmin(ok);
+    setAdmin(ok, operator ? 'operator' : 'owner');
     if (ok) { seed(); unsubOrders = db.collection('orders').onSnapshot(q => {
       state.orders = q.docs.map(cleanOrder).sort((a, b) => b.number.localeCompare(a.number)); refresh(); }, oops); }
   });
@@ -1757,8 +1906,10 @@ function restoreFromSnapshot(snap) {
   __restoringHistory = false;
 }
 
+const ADMIN_SHORTCUT = 'haatori-admin'; // yoursite.com/#/haatori-admin
 function parseHashToSnapshot(rawHash) {
-  const h = (rawHash || '#/').replace(/^#/, '');
+  let h = (rawHash || '#/').replace(/^#/, '');
+  if (h === '/' + ADMIN_SHORTCUT) h = '/admin/dashboard';
   if (h.startsWith('/admin/')) {
     const tab = h.split('/')[2] || 'dashboard';
     return { mode: 'admin', storeView: 'home', adminTab: ['dashboard','orders','products','settings'].includes(tab) ? tab : 'dashboard', selectedProductId: null, filterCategory: '' };
@@ -2122,7 +2273,7 @@ try { startData(); } catch (err) {
     '<div class="cloud-notice" role="status">Store connection unavailable. Browsing is available, but orders and sign-in may be unavailable. <button type="button" class="text-action" onclick="location.reload()">Retry</button></div>');
 }
 initCustomerAccounts();
-if (location.hash.startsWith('#/admin')) restoreFromSnapshot(parseHashToSnapshot(location.hash));
+if (location.hash.startsWith('#/admin') || location.hash === '#/' + ADMIN_SHORTCUT) restoreFromSnapshot(parseHashToSnapshot(location.hash));
 else { __origRenderStore(); pushNavHistory(true); }
 </script>
 </body>
