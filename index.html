@@ -475,6 +475,7 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
 #headerAdminEntry[hidden] { display: none !important; }
 </style>
+
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -614,6 +615,10 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button data-admin-tab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
           <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
           <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
+          <button data-admin-tab="parcel" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Parcels</button>
+          <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Inventory</button>
+          <button data-admin-tab="payments" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Payments</button>
+          <button data-admin-tab="customers" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Customers</button>
           <button data-admin-tab="settings" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
         </nav>
         <div class="p-4 border-t border-slate-800 text-xs space-y-2">
@@ -634,6 +639,10 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button type="button" data-admin-tab="dashboard" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
           <button type="button" data-admin-tab="orders" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
           <button type="button" data-admin-tab="products" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
+          <button type="button" data-admin-tab="parcel" class="admin-tab-m">Parcels</button>
+          <button type="button" data-admin-tab="inventory" class="admin-tab-m">Inventory</button>
+          <button type="button" data-admin-tab="payments" class="admin-tab-m">Payments</button>
+          <button type="button" data-admin-tab="customers" class="admin-tab-m">Customers</button>
           <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
           <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
           <button type="button" onclick="document.getElementById('adminLogout').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg>Sign out</button>
@@ -1200,6 +1209,99 @@ function verifyPayment(idx) {
   renderAdminTab();
 }
 
+/* ===== Parcels, inventory, payments, customers ===== */
+const EXTRA_TABS = ['parcel','inventory','payments','customers'];
+const BOX = 'bg-white border rounded-2xl p-5';
+const FLD = 'w-full border rounded-lg px-3 py-2 text-sm';
+const BTN = 'bg-indigo-600 text-white px-4 py-2 rounded-xl font-semibold text-sm';
+function goTab(tab) { state.adminTab = tab; renderAdminTab(); }
+const statBox = (label, value) => `<div class="${BOX}"><p class="text-sm text-slate-500">${label}</p><p class="text-2xl font-extrabold mt-1">${value}</p></div>`;
+const searchBox = hint => `<input type="search" oninput="filterRows(this.value)" placeholder="${hint}" aria-label="${hint}" class="${FLD} mb-3">`;
+function filterRows(q) {
+  document.querySelectorAll('#adminContent tbody tr').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q.trim().toLowerCase()) ? '' : 'none');
+}
+const dataTable = (heads, rows, empty) => `<div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="border-b"><tr>${heads.map(h => `<th class="p-2">${h}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td class="p-2 text-slate-500" colspan="${heads.length}">${empty}</td></tr>`}</tbody></table></div>`;
+
+function renderExtraTab(el) {
+  const orders = state.orders.map((o, idx) => ({ ...o, idx }));
+  if (state.adminTab === 'parcel') {
+    const field = (name, label, extra = '') => `<label class="block text-sm font-medium">${label}<input name="${name}" ${extra} class="${FLD} mt-1"></label>`;
+    el.innerHTML = `<div class="space-y-6 fade-in">
+      <form id="parcelForm" class="${BOX} grid sm:grid-cols-2 gap-3">
+        <h2 class="font-bold text-lg sm:col-span-2">Add a parcel</h2>
+        ${field('customer','Customer name','required maxlength="100"')}${field('phone','Mobile number','required maxlength="30" inputmode="tel"')}
+        <label class="block text-sm font-medium sm:col-span-2">Address<input name="address" required maxlength="500" class="${FLD} mt-1"></label>
+        <label class="block text-sm font-medium">Product<select name="product" required class="${FLD} mt-1">${state.products.map(p => `<option value="${p.id}">${esc(p.name)} (${fmt(p.price)}, stock ${p.stock})</option>`).join('')}</select></label>
+        ${field('qty','Quantity','type="number" min="1" value="1" required')}
+        <label class="block text-sm font-medium">Delivery area<select name="zone" class="${FLD} mt-1"><option value="inside_dhaka">Inside Dhaka</option><option value="outside_dhaka">Outside Dhaka</option></select></label>
+        <label class="block text-sm font-medium">Payment method<select name="method" class="${FLD} mt-1"><option value="cod">Cash on delivery</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="upay">Upay</option><option value="card">Card</option></select></label>
+        ${field('trxId','Transaction ID (if paid)','maxlength="40"')}${field('payNumber','Paid from number','maxlength="30"')}
+        ${field('advance','Amount paid (BDT)','type="number" min="0"')}
+        <div class="sm:col-span-2"><button type="submit" class="${BTN}">Add parcel</button></div>
+      </form>
+      <div class="${BOX}"><h2 class="font-bold mb-3">Courier and tracking</h2>${searchBox('Search by order, name or number')}
+      ${dataTable(['Order','Customer','Courier','Tracking code',''], orders.map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.phone}</td>
+        <td class="p-2"><input id="cr${o.idx}" value="${o.courier || ''}" placeholder="Pathao" aria-label="Courier" class="${FLD}"></td>
+        <td class="p-2"><input id="tk${o.idx}" value="${o.trackingCode || ''}" aria-label="Tracking code" class="${FLD}"></td>
+        <td><button type="button" onclick="saveCourier(${o.idx})" class="${BTN}">Save</button></td></tr>`).join(''), 'No parcels yet.')}</div></div>`;
+    document.getElementById('parcelForm').addEventListener('submit', addParcel);
+  } else if (state.adminTab === 'inventory') {
+    const units = state.products.reduce((s, p) => s + p.stock, 0);
+    el.innerHTML = `<div class="space-y-6 fade-in"><div class="grid sm:grid-cols-3 gap-4">
+      ${statBox('Units in stock', units)}${statBox('Stock value (selling price)', fmt(state.products.reduce((s, p) => s + p.stock * p.price, 0)))}${statBox('Low or out of stock', state.products.filter(p => p.stock <= 5).length)}</div>
+      <div class="${BOX}">${searchBox('Search by product or SKU')}
+      ${dataTable(['Product','SKU','Stock','Status','Add or remove'], state.products.map(p => `<tr class="border-b"><td class="p-2 font-medium">${esc(p.name)}</td><td>${esc(p.sku || '')}</td><td class="font-bold">${p.stock}</td>
+        <td class="${p.stock <= 5 ? 'text-rose-600' : 'text-emerald-700'} font-semibold">${p.stock === 0 ? 'Out of stock' : p.stock <= 5 ? 'Low' : 'In stock'}</td>
+        <td class="p-2"><div class="flex gap-2"><input id="st${p.id}" type="number" placeholder="10 or -2" aria-label="Stock change" class="border rounded-lg px-2 py-1 w-24"><button type="button" onclick="adjustStock(${p.id})" class="${BTN}">Update</button></div></td></tr>`).join(''), 'No products yet.')}</div></div>`;
+  } else if (state.adminTab === 'payments') {
+    const live = orders.filter(o => o.status !== 'cancelled');
+    const paid = o => o.paymentStatus === 'paid' ? o.total : o.paymentStatus === 'partial' ? o.advance : 0;
+    el.innerHTML = `<div class="space-y-6 fade-in"><div class="grid sm:grid-cols-3 gap-4">
+      ${statBox('Received', fmt(live.reduce((s, o) => s + paid(o), 0)))}${statBox('Still due', fmt(live.reduce((s, o) => s + Math.max(0, o.total - paid(o)), 0)))}${statBox('Waiting for confirmation', live.filter(o => o.trxId && o.paymentStatus === 'unpaid').length)}</div>
+      <div class="${BOX}">${searchBox('Search by TrxID, order or number')}
+      ${dataTable(['Order','Customer','Method','Transaction ID','Amount','Status'], orders.filter(o => o.trxId).map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.payNumber}</td><td class="uppercase">${o.method}</td><td class="font-mono font-bold">${o.trxId}</td><td>${fmt(o.advance)}</td>
+        <td>${o.paymentStatus === 'unpaid' && o.status !== 'cancelled' ? `<button type="button" onclick="verifyPayment(${o.idx})" class="${BTN}">Confirm</button>` : o.paymentStatus}</td></tr>`).join(''), 'No transaction IDs yet.')}</div></div>`;
+  } else {
+    const map = new Map();
+    orders.forEach(o => {
+      const c = map.get(o.phone) || { name: o.customer, phone: o.phone, count: 0, total: 0, trx: [] };
+      c.count++; if (o.status !== 'cancelled') c.total += o.total; if (o.trxId) c.trx.push(o.trxId); map.set(o.phone, c);
+    });
+    el.innerHTML = `<div class="${BOX} fade-in"><h2 class="font-bold mb-3">${map.size} customers</h2>${searchBox('Search by name, number or TrxID')}
+      ${dataTable(['Name','Mobile','Orders','Order value','Transaction IDs'], [...map.values()].sort((a, b) => b.total - a.total).map(c => `<tr class="border-b"><td class="p-2 font-medium">${c.name}</td><td>${c.phone}</td><td>${c.count}</td><td>${fmt(c.total)}</td><td class="font-mono text-xs">${c.trx.join(', ') || '-'}</td></tr>`).join(''), 'Customers appear here after their first order.')}</div>`;
+  }
+}
+async function addParcel(e) {
+  e.preventDefault();
+  const f = e.target.elements, v = n => f[n].value.trim();
+  const p = state.products.find(x => String(x.id) === v('product')), qty = Math.floor(Number(v('qty')));
+  if (!p || !(qty >= 1)) return showToast('Choose a product and quantity.');
+  if (qty > p.stock) return showToast(`Only ${p.stock} in stock.`);
+  const method = v('method'), zone = v('zone'), shipping = zone === 'inside_dhaka' ? state.shippingInside : state.shippingOutside;
+  const subtotal = p.price * qty, total = subtotal + shipping, advance = Number(v('advance')) || 0;
+  if (method !== 'cod' && (!v('trxId') || !advance)) return showToast('Enter the transaction ID and amount paid.');
+  const number = 'ORD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  const order = { number, customer: v('customer'), phone: v('phone'), address: v('address'), method, status: 'pending', paymentStatus: 'unpaid',
+    ...(method === 'cod' ? {} : { payType: advance >= total ? 'full' : 'advance', advance, payNumber: v('payNumber'), trxId: v('trxId') }),
+    shipping, subtotal, discount: 0, zone, total, createdAt: new Date().toISOString(), date: new Date().toISOString().slice(0,10),
+    lines: [{ id: p.id, qty, name: p.name, unitPrice: p.price }], items: `${p.name} × ${qty}` };
+  const button = e.target.querySelector('[type=submit]'); button.disabled = true;
+  try { await db.collection('orders').doc(number).set(order); showToast(`Parcel ${number} added.`); renderAdminTab(); }
+  catch (err) { button.disabled = false; showToast('Could not add parcel: ' + err.code); }
+}
+async function saveCourier(idx) {
+  const o = state.orders[idx];
+  const courier = document.getElementById('cr' + idx).value.trim(), trackingCode = document.getElementById('tk' + idx).value.trim();
+  try { await db.collection('orders').doc(o.number).update({ courier, trackingCode }); showToast('Courier saved.'); }
+  catch (err) { showToast('Could not save: ' + err.code); }
+}
+function adjustStock(id) {
+  const p = state.products.find(x => x.id === id), n = Math.trunc(Number(document.getElementById('st' + id).value));
+  if (!p || !n) return showToast('Enter a number, such as 10 or -2.');
+  p.stock = Math.max(0, p.stock + n);
+  showToast('Stock updated.'); renderAdminTab(); persist();
+}
+
 /* ADMIN DASHBOARD */
 function renderAdminShell() {
   document.getElementById('adminLoginGate').classList.toggle('hidden', state.adminLoggedIn);
@@ -1213,7 +1315,7 @@ function renderAdminTab() {
     if (button.dataset.adminTab === state.adminTab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings' };
+  const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings', parcel: 'Parcels', inventory: 'Inventory', payments: 'Payments', customers: 'Customers' };
   document.getElementById('adminPageTitle').textContent = titles[state.adminTab];
   document.querySelectorAll('.admin-tab').forEach(btn => {
     const active = btn.dataset.adminTab === state.adminTab;
@@ -1223,7 +1325,9 @@ function renderAdminTab() {
   });
 
   const el = document.getElementById('adminContent');
-  if (state.adminTab === 'dashboard') {
+  if (EXTRA_TABS.includes(state.adminTab)) {
+    renderExtraTab(el);
+  } else if (state.adminTab === 'dashboard') {
     const paidRev = state.orders.filter(o => o.paymentStatus === 'paid').reduce((s, o) => s + o.total, 0);
     const pendingOrders = state.orders.filter(o => o.status === 'pending').length;
     const lowStock = state.products.filter(p => p.stock <= 5);
@@ -1239,6 +1343,7 @@ function renderAdminTab() {
           <div><h2 class="font-bold">Coupon code</h2><p class="text-sm text-slate-500 mt-1">${couponActive() ? `<strong class="text-emerald-700">${esc(state.couponName)}</strong> is showing in the store: ${couponText()}` : 'No coupon is showing in the store.'}</p></div>
           <button type="button" onclick="openCouponSettings()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">${couponActive() ? 'Change coupon' : 'Add coupon'}</button>
         </div>
+        <div class="flex flex-wrap gap-2">${[['parcel','Add parcel'],['inventory','Manage stock'],['payments','Check payments'],['customers','See customers']].map(([t,l]) => `<button type="button" onclick="goTab('${t}')" class="${BTN}">${l}</button>`).join('')}</div>
         <div class="grid lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white border rounded-2xl p-5">
             <h2 class="font-bold mb-3">Sales Trend (Last 6 Months)</h2>
@@ -1649,7 +1754,7 @@ function lastMonths() {
 }
 function refresh() {
   if (state.mode === 'store' && !['checkout','success'].includes(state.storeView)) renderStore();
-  if (state.mode === 'admin' && state.adminLoggedIn && ['dashboard','orders'].includes(state.adminTab)) renderAdminTab();
+  if (state.mode === 'admin' && state.adminLoggedIn && ['dashboard','orders','inventory','payments','customers'].includes(state.adminTab)) renderAdminTab();
 }
 function setAdmin(on, role = 'owner') {
   state.adminLoggedIn = on;
@@ -1711,7 +1816,7 @@ function updateOrderStatus(idx, status) {
 function cleanOrder(d) {
   const x = d.data(), o = { number: esc(d.id), total: Number(x.total) || 0, stockDone: !!x.stockDone,
     lines: Array.isArray(x.lines) ? x.lines : [], advance: Number(x.advance) || 0 };
-  ['customer','phone','method','paymentStatus','status','date','items','address','payType','payNumber','trxId'].forEach(k => o[k] = esc(x[k]));
+  ['courier','trackingCode','customer','phone','method','paymentStatus','status','date','items','address','payType','payNumber','trxId'].forEach(k => o[k] = esc(x[k]));
   o.items += '<br>' + o.address;
   return o;
 }
@@ -1912,7 +2017,7 @@ function parseHashToSnapshot(rawHash) {
   if (h === '/' + ADMIN_SHORTCUT) h = '/admin/dashboard';
   if (h.startsWith('/admin/')) {
     const tab = h.split('/')[2] || 'dashboard';
-    return { mode: 'admin', storeView: 'home', adminTab: ['dashboard','orders','products','settings'].includes(tab) ? tab : 'dashboard', selectedProductId: null, filterCategory: '' };
+    return { mode: 'admin', storeView: 'home', adminTab: ['dashboard','orders','products','settings', ...EXTRA_TABS].includes(tab) ? tab : 'dashboard', selectedProductId: null, filterCategory: '' };
   }
   if (h.startsWith('/product/')) {
     const pid = Number(h.split('/')[2]);
