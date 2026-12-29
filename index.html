@@ -476,6 +476,35 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 #headerAdminEntry[hidden] { display: none !important; }
 </style>
 
+<style>
+/* The global .hidden !important rule was hiding the desktop admin sidebar */
+@media (max-width: 767px) { #adminPanel .admin-mobile-nav { position: sticky; top: 59px; z-index: 20; } }
+@media (min-width: 768px) {
+  #adminPanel > aside.hidden { display: flex !important; position: sticky; top: 73px; align-self: flex-start; height: calc(100vh - 73px); overflow-y: auto; }
+}
+</style>
+<style>
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+@media (max-width: 480px) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+</style>
+<style>
+.pv-wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px 16px; }
+.pv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (min-width: 768px) { .pv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pv-side { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .pv-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 280px; } .pv-side { grid-column: auto; } }
+.pv-thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.pv-thumbs button { width: 72px; height: 72px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pv-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+<style>
+.ov-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; overflow-wrap: anywhere; }
+.ov-chips { display: flex; gap: 8px; overflow-x: auto; }
+.ov-chips button { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.ov-chips button[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.ov-badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.ov-good { background: #dcfce7; color: #166534; } .ov-warn { background: #fef3c7; color: #92400e; }
+.ov-bad { background: #ffe4e6; color: #9f1239; } .ov-info { background: #dbeafe; color: #1e40af; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -615,10 +644,10 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button data-admin-tab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg bg-indigo-600 text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
           <button data-admin-tab="orders" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
           <button data-admin-tab="products" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
-          <button data-admin-tab="parcel" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Parcels</button>
-          <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Inventory</button>
-          <button data-admin-tab="payments" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Payments</button>
-          <button data-admin-tab="customers" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium">Customers</button>
+          <button data-admin-tab="parcel" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
+          <button data-admin-tab="inventory" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
+          <button data-admin-tab="payments" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
+          <button data-admin-tab="customers" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg>Customers</button>
           <button data-admin-tab="settings" class="admin-tab w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white font-medium"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
         </nav>
         <div class="p-4 border-t border-slate-800 text-xs space-y-2">
@@ -639,10 +668,10 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
           <button type="button" data-admin-tab="dashboard" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
           <button type="button" data-admin-tab="orders" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
           <button type="button" data-admin-tab="products" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
-          <button type="button" data-admin-tab="parcel" class="admin-tab-m">Parcels</button>
-          <button type="button" data-admin-tab="inventory" class="admin-tab-m">Inventory</button>
-          <button type="button" data-admin-tab="payments" class="admin-tab-m">Payments</button>
-          <button type="button" data-admin-tab="customers" class="admin-tab-m">Customers</button>
+          <button type="button" data-admin-tab="parcel" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
+          <button type="button" data-admin-tab="inventory" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
+          <button type="button" data-admin-tab="payments" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
+          <button type="button" data-admin-tab="customers" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg>Customers</button>
           <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
           <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
           <button type="button" onclick="document.getElementById('adminLogout').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg>Sign out</button>
@@ -677,6 +706,7 @@ const state = {
   heroCustomTitle: 'Eid & Winter Mega Offer',
   heroCustomSubtitle: 'Up to 35% off on selected electronics & fashion with express delivery.',
   heroCustomImage: '',
+  storePhone: '', deliveryTime: '', returnPolicy: '',
   couponName: '', couponPercent: 0, couponMin: 0, couponMax: 0,
   wishlist: [],
   cart: [],
@@ -859,7 +889,7 @@ function productCardHTML(p) {
       <div class="tile-category">${uiText(p.category)} · ${uiText(p.brand)}</div>
       <button type="button" class="tile-name" onclick="openProduct(${p.id})">${uiText(p.name)}</button>
       <div class="tile-bottom"><div class="tile-price">${fmt(p.price)} ${p.comparePrice > p.price ? `<del>${fmt(p.comparePrice)}</del>` : ''}</div>
-      <button type="button" class="tile-add" onclick="addToCart(${p.id})" ${p.stock <= 0 ? 'disabled' : ''}>${uiIcon('plus')}${p.stock <= 0 ? 'Sold out' : 'Add'}</button></div>
+      <button type="button" class="tile-add" onclick="addToCart(${p.id})" ${p.stock <= 0 ? 'disabled' : ''}>${uiIcon('bag')}${p.stock <= 0 ? 'Sold out' : 'Cart'}</button></div>
     </div>
   </article>`;
 }
@@ -950,33 +980,7 @@ function renderStore() {
   } else if (state.storeView === 'product') {
     const p = state.products.find(x => x.id === state.selectedProductId);
     if (!p) { state.storeView = 'home'; renderStore(); return; }
-    el.innerHTML = `
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 fade-in">
-        <button onclick="goShop('')" class="text-sm text-indigo-600 hover:underline mb-4 inline-block font-medium">← Back to Shop</button>
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 grid md:grid-cols-2 gap-8 shadow-sm">
-          <div class="detail-photo">${productThumbHTML(p)}</div>
-          <div class="flex flex-col">
-            <div class="flex items-center justify-between text-xs">
-              <span class="uppercase font-bold text-indigo-600">${p.category} · ${p.brand}</span>
-              
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">${p.name}</h1>
-            <p class="text-xs text-slate-500 mt-1">SKU: ${p.sku}</p>
-            <div class="mt-4 flex items-baseline gap-3">
-              <span class="text-3xl font-extrabold text-slate-900">${fmt(p.price)}</span>
-              ${p.comparePrice ? `<span class="text-lg text-slate-400 line-through">${fmt(p.comparePrice)}</span>` : ''}
-            </div>
-            <p class="text-slate-600 mt-4 leading-relaxed text-sm">${p.desc}</p>
-            <p class="text-sm mt-4 ${p.stock <= 5 ? 'text-rose-600 font-semibold' : 'text-emerald-700 font-medium'}">Availability: ${p.stock} units in stock</p>
-            <div class="mt-auto pt-6 flex gap-3">
-              <button onclick="addToCart(${p.id}, 1)" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold shadow-sm">Add to Cart</button>
-              <button onclick="toggleWishlist(${p.id})" class="border border-slate-300 px-4 py-3 rounded-xl font-semibold hover:bg-slate-50">
-                ${uiIcon('heart')} ${state.wishlist.includes(p.id) ? 'Saved' : 'Save'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>`;
+    el.innerHTML = productViewHTML(p);
   } else if (state.storeView === 'cart') {
     const sub = getCartSubtotal();
     const disc = getCartDiscount();
@@ -1155,7 +1159,83 @@ function renderStore() {
 }
 
 function goShop(cat) { state.filterCategory = cat || ''; state.storeView = 'shop'; renderStore(); }
-function openProduct(id) { state.selectedProductId = id; state.storeView = 'product'; renderStore(); }
+function openProduct(id) { state.selectedProductId = id; state.storeView = 'product'; renderStore(); scrollTo(0, 0); }
+function orderNow(id, qty = 1) {
+  const p = state.products.find(x => x.id === id);
+  if (!p || p.stock < 1) return showToast('Out of stock!');
+  const line = state.cart.find(i => i.productId === id);
+  if (line) line.qty = Math.min(qty, p.stock); else addToCart(id, qty);
+  state.storeView = 'checkout'; renderStore(); scrollTo(0, 0);
+}
+function productViewHTML(p) {
+  const off = p.comparePrice > p.price ? Math.round((1 - p.price / p.comparePrice) * 100) : 0;
+  const photos = [p.image, ...(p.gallery || [])].filter(Boolean);
+  const sold = p.stock <= 0 ? 'disabled' : '';
+  const methods = ['Cash on Delivery', ...Object.values(PAY).filter(([, key]) => state[key]).map(([name]) => name)];
+  const info = (title, text) => text ? `<div><h3 class="font-bold">${title}</h3><p class="text-slate-500 whitespace-pre-line">${esc(text)}</p></div>` : '';
+  const btn = 'py-3 px-4 rounded-xl font-semibold inline-flex items-center justify-center gap-2';
+  return `<div class="pv-wrap fade-in">
+    <nav class="text-sm text-slate-500 mb-4" aria-label="Breadcrumb"><button type="button" onclick="state.storeView='home';renderStore()">Home</button> › <button type="button" onclick="goShop(state.products.find(x=>x.id===${p.id}).category)">${esc(p.category)}</button> › <span class="font-semibold">${esc(p.name)}</span></nav>
+    <div class="pv-grid">
+      <div class="min-w-0">
+        <div class="detail-photo" id="pvMain">${productThumbHTML(p)}</div>
+        ${photos.length > 1 ? `<div class="pv-thumbs">${photos.map((src, i) => `<button type="button" aria-label="Photo ${i + 1}" onclick="document.querySelector('#pvMain img').src=this.firstElementChild.src"><img src="${esc(src)}" alt=""></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-2xl font-extrabold">${esc(p.name)}</h1>
+        <div class="text-sm text-slate-500 mt-3"><p>Category: ${esc(p.category)}</p><p>SKU: ${esc(p.sku)}</p><p>Brand: ${esc(p.brand)}</p><p>Seller: ${esc(state.storeName)}</p></div>
+        <div class="border-t mt-4 pt-4 flex flex-wrap items-baseline gap-3"><span class="text-3xl font-extrabold">${fmt(p.price)}</span>${off ? `<del class="text-lg text-slate-400">${fmt(p.comparePrice)}</del><span class="font-bold text-emerald-700">${off}% OFF</span>` : ''}</div>
+        <p class="text-sm mt-2 ${p.stock <= 5 ? 'text-rose-600' : 'text-emerald-700'}">${p.stock > 0 ? p.stock + ' units in stock' : 'Out of stock'}</p>
+        <div class="flex flex-wrap items-stretch gap-2 mt-4">
+          <div class="flex items-center border rounded-xl">
+            <button type="button" class="px-3 py-3" aria-label="Decrease quantity" onclick="stepQty(-1,${p.stock})">−</button>
+            <input id="pvQty" value="1" readonly aria-label="Quantity" class="w-10 text-center bg-transparent">
+            <button type="button" class="px-3 py-3" aria-label="Increase quantity" onclick="stepQty(1,${p.stock})">+</button>
+          </div>
+          <button type="button" onclick="addToCart(${p.id}, pickedQty())" class="flex-1 bg-indigo-600 text-white ${btn}" ${sold}>${uiIcon('bag')} Add to Cart</button>
+          <button type="button" onclick="orderNow(${p.id}, pickedQty())" class="flex-1 bg-slate-900 text-white ${btn}" ${sold}>Order Now</button>
+          <button type="button" onclick="toggleWishlist(${p.id})" class="border ${btn}">${uiIcon('heart')} ${state.wishlist.includes(p.id) ? 'Saved' : 'Save'}</button>
+        </div>
+        ${state.storePhone ? `<p class="border-t mt-4 pt-4 font-bold">Call for order: <a class="underline" href="tel:${esc(state.storePhone)}">${esc(state.storePhone)}</a></p>` : ''}
+        <p class="text-slate-600 text-sm mt-4 leading-relaxed whitespace-pre-line">${esc(p.desc)}</p>
+      </div>
+      <aside class="pv-side bg-white border rounded-2xl p-5 text-sm space-y-4">
+        <h2 class="font-bold text-base">Delivery options</h2>
+        ${info('Delivery area', 'All over Bangladesh')}
+        ${info('Delivery time', state.deliveryTime)}
+        ${info('Shipping charge', `Inside Dhaka: ${fmt(state.shippingInside)}\nOutside Dhaka: ${fmt(state.shippingOutside)}`)}
+        ${info('Payment methods', methods.join(', '))}
+        ${info('Warranty', p.warranty)}
+        ${info('Return policy', state.returnPolicy)}
+      </aside>
+    </div>
+    ${moreProductsHTML(p)}
+  </div>`;
+}
+function pickedQty() { return Number(document.getElementById('pvQty').value) || 1; }
+function stepQty(step, max) {
+  const input = document.getElementById('pvQty');
+  input.value = Math.max(1, Math.min(Math.max(1, max), pickedQty() + step));
+}
+let pendingGallery = null;
+function pickGallery(input) {
+  Promise.all([...input.files].slice(0, 3).map(file => new Promise((res, rej) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, 700 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.7));
+    };
+    im.onerror = rej; im.src = url;
+  }))).then(list => { pendingGallery = list; showToast(`${list.length} extra photos ready. Save the product.`); })
+    .catch(() => showToast('Could not read that image.'));
+}
+function moreProductsHTML(current) {
+  const rest = state.products.filter(x => x.id !== current.id);
+  const section = (title, list) => list.length ? `<section class="mt-10"><h2 class="text-xl font-extrabold mb-4">${title}</h2><div class="more-grid">${list.map(productCardHTML).join('')}</div></section>` : '';
+  return section('Similar products', rest.filter(x => x.category === current.category).slice(0, 8))
+    + section('Other products', rest.filter(x => x.category !== current.category).slice(0, 8));
+}
 function applyShopFilters() {
   state.searchQuery = document.getElementById('fSearch').value.trim();
   state.filterCategory = document.getElementById('fCat').value;
@@ -1227,8 +1307,9 @@ function renderExtraTab(el) {
   if (state.adminTab === 'parcel') {
     const field = (name, label, extra = '') => `<label class="block text-sm font-medium">${label}<input name="${name}" ${extra} class="${FLD} mt-1"></label>`;
     el.innerHTML = `<div class="space-y-6 fade-in">
-      <form id="parcelForm" class="${BOX} grid sm:grid-cols-2 gap-3">
-        <h2 class="font-bold text-lg sm:col-span-2">Add a parcel</h2>
+      <div class="grid sm:grid-cols-3 gap-4">${statBox('To be shipped', state.orders.filter(o => ['pending','confirmed','processing'].includes(o.status)).length)}${statBox('On the way', state.orders.filter(o => o.status === 'shipped').length)}${statBox('Delivered', state.orders.filter(o => o.status === 'delivered').length)}</div>
+      <details class="${BOX}"><summary class="font-bold text-lg cursor-pointer">+ Add a new parcel</summary>
+      <form id="parcelForm" class="grid sm:grid-cols-2 gap-3 mt-4">
         ${field('customer','Customer name','required maxlength="100"')}${field('phone','Mobile number','required maxlength="30" inputmode="tel"')}
         <label class="block text-sm font-medium sm:col-span-2">Address<input name="address" required maxlength="500" class="${FLD} mt-1"></label>
         <label class="block text-sm font-medium">Product<select name="product" required class="${FLD} mt-1">${state.products.map(p => `<option value="${p.id}">${esc(p.name)} (${fmt(p.price)}, stock ${p.stock})</option>`).join('')}</select></label>
@@ -1238,12 +1319,9 @@ function renderExtraTab(el) {
         ${field('trxId','Transaction ID (if paid)','maxlength="40"')}${field('payNumber','Paid from number','maxlength="30"')}
         ${field('advance','Amount paid (BDT)','type="number" min="0"')}
         <div class="sm:col-span-2"><button type="submit" class="${BTN}">Add parcel</button></div>
-      </form>
-      <div class="${BOX}"><h2 class="font-bold mb-3">Courier and tracking</h2>${searchBox('Search by order, name or number')}
-      ${dataTable(['Order','Customer','Courier','Tracking code',''], orders.map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.phone}</td>
-        <td class="p-2"><input id="cr${o.idx}" value="${o.courier || ''}" placeholder="Pathao" aria-label="Courier" class="${FLD}"></td>
-        <td class="p-2"><input id="tk${o.idx}" value="${o.trackingCode || ''}" aria-label="Tracking code" class="${FLD}"></td>
-        <td><button type="button" onclick="saveCourier(${o.idx})" class="${BTN}">Save</button></td></tr>`).join(''), 'No parcels yet.')}</div></div>`;
+      </form></details>
+      ${orderToolbar()}${orderList(true)}</div>`;
+    filterOrders();
     document.getElementById('parcelForm').addEventListener('submit', addParcel);
   } else if (state.adminTab === 'inventory') {
     const units = state.products.reduce((s, p) => s + p.stock, 0);
@@ -1300,6 +1378,56 @@ function adjustStock(id) {
   if (!p || !n) return showToast('Enter a number, such as 10 or -2.');
   p.stock = Math.max(0, p.stock + n);
   showToast('Stock updated.'); renderAdminTab(); persist();
+}
+
+/* ===== Orders and parcels views ===== */
+const STATUSES = ['pending','confirmed','processing','shipped','delivered','cancelled'];
+const view = { status: 'all', q: '' };
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const badge = (text, tone) => `<span class="ov-badge ov-${tone}">${cap(text)}</span>`;
+function filterOrders() {
+  const q = view.q.trim().toLowerCase();
+  document.querySelectorAll('.ov-card').forEach(c => c.style.display = (view.status === 'all' || c.dataset.status === view.status) && c.textContent.toLowerCase().includes(q) ? '' : 'none');
+  document.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chip === view.status));
+}
+function orderToolbar() {
+  const count = s => state.orders.filter(o => s === 'all' || o.status === s).length;
+  return `<div class="${BOX} space-y-3"><input type="search" value="${esc(view.q)}" oninput="view.q=this.value;filterOrders()" placeholder="Search order, name, mobile or TrxID" aria-label="Search orders" class="${FLD}">
+    <div class="ov-chips">${['all', ...STATUSES].map(s => `<button type="button" data-chip="${s}" onclick="view.status='${s}';filterOrders()">${cap(s)} <strong>${count(s)}</strong></button>`).join('')}</div></div>`;
+}
+function orderCard(o, idx, courierFields) {
+  const pay = o.paymentStatus === 'paid' ? 'good' : o.paymentStatus === 'partial' ? 'warn' : 'bad';
+  const tone = o.status === 'delivered' ? 'good' : o.status === 'cancelled' ? 'bad' : o.status === 'pending' ? 'warn' : 'info';
+  const due = o.paymentStatus === 'paid' ? 0 : o.total - (o.paymentStatus === 'partial' ? o.advance : 0);
+  return `<article class="${BOX} ov-card" data-status="${o.status}">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+      <div><p class="font-mono font-bold">${o.number}</p><p class="text-xs text-slate-500">${o.date}</p></div>
+      <div class="flex gap-2">${badge(o.status, tone)}${badge(o.paymentStatus, pay)}</div>
+    </div>
+    <div class="ov-cols py-3 text-sm">
+      <div><p class="text-slate-500">Customer</p><p class="font-bold">${o.customer}</p><a class="underline" href="tel:${o.phone}">${o.phone}</a><p>${o.address}</p></div>
+      <div><p class="text-slate-500">Items</p><p>${o.items.split('<br>')[0]}</p></div>
+      <div><p class="text-slate-500">Payment</p><p class="uppercase">${o.method}</p>${o.trxId ? `<p>TrxID: <strong class="font-mono">${o.trxId}</strong></p><p>${o.payNumber} ${fmt(o.advance)}</p>` : ''}</div>
+      <div><p class="text-slate-500">Total</p><p class="text-xl font-extrabold">${fmt(o.total)}</p><p class="${due ? 'text-rose-600' : 'text-emerald-700'}">${due ? 'Due ' + fmt(due) : 'Fully paid'}</p></div>
+    </div>
+    <div class="flex flex-wrap items-end gap-2 border-t pt-3">
+      <label class="text-xs font-semibold">Status<select onchange="updateOrderStatus(${idx}, this.value)" class="${FLD} mt-1">${STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${cap(s)}</option>`).join('')}</select></label>
+      ${courierFields ? `<label class="text-xs font-semibold">Courier<input id="cr${idx}" value="${o.courier || ''}" placeholder="Pathao" class="${FLD} mt-1"></label>
+      <label class="text-xs font-semibold">Tracking code<input id="tk${idx}" value="${o.trackingCode || ''}" class="${FLD} mt-1"></label>
+      <button type="button" onclick="saveCourier(${idx})" class="${BTN}">Save courier</button>` : o.courier ? `<p class="text-sm">${o.courier} ${o.trackingCode || ''}</p>` : ''}
+      <span class="flex-1"></span>
+      ${o.trxId && o.paymentStatus === 'unpaid' && o.status !== 'cancelled' && state.adminRole === 'owner' ? `<button type="button" onclick="verifyPayment(${idx})" class="${BTN}">Confirm payment</button>` : ''}
+      <button type="button" onclick="printSlip(${idx})" class="border rounded-xl px-4 py-2 text-sm font-semibold">Print slip</button>
+    </div>
+  </article>`;
+}
+const orderList = courierFields => state.orders.map((o, i) => orderCard(o, i, courierFields)).join('') || `<p class="${BOX} text-slate-500">No orders yet.</p>`;
+function printSlip(idx) {
+  const o = state.orders[idx], w = window.open('', '_blank');
+  if (!w) return showToast('Allow pop-ups to print the slip.');
+  const due = o.paymentStatus === 'paid' ? 0 : o.total - (o.paymentStatus === 'partial' ? o.advance : 0);
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>${o.number}</title><body style="font:14px sans-serif;max-width:380px;margin:16px auto;border:1px solid #000;padding:16px"><h2>${esc(state.storeName)}</h2><p>${o.number}<br>${o.date}</p><hr><p><b>${o.customer}</b><br>${o.phone}<br>${o.address}</p><p>${o.items.split('<br>')[0]}</p><p>${o.courier || ''} ${o.trackingCode || ''}</p><hr><p>Total: ${fmt(o.total)}</p><h3>Collect: ${fmt(due)}</h3>`);
+  w.document.close(); w.focus(); w.print();
 }
 
 /* ADMIN DASHBOARD */
@@ -1389,27 +1517,8 @@ function renderAdminTab() {
       options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
   } else if (state.adminTab === 'orders') {
-    el.innerHTML = `
-      <div class="bg-white border rounded-2xl p-5 overflow-x-auto fade-in">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 border-b"><tr><th class="p-3">Order #</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Update Status</th></tr></thead>
-          <tbody>
-            ${state.orders.map((o, idx) => `
-              <tr class="border-b">
-                <td class="p-3 font-mono font-medium">${o.number}</td>
-                <td>${o.customer}<br><span class="text-xs text-slate-400">${o.phone}</span></td>
-                <td class="text-xs text-slate-600 max-w-xs">${o.items}</td>
-                <td class="text-xs"><span class="uppercase">${o.method} · ${o.paymentStatus}</span>${o.trxId ? `<br>TrxID: <strong>${o.trxId}</strong><br>${o.payNumber} · ${fmt(o.advance)}` : ''}${o.trxId && o.paymentStatus === 'unpaid' && state.adminRole === 'owner' ? `<br><button onclick="verifyPayment(${idx})" class="mt-1 text-emerald-600 font-semibold underline">Confirm payment</button>` : ''}</td>
-                <td class="font-semibold">${fmt(o.total)}</td>
-                <td class="p-3">
-                  <select onchange="updateOrderStatus(${idx}, this.value)" class="border rounded-lg px-2 py-1 text-xs">
-                    ${['pending','confirmed','processing','shipped','delivered','cancelled'].map(s => `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
-                  </select>
-                </td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
+    el.innerHTML = `<div class="space-y-4 fade-in">${orderToolbar()}${orderList(false)}</div>`;
+    filterOrders();
   } else if (state.adminTab === 'products') {
     const editing = state.editingProductId ? state.products.find(p => p.id === state.editingProductId) : null;
     const previewImg = state.uploadedImageDataUrl || (editing ? editing.image : '');
@@ -1453,6 +1562,8 @@ function renderAdminTab() {
             <input id="npStock" type="number" required placeholder="Stock" value="${editing ? editing.stock : 15}" class="w-full border rounded-lg px-2.5 py-2 text-sm">
           </div>
           <textarea id="npDesc" rows="2" placeholder="Short description" class="w-full border rounded-lg px-3 py-2 text-sm">${editing ? editing.desc : ''}</textarea>
+          <input id="npWarranty" placeholder="Warranty (e.g. 2 year official warranty)" value="${editing ? esc(editing.warranty) : ''}" class="w-full border rounded-lg px-3 py-2 text-sm">
+          <label class="block text-xs font-semibold">Extra photos (up to 3)<input type="file" accept="image/*" multiple onchange="pickGallery(this)" class="block w-full text-xs mt-1"></label>
           <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl font-semibold text-sm transition">
             ${editing ? 'Update Product' : 'Publish to Storefront'}
           </button>
@@ -1530,6 +1641,8 @@ function renderAdminTab() {
         stock: Number(document.getElementById('npStock').value),
         desc: document.getElementById('npDesc').value.trim() || 'Quality product from our collection.',
         image: finalImage,
+        warranty: document.getElementById('npWarranty').value.trim(),
+        gallery: pendingGallery || (editing && editing.gallery) || [],
         featured: true,
         rating: editing ? editing.rating : 5.0,
         reviews: editing ? editing.reviews : 0
@@ -1541,6 +1654,7 @@ function renderAdminTab() {
         state.products.unshift({ id: Date.now(), ...payload });
         showToast('New product published with picture!');
       }
+      pendingGallery = null;
       state.editingProductId = null;
       state.uploadedImageDataUrl = null;
       renderAdminTab();
@@ -1557,6 +1671,9 @@ function renderAdminTab() {
           </div>
           <h3 class="font-bold text-sm pt-2">Payment numbers (leave blank to hide from customers)</h3>
           ${Object.values(PAY).map(([label, key]) => `<div><label class="block text-sm font-medium mb-1">${label}</label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https://payment.example.com' : '01XXXXXXXXX'}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>`).join('')}
+          <div><label class="block text-sm font-medium mb-1" for="storePhone">Phone for orders</label><input id="storePhone" value="${esc(state.storePhone)}" placeholder="01XXXXXXXXX" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+          <div><label class="block text-sm font-medium mb-1" for="deliveryTime">Delivery time</label><input id="deliveryTime" value="${esc(state.deliveryTime)}" placeholder="1-3 working days" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+          <div><label class="block text-sm font-medium mb-1" for="returnPolicy">Return policy</label><input id="returnPolicy" value="${esc(state.returnPolicy)}" placeholder="Return within 3 days" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
           <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save Store Settings</button>
         </form>
 
@@ -1613,6 +1730,7 @@ function renderAdminTab() {
     document.getElementById('settingsForm').addEventListener('submit', (e) => {
       e.preventDefault();
       state.storeName = document.getElementById('stName').value;
+      ['storePhone','deliveryTime','returnPolicy'].forEach(k => state[k] = document.getElementById(k).value.trim());
       state.shippingInside = Number(document.getElementById('stIn').value);
       state.shippingOutside = Number(document.getElementById('stOut').value);
       Object.values(PAY).forEach(([, key]) => state[key] = document.getElementById(key).value.trim());
@@ -1656,8 +1774,8 @@ function renderAdminTab() {
   }
 }
 
-function startEditProduct(id) { state.editingProductId = id; state.uploadedImageDataUrl = null; renderAdminTab(); }
-function cancelEditProduct() { state.editingProductId = null; state.uploadedImageDataUrl = null; renderAdminTab(); }
+function startEditProduct(id) { pendingGallery = null; state.editingProductId = id; state.uploadedImageDataUrl = null; renderAdminTab(); }
+function cancelEditProduct() { pendingGallery = null; state.editingProductId = null; state.uploadedImageDataUrl = null; renderAdminTab(); }
 function deleteProduct(id) {
   state.products = state.products.filter(p => p.id !== id);
   showToast('Product removed');
@@ -1744,7 +1862,7 @@ document.getElementById('adminResetPassword').addEventListener('click', async ()
 /* ===== DATA SYNC ===== */
 const useCloud = !!FIREBASE_CONFIG.apiKey;
 let db, auth, ready = !useCloud, seen = {}, unsubOrders, cfgExists = null, prodEmpty = null;
-const CFG = ['payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage','couponName','couponPercent','couponMin','couponMax'];
+const CFG = ['storePhone','deliveryTime','returnPolicy','payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage','couponName','couponPercent','couponMin','couponMax'];
 const KEY = 'amarshop_data';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 function lastMonths() {
