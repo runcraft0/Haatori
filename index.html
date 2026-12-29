@@ -379,7 +379,67 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
 .order-detail-row span { color: var(--muted); }
 .order-detail-row strong { text-align: right; overflow-wrap: anywhere; }
 #customerSignOut { margin-top: 16px; }
+/* Account panel */
+.customer-dialog-body { border-radius: 18px; }
+.customer-dialog-head { align-items: center; }
+.customer-close:hover { background: var(--soft); color: var(--ink); }
+.account-identity { display: flex; align-items: center; gap: 12px; padding: 14px; margin-bottom: 14px; border-radius: 14px; background: var(--soft); }
+.account-avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 17px; font-weight: 750; }
+.account-identity div { min-width: 0; }
+.account-identity strong, .account-identity small { display: block; overflow-wrap: anywhere; }
+.account-identity strong { color: var(--ink); font-size: 16px; }
+.account-identity small { color: var(--muted); font-size: 13px; }
+#customerMemberTabs { gap: 20px; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+#customerMemberTabs button { border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+#customerMemberTabs button[aria-pressed="true"] { border-bottom-color: var(--accent); background: none; box-shadow: none; }
+#customerMemberTabs:not([hidden]) ~ .customer-message:not(.is-error) { padding: 10px 12px; border-radius: 10px; background: var(--soft); color: var(--accent); font-weight: 650; }
+#customerProfileForm { gap: 14px; }
+#customerProfileForm input, #customerProfileForm textarea { border-radius: 10px; }
+#customerProfileForm input[readonly] { border-style: dashed; cursor: default; }
+.field-note { font-weight: 400; font-size: 12px; color: var(--muted); }
+.order-status { display: inline-block !important; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: var(--accent) !important; font-weight: 700; text-transform: capitalize; }
+.order-status[data-status="pending"] { background: #fdf0cf; color: #7a5200 !important; }
+#customerSignOut { display: block; width: 100%; min-height: 42px; margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+#customerSignOut:hover { color: #bf4352; border-color: currentColor; text-decoration: none; }
 
+/* Full-page account */
+.customer-overlay { display: block; padding: 0; background: var(--canvas); }
+.customer-dialog-body { width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; box-shadow: none; background: var(--canvas); padding: 16px max(16px, calc((100% - 1040px) / 2)) 32px; }
+.customer-dialog-head { flex-direction: row-reverse; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.customer-close { width: auto; height: 38px; padding: 0 14px; font-size: 14px; font-weight: 650; background: var(--surface); border: 1px solid var(--line); }
+.account-main { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.customer-overlay:not(.is-member) :is(.account-side, .account-main) { max-width: 440px; margin-inline: auto; }
+.customer-overlay:not(.is-member) .account-side { margin-bottom: 12px; }
+.account-main > :is(.customer-form, .customer-orders):not([hidden]) { margin-top: 4px; }
+.is-member .account-identity { background: linear-gradient(135deg, #11685b, #0b3f37); padding: 18px; }
+.is-member .account-identity :is(strong, small) { color: #fff; }
+.is-member .account-avatar { background: #fff; color: #11685b; }
+.is-member .account-side { margin-bottom: 14px; }
+.order-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.order-stats div { padding: 14px; border-radius: 12px; background: #e3f0ff; color: #174a8b; }
+.order-stats div:nth-child(2) { background: #fdf0cf; color: #7a5200; }
+.order-stats div:nth-child(3) { grid-column: 1 / -1; background: #dff3e6; color: #0d6b3c; }
+.order-stats small, .order-stats strong { display: block; }
+.order-stats strong { font-size: 22px; font-weight: 800; }
+.order-summary-right > strong { color: var(--accent); font-size: 17px; font-weight: 800; }
+.order-detail-body > .order-detail-row:last-child { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--soft); }
+.order-detail-body > .order-detail-row:last-child strong { color: var(--accent); font-size: 18px; }
+.order-status:is([data-status="confirmed"], [data-status="processing"], [data-status="shipped"]) { background: #e3f0ff; color: #174a8b !important; }
+.order-status[data-status="cancelled"] { background: #fde4e7; color: #a12a3a !important; }
+@media (min-width: 800px) {
+  .is-member .customer-dialog-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 24px; align-content: start; }
+  .is-member .customer-dialog-head { grid-column: 1 / -1; }
+  .is-member :is(.account-side, .account-main) { align-self: start; }
+  .is-member .account-main { padding: 26px; min-height: 420px; }
+  .is-member #customerMemberTabs { flex-direction: column; gap: 6px; border: 0; }
+  .is-member #customerMemberTabs button { flex: none; text-align: left; padding: 10px 14px; border: 0; margin: 0; border-radius: 10px; }
+  .is-member #customerMemberTabs button[aria-pressed="true"] { background: var(--soft); }
+  .is-member #customerProfileForm { grid-template-columns: 1fr 1fr; align-items: start; }
+  .is-member #customerProfileForm > label:nth-of-type(3) { grid-column: 1 / -1; }
+  .is-member #customerProfileForm .customer-submit { justify-self: start; padding: 0 32px; }
+  .order-stats { grid-template-columns: repeat(3, 1fr); }
+  .order-stats div:nth-child(3) { grid-column: auto; }
+}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
@@ -420,7 +480,12 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
   <div class="customer-dialog-body" role="dialog" aria-modal="true" aria-labelledby="customerTitle">
     <div class="customer-dialog-head">
       <div><span class="customer-kicker">Haatori</span><h2 id="customerTitle">Customer account</h2></div>
-      <button type="button" id="customerClose" class="customer-close" aria-label="Close account dialog">×</button>
+      <button type="button" id="customerClose" class="customer-close" aria-label="Back to store">← Back to store</button>
+    </div>
+    <aside class="account-side">
+    <div id="accountIdentity" class="account-identity" hidden>
+      <span id="accountAvatar" class="account-avatar" aria-hidden="true"></span>
+      <div><strong id="accountName"></strong><small id="accountNumber"></small></div>
     </div>
     <div id="customerGuestTabs" class="account-tabs" role="group" aria-label="Account access">
       <button type="button" data-account-view="login">Log in</button>
@@ -430,6 +495,9 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
       <button type="button" data-account-view="profile">Profile</button>
       <button type="button" data-account-view="orders">My orders</button>
     </div>
+    <button type="button" id="customerSignOut" class="customer-link" data-account-busy hidden>Sign out</button>
+    </aside>
+    <div class="account-main">
     <p id="customerMessage" class="customer-message" role="status" aria-live="polite"></p>
     <form id="customerLoginForm" class="customer-form" hidden>
       <label>Phone number<input id="loginPhone" type="tel" autocomplete="tel" required placeholder="01XXXXXXXXX"></label>
@@ -446,12 +514,12 @@ html:has(.customer-overlay:not([hidden])) { overflow: hidden; }
     </form>
     <form id="customerProfileForm" class="customer-form" hidden>
       <label>Full name<input id="customerName" autocomplete="name" maxlength="100" required></label>
-      <label>Phone number<input id="customerPhone" type="tel" readonly></label>
+      <label>Phone number<input id="customerPhone" type="tel" readonly><span class="field-note">This is your login number and cannot be changed.</span></label>
       <label>Full delivery address<textarea id="customerAddress" autocomplete="street-address" maxlength="400" rows="3" required></textarea></label>
-      <button type="submit" class="customer-submit" data-account-busy>Save profile</button>
+      <button type="submit" class="customer-submit" data-account-busy>Save changes</button>
     </form>
     <section id="customerOrders" class="customer-orders" hidden aria-label="My orders"></section>
-    <button type="button" id="customerSignOut" class="customer-link" data-account-busy hidden>Sign out</button>
+    </div>
   </div>
 </div>
 
@@ -1797,10 +1865,20 @@ function accountClose() {
   accountEl('customerDialog').hidden = true;
   accountReturnFocus?.focus();
 }
+function paintIdentity() {
+  accountEl('accountIdentity').hidden = !customer.user;
+  if (!customer.user) return;
+  const name = (customer.profile?.name || '').trim() || 'Welcome';
+  accountEl('accountName').textContent = name;
+  accountEl('accountNumber').textContent = '+' + accountUserPhone(customer.user);
+  accountEl('accountAvatar').textContent = name.split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join('').toUpperCase();
+}
 function accountView(view, message = '') {
   customer.view = view;
   const member = !!customer.user;
   accountEl('customerTitle').textContent = member ? 'My account' : 'Customer account';
+  paintIdentity();
+  accountEl('customerDialog').classList.toggle('is-member', member);
   accountEl('customerGuestTabs').hidden = member;
   accountEl('customerMemberTabs').hidden = !member;
   for (const [name,id] of Object.entries({login:'customerLoginForm',signup:'customerSignupForm',profile:'customerProfileForm',orders:'customerOrders'})) {
@@ -1848,7 +1926,8 @@ function renderAccountOrder(order, id) {
   const dateLabel = created && !Number.isNaN(created.getTime()) ? created.toLocaleString('en-BD') : (order.date || 'Date unavailable');
   heading.append(accountElement('strong', id), accountElement('small', dateLabel));
   const right = accountElement('div', undefined, 'order-summary-right');
-  right.append(accountElement('strong', fmt(order.total)), accountElement('small', order.status || 'Pending'));
+  right.append(accountElement('strong', fmt(order.total)), accountElement('small', order.status || 'pending', 'order-status'));
+  right.lastChild.dataset.status = order.status || 'pending';
   summary.append(heading, right); details.append(summary);
   const body = accountElement('div', undefined, 'order-detail-body');
   body.append(accountElement('h3', 'Items'));
@@ -1885,6 +1964,18 @@ async function loadAccountOrders() {
     const orders = snap.docs.map(d => ({id:d.id, ...d.data()}))
       .sort((a,b) => String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || '')) || b.id.localeCompare(a.id));
     container.replaceChildren();
+    if (orders.length) {
+      const stats = accountElement('div', undefined, 'order-stats');
+      const active = orders.filter(o => o.status !== 'cancelled');
+      for (const [label, value] of [['Total orders', orders.length],
+          ['In progress', active.filter(o => o.status !== 'delivered').length],
+          ['Order value', fmt(active.reduce((t, o) => t + (Number(o.total) || 0), 0))]]) {
+        const card = accountElement('div');
+        card.append(accountElement('small', label), accountElement('strong', String(value)));
+        stats.append(card);
+      }
+      container.append(stats);
+    }
     if (!orders.length) container.append(accountElement('p', 'No orders yet. Orders placed while signed in will appear here.', 'customer-help'));
     else for (const order of orders) container.append(renderAccountOrder(order, order.id));
   } catch (err) {
@@ -1995,7 +2086,7 @@ function initCustomerAccounts() {
     accountBusy(true); accountMessage('');
     try {
       await customer.db.doc('customers/' + customer.user.uid).set(profile);
-      customer.profile = profile; updateCheckoutAccount(); accountMessage('Profile saved.');
+      customer.profile = profile; updateCheckoutAccount(); paintIdentity(); accountMessage('✓ Profile saved.');
     } catch (err) { accountMessage(accountError(err), true); }
     finally { accountBusy(false); }
   });
