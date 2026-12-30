@@ -851,8 +851,7 @@ html:not(.dark) #appHeader #btnThemeToggle .i-sun, html.dark #appHeader #btnThem
 #adminLoginGate { --login-bg: #11685b; }
 html.dark #adminLoginGate { --login-bg: #0c1a16; }
 #adminLoginGate:not(.hidden) { position: fixed; inset: 0; z-index: 48; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 76px 24px 32px; min-height: 0; }
-#adminLoginGate { background-color: var(--login-bg) !important; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20opacity='.07'%3E%3Cg%20transform='translate%2810%2010%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%23fff'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%23fff'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3Cg%20transform='translate%2858%2058%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%23fff'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%23fff'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important; background-size: 96px 96px !important; }
-html.dark #adminLoginGate { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20opacity='.08'%3E%3Cg%20transform='translate%2810%2010%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%2375c9b3'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%2375c9b3'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3Cg%20transform='translate%2858%2058%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%2375c9b3'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%2375c9b3'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important; }
+#adminLoginGate { background-color: var(--login-bg) !important; background-image: none !important; }
 #adminLoginGate > .login-card { margin: auto; border: 0; background: var(--surface); box-shadow: 0 32px 70px -24px rgba(3, 24, 19, .6); }
 #adminLoginGate h1 { color: var(--ink) !important; }
 body[data-mode="admin"]:has(#adminLoginGate:not(.hidden)) #appHeader { display: none; }
@@ -866,6 +865,62 @@ html.dark .login-theme .i-sun { display: block; }
 .login-top-brand { display: none; align-items: center; gap: 8px; color: #fff; font-size: 18px; font-weight: 750; letter-spacing: -.04em; }
 .login-top-brand svg { width: 30px; height: 30px; }
 @media (max-width: 720px) { .login-top-brand { display: inline-flex; } #adminLoginGate:not(.hidden) { padding-inline: 16px; } .login-top { padding-inline: 16px; } }
+</style>
+<style>
+/* settings tab */
+.set-wrap { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 28px; align-items: start; max-width: 1040px; }
+.set-nav { position: sticky; top: 88px; display: grid; gap: 2px; }
+.set-nav button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 10px; text-align: left; color: var(--muted); font-size: 14px; font-weight: 650; }
+.set-nav button span { display: block; line-height: 1.3; }
+.set-nav button small { display: block; font-size: 12px; font-weight: 500; }
+.set-nav button:hover { background: var(--soft); color: var(--ink); }
+.set-nav button[aria-current="true"] { background: var(--soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.set-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.set-panel[hidden], [data-hero][hidden] { display: none !important; }
+.set-head { padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+.set-head h2 { font-size: 20px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+.set-head p, .set-block > p, .set-hint { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.set-block { display: block; padding: 22px 24px; }
+.set-block + .set-block { border-top: 1px solid var(--line); }
+.set-block h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+.set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.set-wide { grid-column: 1 / -1; }
+.set-field label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 650; color: var(--ink); }
+.set-field :is(input:not([type="file"]), select, textarea), .set-wa input { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.set-field textarea { resize: vertical; }
+.set-field :is(input, select, textarea):focus, .set-wa input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+.set-affix { position: relative; }
+.set-affix span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--muted); pointer-events: none; }
+.set-affix input { padding-left: 52px !important; }
+.set-pill { padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.set-pill.on { background: var(--soft); border-color: transparent; color: var(--accent); }
+.set-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 20px; }
+.set-state { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 13px; color: var(--muted); }
+.set-state.dirty, .set-state.ok { color: var(--ink); }
+.set-state.dirty::before, .set-state.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.set-foot .ui-primary:disabled { background: var(--soft); color: var(--muted); }
+.set-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.set-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.set-choice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.set-choice:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+.set-choice input { margin-top: 3px; accent-color: var(--accent); }
+.set-choice span { font-size: 14px; font-weight: 650; color: var(--ink); }
+.set-choice small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.set-wa { display: flex; gap: 8px; margin-top: 14px; }
+.set-wa input { flex: 1; min-width: 0; }
+.set-logo { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.set-block > .set-logo:first-of-type { margin-top: 14px; }
+.set-logo label { flex: 1; min-width: 0; font-size: 14px; font-weight: 650; }
+.set-logo input { display: block; width: 100%; margin-top: 4px; font-size: 12px; font-weight: 400; }
+.set-link { color: var(--accent); font-size: 14px; font-weight: 650; }
+@media (max-width: 900px) {
+  .set-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .set-nav { position: static; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+  .set-nav button { width: auto; flex: none; white-space: nowrap; }
+  .set-nav button small { display: none; }
+  .set-nav button[aria-current="true"] { box-shadow: inset 0 -3px 0 var(--accent); }
+}
+@media (max-width: 640px) { .set-grid, .set-choices { grid-template-columns: 1fr; } .set-head, .set-block { padding-inline: 16px; } }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
@@ -1699,13 +1754,11 @@ const DEFAULT_LOGOS = {
 const logoFor = m => state['logo_' + m] || DEFAULT_LOGOS[m] || '';
 const LOGO_METHODS = [['bkash','bKash'],['nagad','Nagad'],['rocket','Rocket'],['upay','Upay']];
 function logoSettingsHTML() {
-  return `<div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 h-fit">
-    <h2 class="font-bold text-lg">Payment logos</h2>
-    <p class="text-sm text-slate-500">These logos show at checkout and in the footer. Upload a file to replace one.</p>
-    ${LOGO_METHODS.map(([k, name]) => `<div class="flex items-center gap-3 border-b pb-3">
+  return `<div class="set-block"><h3>Payment logos</h3><p>Shown at checkout and in the footer. Upload an image to replace one.</p>
+    ${LOGO_METHODS.map(([k, name]) => `<div class="set-logo">
       <img id="prev_${k}" class="pm-logo" src="${esc(logoFor(k))}" alt="${name} logo">
-      <label class="flex-1 min-w-0 text-sm font-semibold">${name}<input type="file" accept="image/png,image/jpeg,image/webp" onchange="pickLogo('${k}', this)" class="block w-full text-xs mt-1"></label>
-      <button type="button" onclick="setLogo('${k}', '')" class="text-rose-600 text-sm font-semibold">Reset</button>
+      <label>${name}<input type="file" accept="image/png,image/jpeg,image/webp" onchange="pickLogo('${k}', this)"></label>
+      <button type="button" onclick="setLogo('${k}', '')" class="set-link">Reset</button>
     </div>`).join('')}
   </div>`;
 }
@@ -1928,6 +1981,193 @@ function renderAdminShell() {
   if (state.adminLoggedIn) renderAdminTab();
 }
 
+let setSec = 'general';
+const SET_SECTIONS = [
+  ['general', 'Store profile', 'Name and contact', '<path d="M3 9l2-5h14l2 5M3 9h18M5 9v11h14V9M10 20v-6h4v6"/>'],
+  ['delivery', 'Delivery', 'Fees, time and returns', '<path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'],
+  ['payments', 'Payments', 'Numbers and logos', '<path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/>'],
+  ['promo', 'Promotions', 'Coupon and homepage', '<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1"/>'],
+  ['team', 'Team', 'Operators and access', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a6.5 6.5 0 0 1 13 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 5.5V20"/>']
+];
+function renderSettingsTab(el) {
+  const $ = id => document.getElementById(id);
+  const head = (t, d) => `<div class="set-head"><h2>${t}</h2><p>${d}</p></div>`;
+  const foot = label => `<div class="set-foot"><span class="set-state" role="status"></span><button type="submit" class="ui-primary" disabled>${label}</button></div>`;
+  const field = (id, label, val, o = {}) => {
+    const input = `<input id="${id}" type="${o.type || 'text'}" value="${esc(val)}"${o.ph ? ` placeholder="${o.ph}"` : ''} ${o.attrs || ''}>`;
+    return `<div class="set-field"><label for="${id}">${label}</label>${o.pre ? `<div class="set-affix"><span>${o.pre}</span>${input}</div>` : input}</div>`;
+  };
+  const pay = Object.values(PAY).map(([label, key]) => `<div class="set-field"><label for="${key}">${label}<span class="set-pill" data-pill="${key}"></span></label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https://payment.example.com' : '01XXXXXXXXX'}" inputmode="${key === 'payCardLink' ? 'url' : 'tel'}"></div>`).join('');
+  const hm = state.heroSpotlightMode === 'custom' ? 'custom' : 'product';
+  el.innerHTML = `<div class="set-wrap fade-in">
+    <nav class="set-nav" aria-label="Settings sections">${SET_SECTIONS.map(([k, t, d, ic]) => `<button type="button" data-set="${k}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}<small>${d}</small></span></button>`).join('')}</nav>
+    <div class="set-body">
+      <section class="set-panel" data-panel="general" hidden>
+        ${head('Store profile', 'How your store appears to customers and how they reach you.')}
+        <form id="fGeneral" class="set-block set-form">
+          <h3>Store details</h3>
+          <div class="set-grid">${field('stName', 'Store name', state.storeName, { attrs: 'maxlength="40" required' })}${field('storePhone', 'Phone for orders', state.storePhone, { type: 'tel', ph: '01XXXXXXXXX' })}</div>
+          ${foot('Save details')}
+        </form>
+        <div class="set-block"><h3>WhatsApp chat button</h3><p>Customers tap it on the storefront to message you. Remove the number to hide the button.</p><div id="waMount"></div></div>
+      </section>
+      <section class="set-panel" data-panel="delivery" hidden>
+        ${head('Delivery', 'Shipping fees, and what customers are told about delivery and returns.')}
+        <form id="fShip" class="set-block set-form">
+          <h3>Shipping fees</h3>
+          <div class="set-grid">${field('stIn', 'Inside Dhaka', state.shippingInside, { type: 'number', pre: 'BDT', attrs: 'min="0" inputmode="numeric"' })}${field('stOut', 'Outside Dhaka', state.shippingOutside, { type: 'number', pre: 'BDT', attrs: 'min="0" inputmode="numeric"' })}</div>
+          ${foot('Save fees')}
+        </form>
+        <form id="fPolicy" class="set-block set-form">
+          <h3>Delivery and returns</h3><p>Customers see these on the store.</p>
+          <div class="set-grid">${field('deliveryTime', 'Delivery time', state.deliveryTime, { ph: '1-3 working days' })}${field('returnPolicy', 'Return policy', state.returnPolicy, { ph: 'Return within 3 days' })}</div>
+          ${foot('Save information')}
+        </form>
+      </section>
+      <section class="set-panel" data-panel="payments" hidden>
+        ${head('Payments', 'Where customers send money, and the logos they see at checkout.')}
+        <form id="fPay" class="set-block set-form">
+          <h3>Payment numbers</h3><p>Leave a field empty to hide that method from customers.</p>
+          <div class="set-grid">${pay}</div>
+          ${foot('Save payment numbers')}
+        </form>
+        ${logoSettingsHTML()}
+      </section>
+      <section class="set-panel" data-panel="promo" hidden>
+        ${head('Promotions', 'Discounts and what the homepage banner highlights.')}
+        <form id="couponForm" class="set-block set-form">
+          <h3>Coupon code</h3><p>Leave the code empty and save to turn the coupon off.</p>
+          <div class="set-grid">${field('cpCode', 'Code', state.couponName, { ph: 'EID15', attrs: 'maxlength="20" autocapitalize="characters"' })}${field('cpPercent', 'Discount (%)', state.couponPercent || '', { type: 'number', attrs: 'min="1" max="90"' })}${field('cpMin', 'Minimum order', state.couponMin || '', { type: 'number', ph: 'No minimum', attrs: 'min="0"' })}${field('cpMax', 'Maximum discount', state.couponMax || '', { type: 'number', ph: 'No limit', attrs: 'min="0"' })}</div>
+          <p id="cpPreview" class="set-note"></p>
+          ${foot('Save coupon')}
+        </form>
+        <form id="heroForm" class="set-block set-form">
+          <h3>Homepage spotlight</h3><p>What appears beside the headline in the homepage banner.</p>
+          <div class="set-choices" role="radiogroup" aria-label="Spotlight type">
+            <label class="set-choice"><input type="radio" name="hMode" value="product"${hm === 'product' ? ' checked' : ''}><span>Featured product<small>Show one of your products</small></span></label>
+            <label class="set-choice"><input type="radio" name="hMode" value="custom"${hm === 'custom' ? ' checked' : ''}><span>Promo banner<small>Your own text and image</small></span></label>
+          </div>
+          <div data-hero="product" class="set-field"><label for="hProdId">Product</label><select id="hProdId">${state.products.map(p => `<option value="${p.id}"${state.heroProductId === p.id ? ' selected' : ''}>${p.name} (${fmt(p.price)})</option>`).join('')}</select></div>
+          <div data-hero="custom" class="set-grid">
+            ${field('hBadge', 'Badge', state.heroCustomBadge, { ph: 'FLASH SALE' })}${field('hTitle', 'Title', state.heroCustomTitle, { ph: 'Promo title' })}
+            <div class="set-field set-wide"><label for="hSub">Subtitle</label><textarea id="hSub" rows="2" placeholder="Promo subtitle">${esc(state.heroCustomSubtitle)}</textarea></div>
+            <div class="set-field set-wide"><label for="hImgFile">Image (optional)</label><input id="hImgFile" type="file" accept="image/*"></div>
+          </div>
+          ${foot('Save spotlight')}
+        </form>
+      </section>
+      <section class="set-panel" data-panel="team" hidden>
+        ${head('Team', 'Operators sign in with email or mobile and a password. Choose what each one can see and do.')}
+        <form id="operatorForm" class="set-block">
+          <h3>Add an operator</h3>
+          <div class="set-grid">
+            <div class="set-field"><label for="opName">Name</label><input id="opName" name="opName" required maxlength="40"></div>
+            <div class="set-field"><label for="opPhone">Email or mobile</label><input id="opPhone" name="opPhone" required placeholder="you@example.com or 01XXXXXXXXX"></div>
+            <div class="set-field"><label for="opPass">Password</label><input id="opPass" name="opPass" type="password" required minlength="6" autocomplete="new-password" placeholder="6 or more characters"></div>
+          </div>
+          <p>Allowed actions</p>
+          <div class="op-perms">${permBoxes(DEFAULT_PERMS, true)}</div>
+          <div class="set-foot"><button type="submit" class="ui-primary">Add operator</button></div>
+        </form>
+        <div class="set-block"><h3>Current operators</h3><ul id="operatorList" class="text-sm divide-y"></ul></div>
+      </section>
+    </div>
+  </div>`;
+
+  const show = k => {
+    setSec = k;
+    el.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-current', String(b.dataset.set === k)));
+    el.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== k; });
+  };
+  el.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => show(b.dataset.set); });
+  show(SET_SECTIONS.some(x => x[0] === setSec) ? setSec : 'general');
+
+  el.querySelectorAll('.set-form').forEach(f => {
+    const mark = () => {
+      const st = f.querySelector('.set-state'), b = f.querySelector('.set-foot button');
+      if (b) b.disabled = false;
+      if (st) { st.textContent = 'Unsaved changes'; st.className = 'set-state dirty'; }
+    };
+    f.addEventListener('input', mark); f.addEventListener('change', mark);
+  });
+  const on = (id, fn) => $(id).addEventListener('submit', e => {
+    e.preventDefault();
+    if (fn() === false) return;
+    const f = $(id), st = f.querySelector('.set-state'), b = f.querySelector('.set-foot button');
+    if (st) { st.textContent = 'All changes saved'; st.className = 'set-state ok'; }
+    if (b) b.disabled = true;
+  });
+
+  on('fGeneral', () => {
+    const name = $('stName').value.trim();
+    if (!name) { showToast('Enter a store name.'); return false; }
+    state.storeName = name; state.storePhone = $('storePhone').value.trim();
+    showToast('Store details saved.');
+  });
+  on('fShip', () => {
+    const a = Number($('stIn').value), b = Number($('stOut').value);
+    if (!(a >= 0 && b >= 0)) { showToast('Shipping fees cannot be negative.'); return false; }
+    state.shippingInside = a; state.shippingOutside = b;
+    showToast('Shipping fees saved.');
+  });
+  on('fPolicy', () => {
+    ['deliveryTime', 'returnPolicy'].forEach(k => { state[k] = $(k).value.trim(); });
+    showToast('Delivery information saved.');
+  });
+  on('fPay', () => {
+    Object.values(PAY).forEach(([, key]) => { state[key] = $(key).value.trim(); });
+    if (state.payCardLink && !state.payCardLink.startsWith('https://')) {
+      state.payCardLink = ''; $('payCardLink').value = '';
+      showToast('The card link must start with https://'); return false;
+    }
+    showToast('Payment numbers saved.');
+  });
+  on('couponForm', () => {
+    const val = id => $(id).value.trim(), code = val('cpCode').toUpperCase(), pct = Number(val('cpPercent'));
+    if (code && !/^[A-Z0-9]{3,20}$/.test(code)) { showToast('Use 3 to 20 English letters or numbers.'); return false; }
+    if (code && !(pct >= 1 && pct <= 90)) { showToast('Enter a discount from 1 to 90%.'); return false; }
+    state.couponName = code; state.couponPercent = code ? pct : 0;
+    state.couponMin = Math.max(0, Number(val('cpMin')) || 0);
+    state.couponMax = Math.max(0, Number(val('cpMax')) || 0);
+    $('cpCode').value = code;
+    showToast(code ? `Coupon ${code} saved.` : 'Coupon turned off.');
+  });
+  on('heroForm', () => {
+    state.heroSpotlightMode = el.querySelector('input[name="hMode"]:checked').value;
+    state.heroProductId = Number($('hProdId').value);
+    state.heroCustomBadge = $('hBadge').value.trim() || 'SPECIAL OFFER';
+    state.heroCustomTitle = $('hTitle').value.trim() || 'Featured Deal';
+    state.heroCustomSubtitle = $('hSub').value.trim();
+    showToast('Spotlight saved. Open the storefront to see it.');
+  });
+  $('hImgFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { state.heroCustomImage = ev.target.result; showToast('Custom hero image loaded!'); };
+    r.readAsDataURL(f);
+  });
+
+  const pills = () => el.querySelectorAll('[data-pill]').forEach(p => {
+    const live = !!$(p.dataset.pill).value.trim();
+    p.textContent = live ? 'Shown' : 'Hidden'; p.classList.toggle('on', live);
+  });
+  $('fPay').addEventListener('input', pills); pills();
+  const cpv = () => {
+    const v = id => $(id).value.trim(), c = v('cpCode').toUpperCase(), p = Number(v('cpPercent')), mn = Number(v('cpMin')), mx = Number(v('cpMax'));
+    $('cpPreview').textContent = c && p ? `${c} gives ${p}% off${mn ? ' on orders from ' + fmt(mn) : ''}${mx ? ', up to ' + fmt(mx) : ''}.` : 'No coupon is active.';
+  };
+  $('couponForm').addEventListener('input', cpv); cpv();
+  const hv = () => {
+    const custom = el.querySelector('input[name="hMode"]:checked').value === 'custom';
+    el.querySelector('[data-hero="product"]').hidden = custom;
+    el.querySelector('[data-hero="custom"]').hidden = !custom;
+  };
+  $('heroForm').addEventListener('change', hv); hv();
+
+  $('operatorForm').addEventListener('submit', addOperator);
+  loadOperators();
+}
 function renderAdminTab() {
   if (state.adminRole === 'operator' && !(state.adminTab === 'parcel' && can('parcel')) && !(state.adminTab === 'payments' && can('payments'))) state.adminTab = 'orders';
   document.querySelectorAll('.admin-tab-m').forEach(button => {
@@ -1937,7 +2177,7 @@ function renderAdminTab() {
   const titles = { dashboard: 'Dashboard', orders: 'Orders Management', products: 'Products & Image Upload', settings: 'Store Settings', parcel: 'Parcels', inventory: 'Inventory', payments: 'Payments' };
   document.getElementById('adminPageTitle').textContent = titles[state.adminTab];
   document.getElementById('adminDate').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  document.getElementById('adminPageSub').textContent = { dashboard: 'Sales, stock and tasks for today', orders: 'Track each order and update its status', products: 'Add products, photos, prices and discounts', settings: 'Store details, delivery, payments and operators', parcel: 'Book parcels and save courier tracking', inventory: 'See what is in stock and adjust quantities', payments: 'Match transaction IDs and confirm payments' }[state.adminTab];
+  document.getElementById('adminPageSub').textContent = { dashboard: 'Sales, stock and tasks for today', orders: 'Track each order and update its status', products: 'Add products, photos, prices and discounts', settings: 'Store profile, delivery, payments, promotions and team', parcel: 'Book parcels and save courier tracking', inventory: 'See what is in stock and adjust quantities', payments: 'Match transaction IDs and confirm payments' }[state.adminTab];
   document.querySelectorAll('.admin-tab').forEach(btn => {
     const active = btn.dataset.adminTab === state.adminTab;
     btn.className = active
@@ -2143,120 +2383,7 @@ function renderAdminTab() {
       renderAdminTab();
     });
   } else if (state.adminTab === 'settings') {
-    el.innerHTML = `
-      <div class="grid lg:grid-cols-2 gap-6 fade-in">
-        <form id="settingsForm" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 h-fit">
-          <h2 class="font-bold text-lg">Store &amp; Shipping Settings</h2>
-          <div><label class="block text-sm font-medium mb-1">Store Name</label><input id="stName" value="${state.storeName}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          <div class="grid grid-cols-2 gap-4">
-            <div><label class="block text-sm font-medium mb-1">Inside Dhaka (BDT)</label><input id="stIn" type="number" value="${state.shippingInside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-            <div><label class="block text-sm font-medium mb-1">Outside Dhaka (BDT)</label><input id="stOut" type="number" value="${state.shippingOutside}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          </div>
-          <h3 class="font-bold text-sm pt-2">Payment numbers (leave blank to hide from customers)</h3>
-          ${Object.values(PAY).map(([label, key]) => `<div><label class="block text-sm font-medium mb-1">${label}</label><input id="${key}" value="${esc(state[key] || '')}" placeholder="${key === 'payCardLink' ? 'https://payment.example.com' : '01XXXXXXXXX'}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>`).join('')}
-          <div><label class="block text-sm font-medium mb-1" for="storePhone">Phone for orders</label><input id="storePhone" value="${esc(state.storePhone)}" placeholder="01XXXXXXXXX" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          <div><label class="block text-sm font-medium mb-1" for="deliveryTime">Delivery time</label><input id="deliveryTime" value="${esc(state.deliveryTime)}" placeholder="1-3 working days" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          <div><label class="block text-sm font-medium mb-1" for="returnPolicy">Return policy</label><input id="returnPolicy" value="${esc(state.returnPolicy)}" placeholder="Return within 3 days" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save Store Settings</button>
-        </form>
-
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 h-fit">
-          <h2 class="font-bold text-lg">Operators</h2>
-          <p class="text-sm text-slate-500">Operators sign in with email (or mobile) and password. Tick what each one may see and do.</p>
-          <form id="operatorForm" class="space-y-3">
-            <input name="opName" required maxlength="40" placeholder="Name" aria-label="Operator name" class="w-full border rounded-lg px-3 py-2 text-sm">
-            <input name="opPhone" required placeholder="Email or 01XXXXXXXXX" aria-label="Operator email or mobile" class="w-full border rounded-lg px-3 py-2 text-sm">
-            <input name="opPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Password (6 or more characters)" aria-label="Operator password" class="w-full border rounded-lg px-3 py-2 text-sm">
-            <div class="op-perms">${permBoxes(DEFAULT_PERMS, true)}</div>
-            <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Add operator</button>
-          </form>
-          <ul id="operatorList" class="text-sm divide-y"></ul>
-        </div>
-
-        ${logoSettingsHTML()}
-
-        <form id="couponForm" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 h-fit">
-          <h2 class="font-bold text-lg">Coupon code</h2>
-          <p class="text-sm text-slate-500">Leave the code blank and save to turn the coupon off.</p>
-          <div><label class="block text-sm font-medium mb-1" for="cpCode">Code</label><input id="cpCode" maxlength="20" placeholder="EID15" value="${esc(state.couponName)}" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-          <div class="grid grid-cols-3 gap-3"><div><label class="block text-sm font-medium mb-1" for="cpPercent">Discount %</label><input id="cpPercent" type="number" min="1" max="90" value="${state.couponPercent || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-sm font-medium mb-1" for="cpMin">Min. order</label><input id="cpMin" type="number" min="0" value="${state.couponMin || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-sm font-medium mb-1" for="cpMax">Max. discount</label><input id="cpMax" type="number" min="0" placeholder="No limit" value="${state.couponMax || ''}" class="w-full border rounded-lg px-3 py-2 text-sm"></div></div>
-          <button type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm">Save coupon</button>
-        </form>
-
-        <form id="heroForm" class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-          <div>
-            <h2 class="font-bold text-lg">Hero Right-Side Spotlight</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Choose what appears on the right side of the homepage hero banner.</p>
-          </div>
-          <div class="flex gap-3 text-sm">
-            <label class="flex-1 border rounded-xl p-3 flex items-center gap-2 cursor-pointer ${state.heroSpotlightMode==='product'?'border-indigo-600 bg-indigo-50/50':''}">
-              <input type="radio" name="hMode" value="product" ${state.heroSpotlightMode==='product'?'checked':''}> Best-Selling Product
-            </label>
-            <label class="flex-1 border rounded-xl p-3 flex items-center gap-2 cursor-pointer ${state.heroSpotlightMode==='custom'?'border-indigo-600 bg-indigo-50/50':''}">
-              <input type="radio" name="hMode" value="custom" ${state.heroSpotlightMode==='custom'?'checked':''}> Custom Promo Banner
-            </label>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Select Spotlight Product</label>
-            <select id="hProdId" class="w-full border rounded-lg px-3 py-2 text-sm">
-              ${state.products.map(p => `<option value="${p.id}" ${state.heroProductId===p.id?'selected':''}>${p.name} (${fmt(p.price)})</option>`).join('')}
-            </select>
-          </div>
-          <div class="border-t pt-3 space-y-3">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Custom Promo Fields (used when Custom mode is selected)</p>
-            <input id="hBadge" value="${state.heroCustomBadge}" placeholder="Badge (e.g. FLASH SALE)" class="w-full border rounded-lg px-3 py-2 text-sm">
-            <input id="hTitle" value="${state.heroCustomTitle}" placeholder="Promo Title" class="w-full border rounded-lg px-3 py-2 text-sm">
-            <textarea id="hSub" rows="2" placeholder="Promo Subtitle" class="w-full border rounded-lg px-3 py-2 text-sm">${state.heroCustomSubtitle}</textarea>
-            <label class="block text-xs font-medium text-slate-600">Optional Custom Promo Image <input id="hImgFile" type="file" accept="image/*" class="mt-1 block w-full text-xs"></label>
-          </div>
-          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl font-semibold text-sm">Update Hero Spotlight</button>
-        </form>
-      </div>`;
-
-    document.getElementById('settingsForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.storeName = document.getElementById('stName').value;
-      ['storePhone','deliveryTime','returnPolicy'].forEach(k => state[k] = document.getElementById(k).value.trim());
-      state.shippingInside = Number(document.getElementById('stIn').value);
-      state.shippingOutside = Number(document.getElementById('stOut').value);
-      Object.values(PAY).forEach(([, key]) => state[key] = document.getElementById(key).value.trim());
-      if (state.payCardLink && !state.payCardLink.startsWith('https://')) { state.payCardLink = ''; showToast('The card link must start with https://'); renderAdminTab(); return; }
-      showToast('Store settings updated!');
-    });
-
-    document.getElementById('operatorForm').addEventListener('submit', addOperator);
-    loadOperators();
-
-    document.getElementById('couponForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = id => document.getElementById(id).value.trim();
-      const code = val('cpCode').toUpperCase(), pct = Number(val('cpPercent'));
-      if (code && !/^[A-Z0-9]{3,20}$/.test(code)) return showToast('Use 3 to 20 English letters or numbers.');
-      if (code && !(pct >= 1 && pct <= 90)) return showToast('Enter a discount from 1 to 90%.');
-      state.couponName = code;
-      state.couponPercent = code ? pct : 0;
-      state.couponMin = Math.max(0, Number(val('cpMin')) || 0);
-      state.couponMax = Math.max(0, Number(val('cpMax')) || 0);
-      showToast(code ? `Coupon ${code} saved.` : 'Coupon turned off.');
-    });
-
-    document.getElementById('hImgFile').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => { state.heroCustomImage = ev.target.result; showToast('Custom hero image loaded!'); };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById('heroForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.heroSpotlightMode = document.querySelector('input[name="hMode"]:checked').value;
-      state.heroProductId = Number(document.getElementById('hProdId').value);
-      state.heroCustomBadge = document.getElementById('hBadge').value.trim() || 'SPECIAL OFFER';
-      state.heroCustomTitle = document.getElementById('hTitle').value.trim() || 'Featured Deal';
-      state.heroCustomSubtitle = document.getElementById('hSub').value.trim();
-      showToast('Hero spotlight updated! Switch to Storefront to view.');
-    });
+    renderSettingsTab(el);
   }
 }
 
@@ -3257,10 +3384,9 @@ renderAdminTab = function () {
   baseAdminTab();
   limitOperator();
   if (state.adminTab !== 'settings' || state.adminRole !== 'owner') return;
-  const box = document.createElement('section');
-  box.className = 'bg-white border rounded-2xl p-5 mb-4';
-  box.innerHTML = '<h3 class="font-bold mb-2">WhatsApp chat number</h3><div class="flex gap-2"><input id="waInput" type="tel" placeholder="01XXXXXXXXX" class="border rounded-lg px-3 py-2 flex-1 min-w-0"><button type="button" id="waSave" class="ui-primary rounded-lg px-4 py-2 font-semibold border">Save</button><button type="button" id="waDel" class="ord-ic ord-del" aria-label="Remove number" title="Remove number"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>';
-  document.getElementById('adminContent').prepend(box);
+  const box = document.createElement('div');
+  box.innerHTML = '<div class="set-wa"><input id="waInput" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" aria-label="WhatsApp number"><button type="button" id="waSave" class="ui-primary">Save</button><button type="button" id="waDel" class="ord-ic ord-del" aria-label="Remove number" title="Remove number"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>';
+  (document.getElementById('waMount') || document.getElementById('adminContent')).append(box);
   const input = box.querySelector('#waInput'); input.value = state.whatsapp || '';
   box.querySelector('#waSave').onclick = () => saveWa(input.value.trim());
   box.querySelector('#waDel').onclick = () => saveWa('');
