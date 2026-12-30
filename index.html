@@ -922,8 +922,30 @@ html.dark .login-theme .i-sun { display: block; }
 }
 @media (max-width: 640px) { .set-grid, .set-choices { grid-template-columns: 1fr; } .set-head, .set-block { padding-inline: 16px; } }
 </style>
+<style>
+#authWait { display: none; }
+html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 9999; background: var(--canvas, #f7f8f5); }
+#authWait i { display: block; border-radius: 12px; background: var(--line, #e3e6e1); animation: awPulse 1.1s ease-in-out infinite alternate; }
+#authWait .aw-side { width: 230px; flex: none; padding: 20px; border-right: 1px solid var(--line, #e3e6e1); }
+#authWait .aw-side i { height: 34px; margin-bottom: 14px; }
+#authWait .aw-main { flex: 1; padding: 24px; }
+#authWait .aw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+@media (max-width: 767px) { #authWait .aw-side { display: none; } }
+@keyframes awPulse { to { opacity: .45; } }
+</style>
+<script>if (location.hash.startsWith('#/admin') || location.hash === '#/haatori') document.documentElement.classList.add('auth-wait');</script>
+<style>
+#appHeader #headerSignOut { display: none !important; }
+.adm-right .adm-out { color: #d33f55; }
+.adm-right .adm-out:hover { border-color: #d33f55; color: #d33f55; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+<div id="authWait" role="status" aria-label="Loading admin panel">
+  <div class="aw-side"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="aw-main"><i style="height:36px;width:40%"></i><div class="aw-cards"><i style="height:96px"></i><i style="height:96px"></i><i style="height:96px"></i></div><i style="height:260px"></i>
+  <p id="authSlow" hidden style="margin-top:16px">Taking longer than usual. <button type="button" onclick="location.reload()" style="text-decoration:underline">Retry</button></p></div>
+</div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-2xl border border-slate-700"></div>
@@ -1093,7 +1115,7 @@ html.dark .login-theme .i-sun { display: block; }
         </nav>
         <div class="p-4 border-t border-slate-800 text-xs space-y-2">
           <button id="adminBackStore" class="w-full text-left text-slate-400 hover:text-white">← View Storefront</button>
-          <button id="adminLogout" class="w-full text-left text-rose-400 hover:text-rose-300">Sign Out</button>
+          <button id="adminLogout" hidden class="w-full text-left text-rose-400 hover:text-rose-300">Sign Out</button>
         </div>
       </aside>
 
@@ -1104,6 +1126,7 @@ html.dark .login-theme .i-sun { display: block; }
             <time id="adminDate" class="adm-date"></time>
             <button type="button" class="adm-view" onclick="document.getElementById('adminBackStore').click()"><i class="fas fa-store" aria-hidden="true"></i><span>View store</span></button>
             <span class="adm-user"><span class="adm-av" id="adminAv" aria-hidden="true">SA</span><span class="adm-who"><b id="roleName">Super Admin</b><small id="roleBadge">Full access</small></span></span>
+            <button type="button" class="adm-view adm-out" aria-label="Sign out" title="Sign out" onclick="document.getElementById('headerSignOut').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg><span>Sign out</span></button>
           </div>
         </header>
         <nav class="admin-mobile-nav" aria-label="Admin navigation">
@@ -1115,7 +1138,6 @@ html.dark .login-theme .i-sun { display: block; }
           <button type="button" data-admin-tab="payments" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
           <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
           <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
-          <button type="button" onclick="document.getElementById('adminLogout').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg>Sign out</button>
         </nav>
         <main id="adminContent" class="p-4 sm:p-6 flex-1"></main>
       </div>
@@ -2607,8 +2629,11 @@ async function loadOperators() {
     });
   } catch (err) { list.textContent = 'Could not load operators. Add the new Firestore rules first.'; }
 }
+function endAuthWait() { document.documentElement.classList.remove('auth-wait'); }
+setTimeout(() => { document.getElementById('authSlow').hidden = false; }, 10000);
 function startData() {
   if (!useCloud) {
+    endAuthWait();
     const load = () => { try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {} };
     load();
     document.getElementById('loginNote').textContent = 'Firebase is not connected. Administrator access is unavailable.';
@@ -2648,6 +2673,7 @@ function startData() {
     const ok = owner || operator;
     state.orders = [];
     setAdmin(ok, operator ? 'operator' : 'owner');
+    endAuthWait();
     if (ok) { seed(); unsubOrders = db.collection('orders').onSnapshot(q => {
       state.orders = q.docs.map(cleanOrder).sort((a, b) => b.number.localeCompare(a.number)); refresh(); }, oops); }
   });
@@ -3202,6 +3228,7 @@ function initCustomerAccounts() {
 syncHeaderControls();
 try { startData(); } catch (err) {
   console.error('Store connection unavailable', err);
+  endAuthWait();
   document.getElementById('storeContent').insertAdjacentHTML('beforebegin',
     '<div class="cloud-notice" role="status">Store connection unavailable. Browsing is available, but orders and sign-in may be unavailable. <button type="button" class="text-action" onclick="location.reload()">Retry</button></div>');
 }
