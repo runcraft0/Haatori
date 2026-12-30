@@ -823,6 +823,50 @@ html:not(.dark) #appHeader #btnThemeToggle .i-sun, html.dark #appHeader #btnThem
   #appHeader #btnThemeToggle .ui-icon { width: 30px; height: 30px; padding: 7px; }
 }
 </style>
+<style>
+/* admin sign in */
+#adminLoginGate:not(.hidden) { display: flex; align-items: center; justify-content: center; padding: 24px; }
+#adminLoginForm { display: grid; gap: 16px; margin-top: 20px; }
+.login-form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+#adminLoginGate .login-form input, #adminLoginGate .login-form button[type="submit"] { width: 100%; border-width: 1px; }
+#adminLoginGate .login-form input { border: 1px solid var(--line); }
+#adminLoginGate .login-form button[type="submit"], .login-form .reset-password, #pwEye { border: 0; cursor: pointer; }
+#pwEye, .login-form .reset-password { background: transparent; padding: 0; }
+#adminLoginGate { background: radial-gradient(circle at 50% 35%, var(--soft), var(--canvas) 65%) !important; min-height: calc(100dvh - 81px); }
+#adminLoginGate > .login-card { display: grid; grid-template-columns: 1fr 1.15fr; width: 100%; max-width: 860px; min-height: 500px; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(16,61,51,.35); }
+.login-brand { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 40px 36px; background: #103d33; color: #fff; }
+.login-logo { display: flex; align-items: center; gap: 10px; font-size: 22px; } .login-logo svg { width: 42px; height: 42px; }
+.login-brand h2 { font-size: 28px; font-weight: 800; line-height: 1.35; } .login-brand p { margin-top: 10px; color: #c4dcd4; font-size: 14px; } .login-brand small { color: #9fc3b7; }
+.login-form { align-self: center; padding: 44px 42px; }
+#adminLoginGate .login-form input { height: 48px; border-radius: 12px; padding-inline: 14px; }
+#adminLoginGate .login-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+#adminLoginGate .login-form button[type="submit"] { height: 48px; border-radius: 12px; }
+.pw-wrap { position: relative; } #adminLoginGate .pw-wrap input { padding-right: 48px; }
+#pwEye { position: absolute; right: 6px; top: 6px; width: 36px; height: 36px; display: grid; place-items: center; color: var(--muted); }
+#pwEye.on { color: var(--accent); } #pwEye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+@media (max-width: 720px) { #adminLoginGate > .login-card { grid-template-columns: 1fr; max-width: 420px; min-height: 0; } .login-brand { display: none; } .login-form { padding: 32px 24px; } }
+</style>
+<style>
+/* admin sign in: full-page cover */
+#adminLoginGate { --login-bg: #11685b; }
+html.dark #adminLoginGate { --login-bg: #0c1a16; }
+#adminLoginGate:not(.hidden) { position: fixed; inset: 0; z-index: 48; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 76px 24px 32px; min-height: 0; }
+#adminLoginGate { background-color: var(--login-bg) !important; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20opacity='.07'%3E%3Cg%20transform='translate%2810%2010%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%23fff'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%23fff'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3Cg%20transform='translate%2858%2058%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%23fff'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%23fff'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important; background-size: 96px 96px !important; }
+html.dark #adminLoginGate { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20opacity='.08'%3E%3Cg%20transform='translate%2810%2010%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%2375c9b3'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%2375c9b3'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3Cg%20transform='translate%2858%2058%29%20scale%28.42%29'%3E%3Cpath%20d='M23%2024v-6a9%209%200%200%201%2018%200v6'%20fill='none'%20stroke='%2375c9b3'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Cpath%20fill='%2375c9b3'%20d='M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important; }
+#adminLoginGate > .login-card { margin: auto; border: 0; background: var(--surface); box-shadow: 0 32px 70px -24px rgba(3, 24, 19, .6); }
+#adminLoginGate h1 { color: var(--ink) !important; }
+body[data-mode="admin"]:has(#adminLoginGate:not(.hidden)) #appHeader { display: none; }
+.login-top { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; }
+.login-top button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; font-size: 14px; font-weight: 600; }
+.login-top button:hover { background: rgba(255, 255, 255, .18); }
+#adminLoginGate .login-top button:focus-visible { outline-color: #fff !important; }
+.login-top .login-theme { width: 40px; padding: 0; }
+.login-theme .i-sun, html.dark .login-theme .i-moon { display: none; }
+html.dark .login-theme .i-sun { display: block; }
+.login-top-brand { display: none; align-items: center; gap: 8px; color: #fff; font-size: 18px; font-weight: 750; letter-spacing: -.04em; }
+.login-top-brand svg { width: 30px; height: 30px; }
+@media (max-width: 720px) { .login-top-brand { display: inline-flex; } #adminLoginGate:not(.hidden) { padding-inline: 16px; } .login-top { padding-inline: 16px; } }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
@@ -946,23 +990,31 @@ html:not(.dark) #appHeader #btnThemeToggle .i-sun, html.dark #appHeader #btnThem
   <!-- ADMIN-ONLY SHELL -->
   <div id="adminShell" class="hidden flex-1 flex flex-col">
     <div id="adminLoginGate" class="flex-1 bg-slate-900 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl">
+      <nav class="login-top" aria-label="Admin sign in options">
+        <button type="button" onclick="document.getElementById('headerAdminEntry').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to store</button>
+        <span class="login-top-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#11685b" stroke-width="4" stroke-linecap="round"/><path fill="#11685b" d="M15 22h11v11h12V22h11v31a2 2 0 0 1-2 2h-9V42H26v13h-9a2 2 0 0 1-2-2Z"/></svg>Haatori</span>
+        <button type="button" class="login-theme" aria-label="Switch day or night mode" onclick="document.getElementById('btnThemeToggle').click()"><svg class="ui-icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="ui-icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
+      </nav>
+      <div class="login-card bg-white">
+        <aside class="login-brand"><div class="login-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#11685b"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path fill="#ffffff" d="M15 22h11v11h12V22h11v31a2 2 0 0 1-2 2h-9V42H26v13h-9a2 2 0 0 1-2-2Z"/></svg><b>Haatori</b></div><div><h2>আপনার স্টোর,<br>এক জায়গা থেকে</h2><p>অর্ডার, পার্সেল, প্রোডাক্ট আর পেমেন্ট সহজে সামলান।</p></div><small>Secure admin access</small></aside>
+        <div class="login-form">
         <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Admin sign in</h1>
         <p id="loginNote" class="text-sm text-slate-500 mb-5">For authorized administrators only.</p>
         <form id="adminLoginForm" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium mb-1">Email or operator mobile number</label>
-            <input id="adminEmail" type="text" autocomplete="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-sm font-medium mb-1">Email or mobile number</label>
+            <input id="adminEmail" type="text" placeholder="you@example.com or 01XXXXXXXXX" autocomplete="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Password</label>
-            <input id="adminPass" type="password" autocomplete="current-password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <div class="pw-wrap"><input id="adminPass" type="password" placeholder="Enter your password" autocomplete="current-password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"><button type="button" id="pwEye" aria-label="Show password" onclick="const f=document.getElementById('adminPass'),h=f.type==='password';f.type=h?'text':'password';this.setAttribute('aria-label',h?'Hide password':'Show password');this.classList.toggle('on',h)"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           </div>
           <p id="adminLoginErr" class="hidden text-xs text-rose-600 font-medium"></p>
           <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg font-semibold text-sm transition">Sign in to dashboard</button>
         </form>
         <button id="adminVerifyEmail" type="button" class="reset-password" hidden>Verify admin email</button>
         <button id="adminResetPassword" type="button" class="reset-password">Forgot password?</button>
+        </div>
       </div>
     </div>
 
@@ -3227,7 +3279,7 @@ async function deleteOrder(idx) {
 function editOrder(idx) {
   if (!can('edit')) return;
   const o = state.orders[idx], d = document.getElementById('ordDlg');
-  d.innerHTML = '<form method="dialog"><h3 class="font-bold mb-3">Edit order</h3><label>Customer<input name="customer" required></label><label>Phone<input name="phone" required></label><label>Address<textarea name="address" rows="2"></textarea></label><label>Total<input name="total" type="number" min="0" required></label><label>Payment<select name="paymentStatus"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></label><div class="flex justify-end gap-3"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="font-bold">Save</button></div></form>';
+  d.innerHTML = '<form method="dialog"><h3 class="font-bold mb-3">Edit order</h3><label>Customer<input name="customer" required></label><label>Phone<input name="phone" required></label><label>Address<textarea name="address" rows="2"></textarea></label><label>Total<input name="total" type="number" min="0" required></label><label>Payment<select name="paymentStatus"><option value="unpaid">Unpaid</option><option value="partial">Partial</option><option value="paid">Paid</option></select></label><div class="flex justify-end gap-3"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="font-bold">Save</button></div></form>';
   const f = d.querySelector('form');
   ['customer','phone','address','total','paymentStatus'].forEach(k => f.elements[k].value = rawText(String(o[k] ?? '')));
   d.returnValue = '';
