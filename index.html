@@ -116,7 +116,7 @@ body #storeShell > header { background: var(--surface) !important; color: var(--
 .store-page { max-width: var(--page); margin: 0 auto; padding: 28px 24px 16px; }
 .home-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding: 28px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; }
 .hero-copy { padding: 8px 0 8px 12px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .07em; }
 .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 .hero-copy h1 { margin: 14px 0 12px; font-size: clamp(36px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -.065em; font-weight: 760; color: var(--ink); max-width: 14ch; text-wrap: balance; }
 .hero-copy p { max-width: 44ch; margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--muted); }
@@ -1073,7 +1073,7 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
         <button type="button" class="login-theme" aria-label="Switch day or night mode" onclick="document.getElementById('btnThemeToggle').click()"><svg class="ui-icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="ui-icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button>
       </nav>
       <div class="login-card bg-white">
-        <aside class="login-brand"><div class="login-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#11685b"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path fill="#ffffff" d="M15 22h11v11h12V22h11v31a2 2 0 0 1-2 2h-9V42H26v13h-9a2 2 0 0 1-2-2Z"/></svg><b>Haatori</b></div><div><h2>আপনার স্টোর,<br>এক জায়গা থেকে</h2><p>অর্ডার, পার্সেল, প্রোডাক্ট আর পেমেন্ট সহজে সামলান।</p></div><small>Secure admin access</small></aside>
+        <aside class="login-brand"><div class="login-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#11685b"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path fill="#ffffff" d="M15 22h11v11h12V22h11v31a2 2 0 0 1-2 2h-9V42H26v13h-9a2 2 0 0 1-2-2Z"/></svg><b>Haatori</b></div><div><h2>Your store,<br>all in one place</h2><p>Manage orders, parcels, products and payments with ease.</p></div><small>Secure admin access</small></aside>
         <div class="login-form">
         <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Admin sign in</h1>
         <p id="loginNote" class="text-sm text-slate-500 mb-5">For authorized administrators only.</p>
@@ -1882,7 +1882,7 @@ function renderExtraTab(el) {
     el.innerHTML = `<div class="space-y-6 fade-in"><div class="grid sm:grid-cols-3 gap-4">
       ${statBox('Received', fmt(live.reduce((s, o) => s + paid(o), 0)))}${statBox('Still due', fmt(live.reduce((s, o) => s + Math.max(0, o.total - paid(o)), 0)))}${statBox('Waiting for confirmation', live.filter(o => o.trxId && o.paymentStatus === 'unpaid').length)}</div>
       <div class="${BOX}">${searchBox('Search by TrxID, order or number')}
-      ${dataTable(['Order','Customer','Method','Transaction ID','Amount','Status'], orders.filter(o => o.trxId).map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.payNumber}</td><td class="uppercase">${o.method}</td><td class="font-mono font-bold">${o.trxId}</td><td>${fmt(o.advance)}</td>
+      ${dataTable(['Order','Customer','Method','Transaction ID','Amount','Status'], orders.filter(o => o.trxId).map(o => `<tr class="border-b"><td class="p-2 font-mono">${o.number}</td><td>${o.customer}<br>${o.payNumber}</td><td class="">${o.method}</td><td class="font-mono font-bold">${o.trxId}</td><td>${fmt(o.advance)}</td>
         <td>${o.paymentStatus === 'unpaid' && o.status !== 'cancelled' ? `<button type="button" onclick="verifyPayment(${o.idx})" class="${BTN}">Confirm</button>` : o.paymentStatus}</td></tr>`).join(''), 'No transaction IDs yet.')}</div></div>`;
   }
 }
@@ -1944,7 +1944,7 @@ function orderCard(o, idx, courierFields) {
     <div class="ov-cols py-3 text-sm">
       <div><p class="text-slate-500">Customer</p><p class="font-bold">${o.customer}</p><a class="underline" href="tel:${o.phone}">${o.phone}</a><p>${o.address}</p></div>
       <div><p class="text-slate-500">Items</p><p>${o.items.split('<br>')[0]}</p></div>
-      <div><p class="text-slate-500">Payment</p><p class="uppercase">${o.method}</p>${o.trxId ? `<p>TrxID: <strong class="font-mono">${o.trxId}</strong></p><p>${o.payNumber} ${fmt(o.advance)}</p>` : ''}</div>
+      <div><p class="text-slate-500">Payment</p><p class="">${o.method}</p>${o.trxId ? `<p>TrxID: <strong class="font-mono">${o.trxId}</strong></p><p>${o.payNumber} ${fmt(o.advance)}</p>` : ''}</div>
       <div><p class="text-slate-500">Total</p><p class="text-xl font-extrabold">${fmt(o.total)}</p><p class="${due ? 'text-rose-600' : 'text-emerald-700'}">${due ? 'Due ' + fmt(due) : 'Fully paid'}</p></div>
     </div>
     <div class="flex flex-wrap items-end gap-2 border-t pt-3">
@@ -3354,7 +3354,7 @@ else { __origRenderStore(); pushNavHistory(true); }
 .ord-ic[hidden] { display: none; }
 </style>
 <script>
-var PERMS = { status: 'অর্ডার স্ট্যাটাস বদলানো', courier: 'কুরিয়ার তথ্য', print: 'স্লিপ প্রিন্ট', payment: 'পেমেন্ট কনফার্ম', edit: 'অর্ডার এডিট', delete: 'অর্ডার ডিলিট', parcel: 'Parcels পেজ দেখা', payments: 'Payments পেজ দেখা' };
+var PERMS = { status: 'Change order status', courier: 'Courier details', print: 'Print slip', payment: 'Confirm payment', edit: 'Edit orders', delete: 'Delete orders', parcel: 'View Parcels page', payments: 'View Payments page' };
 var DEFAULT_PERMS = { status: true, courier: true, print: true };
 function can(k) { return state.adminRole !== 'operator' || !!(state.perms || DEFAULT_PERMS)[k]; }
 function permBoxes(p) { return Object.entries(PERMS).map(([k, t]) => `<label><input type="checkbox" name="p_${k}" ${p[k] ? 'checked' : ''}>${t}</label>`).join(''); }
@@ -3375,7 +3375,7 @@ function paintWa() {
 }
 setInterval(paintWa, 800);
 function saveWa(value) {
-  if (value && !waNumber(value)) return showToast('সঠিক নাম্বার দিন, যেমন 01XXXXXXXXX');
+  if (value && !waNumber(value)) return showToast('Enter a valid number, e.g. 01XXXXXXXXX');
   state.whatsapp = value; persist(); paintWa(); renderAdminTab();
   showToast(value ? 'WhatsApp number saved.' : 'WhatsApp number removed.');
 }
@@ -3394,7 +3394,7 @@ renderAdminTab = function () {
 const rawText = v => { const t = document.createElement('textarea'); t.innerHTML = v || ''; return t.value; };
 async function deleteOrder(idx) {
   const o = state.orders[idx];
-  if (!can('delete') || !o || !confirm('অর্ডার ' + rawText(o.number) + ' স্থায়ীভাবে ডিলিট করবেন?')) return;
+  if (!can('delete') || !o || !confirm('Permanently delete order ' + rawText(o.number) + '?')) return;
   try {
     if (useCloud) await db.collection('orders').doc(o.number).delete();
     const i = state.orders.findIndex(x => x.number === o.number);
@@ -3421,6 +3421,37 @@ function editOrder(idx) {
   };
   d.showModal();
 }
+</script>
+<script>
+/* Consistent Title Case for headings, buttons, labels and menus. Only the visible text changes, never saved values. */
+(function () {
+  const AREAS = 'h1,h2,h3,h4,h5,button,label,th,legend,.nav-group';
+  const MINOR = /^(a|an|and|as|at|by|for|from|in|of|on|or|the|to|with)$/i;
+  function title(t) {
+    if (/[.?!]\s*$/.test(t) || t.trim().split(/\s+/).length > 7) return t; // leave sentences alone
+    let first = true;
+    return t.replace(/\S+/g, w => {
+      const start = first; first = false;
+      if (/[@.\/]/.test(w) || /[A-Z]/.test(w.slice(1))) return w; // emails, links, bKash, COD
+      if (!start && MINOR.test(w)) return w.toLowerCase();
+      return w.replace(/^([("']*)([a-z])/, (m, p, c) => p + c.toUpperCase());
+    });
+  }
+  function fix(node) {
+    const el = node.parentElement;
+    if (!el || el.closest('option,textarea,script,style') || !el.closest(AREAS)) return;
+    const v = title(node.nodeValue);
+    if (v !== node.nodeValue) node.nodeValue = v;
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return fix(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) fix(w.currentNode);
+  }
+  walk(document.body);
+  new MutationObserver(list => list.forEach(m => m.type === 'characterData' ? fix(m.target) : m.addedNodes.forEach(walk)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
 </script>
 </body>
 </html>
