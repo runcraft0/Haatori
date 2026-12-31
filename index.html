@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-visual" />
   <title>Haatori | Online Shopping in Bangladesh</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2311685b%22/%3E%3Cpath%20d%3D%22M23%2024v-6a9%209%200%200%201%2018%200v6%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z%22/%3E%3C/svg%3E">
   
@@ -62,7 +62,7 @@ button { font-family: inherit; }
 .store-page h1, .store-page h2, .store-page p { margin: 0; }
 #storeShell > header { position: sticky; top: 0; z-index: 30; }
 button:disabled { cursor: not-allowed; }
-button, a, input, select, textarea { scroll-margin: 96px 0 calc(24px + var(--keyboard-inset)); }
+button, a, input, select, textarea { scroll-margin: 96px 0 24px; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--accent) !important; outline-offset: 3px;
 }
@@ -195,9 +195,6 @@ body :is(#storeShell, #adminShell) :is(.rounded-2xl, .rounded-xl) { border-radiu
 .cart-line { flex-wrap: wrap; }
 .cart-line .cart-photo { width: 80px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; flex: none; }
 #toast { max-width: min(360px, calc(100vw - 32px)); }
-.keyboard-open #storeShell > header { position: relative !important; }
-.keyboard-open body { padding-bottom: var(--keyboard-inset); }
-.keyboard-open #toast { bottom: calc(16px + var(--keyboard-inset)); }
 @media (max-width: 900px) {
   .store-header-inner { gap: 12px; }
   .store-nav button { padding: 8px; }
@@ -268,7 +265,7 @@ body[data-mode="admin"] #appHeader .header-search,
 body[data-mode="admin"] #appHeader .store-nav { display: none; }
 .reset-password { margin-top: 14px; color: var(--accent); font-size: 14px; font-weight: 650; }
 .reset-password:hover { text-decoration: underline; }
-.keyboard-open #appHeader { position: relative; }
+
 @media (max-width: 1100px) {
   .header-admin-modes button span { display: none; }
   #appHeader .store-header-inner { gap: 10px; }
@@ -924,6 +921,89 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
   #appHeader #hdrTrack, #appHeader #hdrCall { width: 34px; height: 34px; }
 }
 </style>
+<style>
+@media (max-width: 767px) {
+  html { scroll-behavior: auto !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select {
+    font-size: 16px !important;
+  }
+  #appHeader { position: sticky; top: 0; }
+  .keyboard-open #toast { top: 12px; bottom: auto; }
+}
+</style>
+<style>
+.haatori-footer .social-links[hidden] { display: none; }
+.haatori-footer .social-icon svg { width: 15px; height: 15px; }
+.haatori-footer .social-icon { flex: none; }
+@media (max-width: 767px) {
+  .haatori-footer { padding-top: 20px; font-size: 13px; }
+  .haatori-footer .footer-container { padding-inline: 16px; }
+  .haatori-footer .footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; padding-bottom: 16px; align-items: start; }
+  .haatori-footer .brand-info { grid-column: 1 / -1; }
+  .haatori-footer .footer-grid > .footer-col:nth-child(2) { grid-column: 1; grid-row: 2 / span 2; }
+  .haatori-footer .footer-grid > .footer-col:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .haatori-footer .footer-grid > .footer-col:nth-child(4) { grid-column: 2; grid-row: 3; }
+  .haatori-footer .footer-col h3 { font-size: 14px; margin: 0 0 10px; }
+  .haatori-footer .footer-links li { margin: 0 0 5px; }
+  .haatori-footer .footer-links a { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+  .haatori-footer .brand-info .logo-container { margin-bottom: 4px; }
+  .haatori-footer .brand-info .tagline { margin-bottom: 8px; max-width: none; }
+  .haatori-footer .social-links { gap: 8px; margin-bottom: 10px; }
+  .haatori-footer .newsletter-form { width: 100%; max-width: 300px; }
+  .haatori-footer .newsletter-input { min-width: 0; }
+  .haatori-footer .footer-mid { padding-block: 10px; }
+  .haatori-footer .payment-methods { flex-wrap: wrap; gap: 6px; }
+  .haatori-footer .footer-bottom { font-size: 11px; }
+}
+@media (min-width: 420px) and (max-width: 767px) {
+  .haatori-footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .haatori-footer .footer-grid > .footer-col:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .haatori-footer .footer-grid > .footer-col:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .haatori-footer .footer-grid > .footer-col:nth-child(4) { grid-column: 3; grid-row: 2; }
+}
+</style>
+<style>
+#adminPanel .admin-mobile-nav, #adminPanel .admin-mobile-settings { display: none; }
+@media (max-width: 767px) {
+  #adminPanel .admin-mobile-nav {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: auto; max-width: 520px; margin: 0 auto; z-index: 35;
+    padding: 6px 4px; gap: 2px; overflow: visible;
+    border: 1px solid var(--line); border-radius: 22px;
+    background: var(--surface); box-shadow: 0 8px 28px rgba(8, 40, 30, .18);
+  }
+  #adminPanel .admin-mobile-nav .admin-tab-m {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-width: 0; min-height: 52px; padding: 3px 0;
+    border: 0; border-radius: 14px; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 10px; font-weight: 600; line-height: 1.2;
+  }
+  #adminPanel .admin-nav-icon { display: grid; place-items: center; width: min(42px, 100%); height: 28px; border-radius: 999px; }
+  #adminPanel .admin-mobile-nav .ui-icon { width: 20px; height: 20px; }
+  #adminPanel .admin-nav-label { white-space: nowrap; }
+  #adminPanel .admin-mobile-nav .admin-tab-m[aria-current="page"] { color: var(--accent); font-weight: 700; }
+  #adminPanel .admin-tab-m[aria-current="page"] .admin-nav-icon { background: var(--soft); }
+  #adminPanel .admin-mobile-nav .admin-tab-m:active .admin-nav-icon { transform: scale(.92); }
+  #adminPanel .admin-mobile-settings { display: inline-flex; width: 36px; height: 36px; padding: 0; justify-content: center; }
+  #adminPanel .admin-mobile-settings span { display: none; }
+  #adminPanel .admin-mobile-settings[aria-current="page"] { color: var(--accent); background: var(--soft); border-color: var(--accent); }
+  #adminPanel .adm-right { gap: 6px; }
+  body[data-mode="admin"] { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .keyboard-open #adminPanel .admin-mobile-nav { display: none; }
+  #adminContent .db { gap: 14px; }
+  #adminContent .db-top h2 { font-size: 20px; }
+  #adminContent .db-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px !important; }
+  #adminContent .db-kpis > div { min-width: 0; padding: 12px; }
+  #adminContent .db-kpis strong { font-size: 22px; overflow-wrap: anywhere; }
+  #adminContent .db-panel { border-radius: 16px !important; overflow: hidden; }
+  #adminContent .db-panel > header, #adminContent .db-body { padding: 12px 14px; }
+}
+@media (max-width: 350px) {
+  #adminPanel .admin-mobile-nav { left: 6px; right: 6px; padding-inline: 2px; }
+  #adminPanel .admin-mobile-nav .admin-tab-m { font-size: 9px; }
+}
+</style>
 </head>
 <body data-mode="store" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 <div id="authWait" role="status" aria-label="Loading admin panel">
@@ -1057,7 +1137,7 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
               <h2>Haatori</h2>
             </div>
             <p class="tagline">Quality products with nationwide delivery across Bangladesh.</p>
-            <div class="social-links"><a href="#" class="social-icon" aria-label="Facebook" onclick="return false"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-icon" aria-label="Instagram" onclick="return false"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon" aria-label="YouTube" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="social-icon" aria-label="LinkedIn" onclick="return false"><i class="fab fa-linkedin-in"></i></a></div>
+            <div class="social-links" id="footerSocialLinks" aria-label="Social media" hidden></div>
             <form class="newsletter-form" onsubmit="event.preventDefault();">
               <input type="email" class="newsletter-input" placeholder="Stay updated with Haatori" aria-label="Email" required>
               <button type="submit" class="newsletter-btn">Send</button>
@@ -1146,21 +1226,22 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
         <header class="adm-head min-h-[68px] py-2 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
           <div class="min-w-0"><h1 id="adminPageTitle" class="text-lg font-bold text-slate-800">Dashboard</h1><p id="adminPageSub"></p></div>
           <div class="adm-right">
+<button type="button" data-admin-tab="settings" class="adm-view admin-tab-m admin-mobile-settings" aria-label="Settings" title="Settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg><span>Settings</span></button>
             <time id="adminDate" class="adm-date"></time>
-            <button type="button" class="adm-view" onclick="document.getElementById('adminBackStore').click()"><i class="fas fa-store" aria-hidden="true"></i><span>View store</span></button>
+            <button type="button" class="adm-view" aria-label="View store" title="View store" onclick="document.getElementById('adminBackStore').click()"><i class="fas fa-store" aria-hidden="true"></i><span>View store</span></button>
             <span class="adm-user"><span class="adm-av" id="adminAv" aria-hidden="true">SA</span><span class="adm-who"><b id="roleName">Super Admin</b><small id="roleBadge">Full access</small></span></span>
             <button type="button" class="adm-view adm-out" aria-label="Sign out" title="Sign out" onclick="document.getElementById('headerSignOut').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5m5-12 4 4-4 4m4-4H9"/></svg><span>Sign out</span></button>
           </div>
         </header>
         <nav class="admin-mobile-nav" aria-label="Admin navigation">
-          <button type="button" data-admin-tab="dashboard" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
-          <button type="button" data-admin-tab="orders" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Orders</button>
-          <button type="button" data-admin-tab="products" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Products</button>
-          <button type="button" data-admin-tab="parcel" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg>Parcels</button>
-          <button type="button" data-admin-tab="inventory" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg>Inventory</button>
-          <button type="button" data-admin-tab="payments" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg>Payments</button>
-          <button type="button" data-admin-tab="settings" class="admin-tab-m"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.1-1.1-2 3.5 1.8 1.6v2.5l-1.8 1.7 2 3.5 2.2-1.1 2 .9.5 2.3h4l.6-2.3 2-.9 2.1 1.1 2-3.5-1.8-1.7v-2.5l1.8-1.6-2-3.5-2.2 1.1-2-.9L14 3Z"/></svg>Settings</button>
-          <button type="button" onclick="document.getElementById('adminBackStore').click()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></svg>Store</button>
+          <button type="button" data-admin-tab="dashboard" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="admin-nav-label">Dashboard</span></button>
+          <button type="button" data-admin-tab="orders" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="admin-nav-label">Orders</span></button>
+          <button type="button" data-admin-tab="products" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span class="admin-nav-label">Products</span></button>
+          <button type="button" data-admin-tab="parcel" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v9"/></svg></span><span class="admin-nav-label">Parcels</span></button>
+          <button type="button" data-admin-tab="inventory" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4V4Zm0 5h16M4 14h16"/></svg></span><span class="admin-nav-label">Inventory</span></button>
+          <button type="button" data-admin-tab="payments" class="admin-tab-m"><span class="admin-nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></svg></span><span class="admin-nav-label">Payments</span></button>
+          
+          
         </nav>
         <main id="adminContent" class="p-4 sm:p-6 flex-1"></main>
       </div>
@@ -1187,6 +1268,7 @@ const state = {
   shippingInside: 60,
   shippingOutside: 120,
   storeName: 'Haatori',
+  socialFacebook: '', socialInstagram: '', socialYoutube: '', socialLinkedin: '',
   heroSpotlightMode: 'product', // 'product' or 'custom'
   heroProductId: 1,
   heroCustomBadge: 'LIMITED FLASH SALE',
@@ -1276,6 +1358,7 @@ function couponText() {
   return `${state.couponPercent}% off orders ${state.couponMin > 0 ? 'of ' + fmt(state.couponMin) + ' or more' : 'of any amount'}` + (state.couponMax > 0 ? `, up to ${fmt(state.couponMax)}` : '');
 }
 function paintCoupon() {
+  paintSocialLinks();
   const phone = document.getElementById('footerPhone');
   phone.hidden = !state.storePhone;
   phone.innerHTML = state.storePhone ? `Call us<a class="footer-phone" href="tel:${esc(state.storePhone)}">${esc(state.storePhone)}</a>` : '';
@@ -2050,6 +2133,17 @@ function renderSettingsTab(el) {
           <div class="set-grid">${field('stName', 'Store name', state.storeName, { attrs: 'maxlength="40" required' })}${field('storePhone', 'Phone for orders', state.storePhone, { type: 'tel', ph: '01XXXXXXXXX' })}</div>
           ${foot('Save details')}
         </form>
+        <form id="fSocial" class="set-block set-form">
+          <h3>Social media links</h3>
+          <p>Add full page URLs to show their icons in the store footer. Leave a field empty to hide its icon.</p>
+          <div class="set-grid">
+            ${field('socialFacebook', 'Facebook', state.socialFacebook || '', { type: 'url', ph: 'https://facebook.com/yourpage' })}
+            ${field('socialInstagram', 'Instagram', state.socialInstagram || '', { type: 'url', ph: 'https://instagram.com/yourpage' })}
+            ${field('socialYoutube', 'YouTube', state.socialYoutube || '', { type: 'url', ph: 'https://youtube.com/@yourchannel' })}
+            ${field('socialLinkedin', 'LinkedIn', state.socialLinkedin || '', { type: 'url', ph: 'https://linkedin.com/company/yourpage' })}
+          </div>
+          ${foot('Save social links')}
+        </form>
         <div class="set-block"><h3>WhatsApp chat button</h3><p>Customers tap it on the storefront to message you. Remove the number to hide the button.</p><div id="waMount"></div></div>
       </section>
       <section class="set-panel" data-panel="delivery" hidden>
@@ -2138,6 +2232,31 @@ function renderSettingsTab(el) {
     if (b) b.disabled = true;
   });
 
+  $('fSocial').addEventListener('submit', async e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const values = {};
+    for (const [key] of SOCIAL_LINKS) {
+      const input = $(key), value = input.value.trim();
+      if (value && !socialUrl(value)) {
+        input.setCustomValidity('Enter a full http or https URL.');
+        input.reportValidity();
+        input.setCustomValidity('');
+        return;
+      }
+      values[key] = value ? socialUrl(value) : '';
+    }
+    const button = $('fSocial').querySelector('[type="submit"]');
+    const status = $('fSocial').querySelector('.set-state');
+    button.disabled = true;
+    status.textContent = 'Saving…';
+    Object.assign(state, values);
+    paintSocialLinks();
+    const saved = await persist();
+    status.textContent = saved ? 'Social links saved' : 'Could not save. Please try again.';
+    status.className = 'set-state ' + (saved ? 'ok' : 'dirty');
+    button.disabled = !!saved;
+  });
   on('fGeneral', () => {
     const name = $('stName').value.trim();
     if (!name) { showToast('Enter a store name.'); return false; }
@@ -2479,7 +2598,7 @@ document.getElementById('headerSearch').addEventListener('keydown', (e) => {
 document.getElementById('adminBackStore').addEventListener('click', () => switchMode('store'));
 document.getElementById('adminLogout').addEventListener('click', () => document.getElementById('headerSignOut').click());
 document.querySelectorAll('.admin-tab, .admin-tab-m').forEach(btn => {
-  btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderAdminTab(); });
+  btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderAdminTab(); if (btn.classList.contains('admin-tab-m') && window.matchMedia('(max-width: 767px)').matches) window.scrollTo(0, 0); });
 });
 
 document.getElementById('adminVerifyEmail').addEventListener('click', async () => {
@@ -2506,9 +2625,44 @@ document.getElementById('adminResetPassword').addEventListener('click', async ()
 /* ===== DATA SYNC ===== */
 const useCloud = !!FIREBASE_CONFIG.apiKey;
 let db, auth, ready = !useCloud, seen = {}, unsubOrders, cfgExists = null, prodEmpty = null;
-const CFG = ['whatsapp','storePhone','deliveryTime','returnPolicy','payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage','couponName','couponPercent','couponMin','couponMax'];
+const CFG = ['socialFacebook','socialInstagram','socialYoutube','socialLinkedin','whatsapp','storePhone','deliveryTime','returnPolicy','payBkash','payNagad','payRocket','payUpay','payCardLink','storeName','shippingInside','shippingOutside','heroSpotlightMode','heroProductId','heroCustomBadge','heroCustomTitle','heroCustomSubtitle','heroCustomImage','couponName','couponPercent','couponMin','couponMax'];
 const KEY = 'amarshop_data';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+const SOCIAL_LINKS = [
+  ['socialFacebook', 'Facebook', '<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3c-.5-.1-1.5-.3-2.8-.3C12.4 3 11 4.8 11 7.8V10H8v3h3v8Z"/>'],
+  ['socialInstagram', 'Instagram', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>'],
+  ['socialYoutube', 'YouTube', '<path d="M21.5 7.5a3 3 0 0 0-2.1-2.1C17.5 5 12 5 12 5s-5.5 0-7.4.4a3 3 0 0 0-2.1 2.1A30 30 0 0 0 2 12a30 30 0 0 0 .5 4.5 3 3 0 0 0 2.1 2.1c1.9.4 7.4.4 7.4.4s5.5 0 7.4-.4a3 3 0 0 0 2.1-2.1A30 30 0 0 0 22 12a30 30 0 0 0-.5-4.5ZM10 15.5v-7l6 3.5Z"/>'],
+  ['socialLinkedin', 'LinkedIn', '<path d="M4 9h3.5v11H4Zm1.8-5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM10 9h3.3v1.5c.6-1 1.7-1.8 3.5-1.8 3.5 0 4.2 2.2 4.2 5.1V20h-3.5v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10Z"/>']
+];
+function socialUrl(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  try {
+    const url = new URL(text);
+    return ['https:', 'http:'].includes(url.protocol) && url.hostname && !url.username && !url.password ? url.href : '';
+  } catch (_) { return ''; }
+}
+function paintSocialLinks() {
+  const root = document.getElementById('footerSocialLinks');
+  if (!root) return;
+  root.replaceChildren();
+  for (const [key, name, icon] of SOCIAL_LINKS) {
+    const url = socialUrl(state[key]);
+    if (!url) continue;
+    const link = document.createElement('a');
+    link.className = 'social-icon';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', name);
+    link.title = name;
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' + icon + '</svg>';
+    root.append(link);
+  }
+  root.hidden = !root.childElementCount;
+}
+paintSocialLinks();
 function lastMonths() {
   const d = new Date();
   return [5,4,3,2,1,0].map(n => { const m = new Date(Date.UTC(d.getFullYear(), d.getMonth() - n, 1));
@@ -2538,12 +2692,12 @@ function shrink(src) {
     res(c.toDataURL('image/jpeg', 0.8)); }; im.onerror = () => res(src); im.src = src; });
 }
 async function persist() {
-  if (!state.adminLoggedIn || state.adminRole !== 'owner' || !ready) return;
+  if (!state.adminLoggedIn || state.adminRole !== 'owner' || !ready) return false;
   try {
     if (!useCloud) {
       const o = { products: state.products, orders: state.orders };
       CFG.forEach(k => o[k] = state[k]);
-      localStorage.setItem(KEY, JSON.stringify(o)); return;
+      localStorage.setItem(KEY, JSON.stringify(o)); return true;
     }
     state.heroCustomImage = await shrink(state.heroCustomImage);
     const now = {};
@@ -2554,9 +2708,10 @@ async function persist() {
       if (seen[path] !== j) { await db.doc(path).set(JSON.parse(j)); seen[path] = j; }
     }
     for (const path of Object.keys(seen)) if (!now[path]) { await db.doc(path).delete(); delete seen[path]; }
-  } catch (err) { showToast('Could not save: ' + (err.code || err.message)); }
+    return true;
+  } catch (err) { showToast('Could not save: ' + (err.code || err.message)); return false; }
 }
-['click','submit','change'].forEach(t => document.getElementById('adminShell').addEventListener(t, () => setTimeout(persist, 50)));
+['click','submit','change'].forEach(t => document.getElementById('adminShell').addEventListener(t, e => { if (!e.target.closest('#fSocial')) setTimeout(persist, 50); }));
 
 async function submitOrder(order) {
   if (useCloud) return (customer.user && customer.db ? customer.db : db).collection('orders').doc(order.number).set(order);
@@ -2685,6 +2840,7 @@ function startData() {
     cfgExists = d.exists;
     if (d.exists) { Object.assign(state, d.data()); state.deliveryTime=STORE_DELIVERY_TIME; seen['shop/config'] = JSON.stringify(Object.fromEntries(CFG.map(k => [k, state[k]]))); }
     window.setHeaderStorePhone(d.exists ? state.storePhone : '');
+    paintSocialLinks();
     seed(); refresh();
   }, oops);
   db.collection('products').onSnapshot({ includeMetadataChanges: true }, q => {
@@ -2827,27 +2983,41 @@ window.addEventListener('popstate', (e) => {
 });
 
 
-// Keep focused controls visible when a mobile keyboard reduces the visual viewport.
+/* Track keyboard visibility without changing page height or forcing scrolling. */
 (() => {
   const vv = window.visualViewport;
-  if (vv) {
-    const updateViewport = () => {
-      const focused = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-      const inset = focused ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-      document.documentElement.style.setProperty('--keyboard-inset', inset + 'px');
-      document.documentElement.classList.toggle('keyboard-open', inset > 100);
-      if (inset > 100) requestAnimationFrame(() => {
-        const el = document.activeElement;
-        if (el && el.getBoundingClientRect().bottom > vv.offsetTop + vv.height - 16) el.scrollIntoView({block:'center', behavior:'smooth'});
-      });
-    };
-    vv.addEventListener('resize', updateViewport);
-    vv.addEventListener('scroll', updateViewport);
-    document.addEventListener('focusin', updateViewport);
-    document.addEventListener('focusout', () => setTimeout(updateViewport, 100));
+  if (!vv) return;
+  const mobile = window.matchMedia('(max-width: 767px)');
+  let width = window.innerWidth;
+  let fullHeight = Math.max(window.innerHeight, vv.height);
+  let timer;
+  function updateKeyboardState() {
+    const el = document.activeElement;
+    const editing = !!el && (el.tagName === 'TEXTAREA' ||
+      (el.tagName === 'INPUT' && !el.readOnly &&
+       !['checkbox','radio','range','button','submit','reset','file','color'].includes(el.type)) ||
+      el.isContentEditable);
+    if (Math.abs(window.innerWidth - width) > 40) {
+      width = window.innerWidth;
+      fullHeight = Math.max(window.innerHeight, vv.height);
+    }
+    if (!editing && Math.abs(vv.scale - 1) < 0.05) {
+      fullHeight = Math.max(fullHeight, window.innerHeight, vv.height);
+    }
+    const shrink = Math.max(fullHeight - vv.height, window.innerHeight - vv.height);
+    const open = mobile.matches && editing && Math.abs(vv.scale - 1) < 0.05 &&
+      shrink > Math.max(120, fullHeight * 0.18);
+    document.documentElement.classList.toggle('keyboard-open', open);
   }
+  function scheduleUpdate() {
+    clearTimeout(timer);
+    timer = setTimeout(updateKeyboardState, 120);
+  }
+  vv.addEventListener('resize', scheduleUpdate, {passive:true});
+  window.addEventListener('resize', scheduleUpdate, {passive:true});
+  document.addEventListener('focusin', scheduleUpdate);
+  document.addEventListener('focusout', scheduleUpdate);
 })();
-
 // Customer credentials are isolated from the administrator's Firebase session.
 const customer = {app:null, auth:null, db:null, user:null, profile:null, view:'login', busy:false};
 const accountEl = id => document.getElementById(id);
