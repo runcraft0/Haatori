@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Haatori | Online Shopping in Bangladesh</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2311685b%22/%3E%3Cpath%20d%3D%22M23%2024v-6a9%209%200%200%201%2018%200v6%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M15%2022h11v11h12V22h11v31a2%202%200%200%201-2%202h-9V42H26v13h-9a2%202%200%200%201-2-2Z%22/%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .fade-in { animation: fadeIn .22s ease-out; }
@@ -28,9 +28,9 @@
     #adminTopBar button:focus-visible { outline:2px solid #a5b4fc; outline-offset:2px; }
     #adminTopBar svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   </style>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+
+
+
 <script>
 /* ===== Set your Firebase configuration here ===== */
 const FIREBASE_CONFIG = { apiKey: "AIzaSyDeGqbnpp_5QHFhFRAZ0p4NkTAomtCzNjA", authDomain: "e-commerce-82f6e.firebaseapp.com", projectId: "e-commerce-82f6e", appId: "1:595038254047:web:56e37ede7d2f7b4fcc4a6a" };
@@ -906,8 +906,26 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
 .adm-right .adm-out { color: #d33f55; }
 .adm-right .adm-out:hover { border-color: #d33f55; color: #d33f55; }
 </style>
+<style>
+#hdrQuick { display: none; }
+@media (max-width: 767px) {
+  body[data-mode="store"] #appHeader .store-header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px max(8px, env(safe-area-inset-right, 0px)) 9px 14px; min-height: 0; }
+  body[data-mode="store"] #appHeader #navLogo { order: 0; }
+  body[data-mode="store"] #appHeader .header-controls { order: 1; margin-left: 0; }
+  body[data-mode="store"] #appHeader .store-nav,
+  body[data-mode="store"] #appHeader #headerAdminEntry,
+  body[data-mode="store"] #appHeader #customerAccountButton { display: none; }
+  body[data-mode="store"] #hdrQuick { display: flex; align-items: center; gap: 6px; margin-left: auto; order: 2; flex: none; }
+  body[data-mode="store"] #appHeader .header-search { order: 3; flex: 0 0 100%; width: 100%; max-width: none; margin: 0; }
+  #appHeader #hdrTrack, #appHeader #hdrCall { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; flex: none; border: 1px solid #dce3dc; border-radius: 50%; background: #e6f0e9; color: #11685b; transition: none; animation: none; }
+  #hdrQuick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+}
+@media (max-width: 360px) {
+  #appHeader #hdrTrack, #appHeader #hdrCall { width: 34px; height: 34px; }
+}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+<body data-mode="store" class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 <div id="authWait" role="status" aria-label="Loading admin panel">
   <div class="aw-side"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="aw-main"><i style="height:36px;width:40%"></i><div class="aw-cards"><i style="height:96px"></i><i style="height:96px"></i><i style="height:96px"></i></div><i style="height:260px"></i>
@@ -923,7 +941,7 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
         <button id="navLogo" type="button" aria-label="Haatori home"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#11685b"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path fill="#ffffff" d="M15 22h11v11h12V22h11v31a2 2 0 0 1-2 2h-9V42H26v13h-9a2 2 0 0 1-2-2Z"/></svg></span>Haatori</button>
         <div id="hdrQuick">
           <button type="button" id="hdrTrack" aria-label="Track Order" title="Track Order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a1.8 1.8 0 1 0 0-.01M17 19a1.8 1.8 0 1 0 0-.01"/></svg></button>
-          <a id="hdrCall" aria-label="Call the store" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a>
+          <a id="hdrCall" role="link" tabindex="0" aria-label="Call the store" title="Call the store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a>
         </div>
         <div class="header-search" role="search">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -945,6 +963,42 @@ html.auth-wait #authWait { display: flex; position: fixed; inset: 0; z-index: 99
         </div>
       </div>
     </header>
+<script>
+(function () {
+  const call = document.getElementById('hdrCall');
+  let phone = '';
+  window.setHeaderStorePhone = function (value) {
+    phone = String(value || '').replace(/[^+\d]/g, '');
+    if (phone) call.setAttribute('href', 'tel:' + phone);
+    else call.removeAttribute('href');
+    try {
+      if (phone) localStorage.setItem('haatori_header_phone', phone);
+      else localStorage.removeItem('haatori_header_phone');
+    } catch (_) {}
+  };
+  try { window.setHeaderStorePhone(localStorage.getItem('haatori_header_phone')); } catch (_) {}
+  call.addEventListener('click', function (event) {
+    if (!phone) {
+      event.preventDefault();
+      if (typeof showToast === 'function') showToast('Contact number is not available yet.');
+      else alert('Contact number is not available yet.');
+    }
+  });
+  call.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && !phone) call.click();
+  });
+  document.getElementById('hdrTrack').addEventListener('click', function () {
+    if (window.openHeaderOrders) window.openHeaderOrders();
+    else window.pendingHeaderTrack = true;
+  });
+})();
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+
 
 
   <!-- STOREFRONT SHELL -->
@@ -2630,6 +2684,7 @@ function startData() {
   db.doc('shop/config').onSnapshot(d => {
     cfgExists = d.exists;
     if (d.exists) { Object.assign(state, d.data()); state.deliveryTime=STORE_DELIVERY_TIME; seen['shop/config'] = JSON.stringify(Object.fromEntries(CFG.map(k => [k, state[k]]))); }
+    window.setHeaderStorePhone(d.exists ? state.storePhone : '');
     seed(); refresh();
   }, oops);
   db.collection('products').onSnapshot({ includeMetadataChanges: true }, q => {
@@ -4437,48 +4492,13 @@ syncQuickCart();
   #mTabs button { min-width: 0; font-size: 10px; }
 }
 </style>
-<style>
-#hdrQuick { display: none; }
-@media (max-width: 767px) {
-  body[data-mode="store"] #hdrQuick {
-    display: flex; align-items: center; gap: 6px;
-    margin-left: auto; order: 4; flex: none;
-  }
-  #appHeader #hdrTrack, #appHeader #hdrCall {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 38px; height: 38px; padding: 0; flex: none;
-    border: 1px solid var(--line); border-radius: 999px;
-    background: var(--soft); color: var(--accent);
-  }
-  #appHeader #hdrCall[hidden] { display: none; }
-  #hdrQuick svg {
-    width: 18px; height: 18px; fill: none; stroke: currentColor;
-    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-  }
-}
-@media (max-width: 680px) {
-  body[data-mode="store"] #appHeader .store-header-inner {
-    padding-right: max(8px, env(safe-area-inset-right, 0px));
-  }
-  body[data-mode="store"] #appHeader .header-controls { margin-left: 0; }
-  body[data-mode="store"] #hdrQuick { order: 2; }
-}
-@media (max-width: 360px) {
-  #appHeader #hdrTrack, #appHeader #hdrCall { width: 34px; height: 34px; }
-}
-</style>
+
 <script>
-(function () {
-  const call = document.getElementById('hdrCall'), foot = document.getElementById('footerPhone');
-  const paint = () => { const a = foot && foot.querySelector('a'); call.hidden = !a; if (a) call.href = a.getAttribute('href'); };
-  if (foot) new MutationObserver(paint).observe(foot, { childList: true, attributes: true });
-  paint();
-  /* Track Order: logged-in customers go straight to their orders, others see the login box */
-  document.getElementById('hdrTrack').addEventListener('click', () => {
-    openCustomerDialog();
-    if (customer.user) document.querySelector('[data-account-view="orders"]')?.click();
-  });
-})();
+window.openHeaderOrders = function () {
+  openCustomerDialog();
+  if (customer.user) document.querySelector('[data-account-view="orders"]')?.click();
+};
+if (window.pendingHeaderTrack) window.openHeaderOrders();
 </script>
 <nav id="mTabs" aria-label="Mobile navigation"><button type="button" data-go="navLogo" data-k="home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>Home</button><button type="button" data-go="navShop" data-k="shop"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>Shop</button><button type="button" data-go="navCart" data-k="cart"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h11.5L21 8H6M9 20h.01M18 20h.01"/></svg><em hidden></em></span>Cart</button><button type="button" data-go="navWish" data-k="wish"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.5c0 4.5-5.5 8.5-8.5 11-3-2.5-8.5-6.5-8.5-11a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8Z"/></svg><em hidden></em></span>Wishlist</button><button type="button" data-go="customerAccountButton" data-k="me"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21v-1a8 6 0 0 1 16 0v1"/></svg></span>Account</button></nav>
 <script>
